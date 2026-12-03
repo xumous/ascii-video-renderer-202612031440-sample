@@ -1,0 +1,71 @@
+/* 徐某 ASCII 字符视频 · 微信小程序版 —— 全局样式
+ * 设计原则（对齐 SPEC 第 5 条“默认系统样式，不花哨”）：
+ *   * 黑底 + 灰色文字，让字符画本身成为唯一彩色元素；
+ *   * 只用系统字体与基础控件，不引第三方 UI 库，保证开发者工具里零配置就能跑；
+ *   * 尺寸一律用 rpx（750rpx = 屏幕宽），不同手机自动适配。
+ */
+
+/* 页面根节点：铺满、黑底、禁止横向滚动（canvas 太宽时会出现横向抖动） */
+page {
+    background: #000; /* 纯黑背景：字符画未渲染时也与桌面版的黑色画布一致 */
+    color: #d8d8d8; /* 主文字颜色：浅灰，长时间看不刺眼 */
+    font-size: 28rpx; /* 基准字号，子元素可以继承 */
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; /* 系统字体，零加载成本 */
+    overflow-x: hidden; /* 防止 canvas 尺寸变化时页面左右抖动 */
+}
+
+/* 通用按钮：小程序的 button 自带很多默认样式，这里统一压平成一个“方块” */
+.xu-btn {
+    display: inline-flex; /* 用 flex 居中文案 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    height: 64rpx; /* 高度：单手可点 */
+    padding: 0 20rpx; /* 左右留白 */
+    margin: 0 12rpx 12rpx 0; /* 右下留白，方便换行排列 */
+    border-radius: 8rpx; /* 微圆角，不做花哨 */
+    background: #2a2a2a; /* 深灰底 */
+    color: #e6e6e6; /* 浅灰字 */
+    font-size: 26rpx; /* 略小于正文 */
+    line-height: 64rpx; /* 与高度一致，垂直居中 */
+    border: 1rpx solid #3a3a3a; /* 细边框，区分相邻按钮 */
+}
+
+/* 主按钮：用于“选择视频/播放”等主要动作 */
+.xu-btn.primary {
+    background: #1f5f9f; /* 沉稳蓝，避免小程序默认绿色太扎眼 */
+    border-color: #2b7ac8; /* 边框略亮 */
+    color: #fff; /* 白字 */
+}
+
+/* 危险按钮：取消导出 */
+.xu-btn.danger {
+    background: #6b2020; /* 暗红 */
+    border-color: #8a2b2b; /* 边框 */
+    color: #ffd9d9; /* 浅红字 */
+}
+
+/* 按钮按下反馈：小程序没有 :active 的伪类在所有平台都生效，用 hover-class 更可靠，这里只做兜底 */
+.xu-btn:active {
+    opacity: .75; /* 简单变淡 */
+}
+
+/* 分区标题 */
+.xu-section-title {
+    margin: 20rpx 0 10rpx; /* 上下留白 */
+    color: #8a8a8a; /* 次要颜色 */
+    font-size: 24rpx; /* 小一号 */
+    letter-spacing: 1rpx; /* 轻微字距，像标签 */
+}
+
+/* 提示文本 */
+.xu-hint {
+    color: #7a7a7a; /* 更暗，弱化 */
+    font-size: 22rpx; /* 最小字号 */
+    line-height: 1.6; /* 行高，便于阅读多行提示 */
+}
+
+/* 数值标签（列数/帧率等滑块右侧的数字） */
+.xu-value {
+    color: #6fc0ff; /* 亮蓝，突出可调参数 */
+    font-variant-numeric: tabular-nums; /* 等宽数字，滑块拖动时不会左右跳 */
+}

@@ -1,0 +1,5 @@
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/CMakeFiles/XuMouAsciiAndroid.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/CMakeFiles/edit_cache.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/CMakeFiles/rebuild_cache.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/CMakeFiles/XuMouAsciiAndroid_autogen_timestamp_deps.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/CMakeFiles/XuMouAsciiAndroid_autogen.dir

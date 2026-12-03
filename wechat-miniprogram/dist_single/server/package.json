@@ -1,0 +1,15 @@
+{
+  "name": "xu-ascii-wechat-export-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "徐某 ASCII 字符视频导出服务（微信小程序版）：零 npm 依赖，只用到 Node 内置模块与本机 ffmpeg",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "徐某",
+  "license": "MIT"
+}

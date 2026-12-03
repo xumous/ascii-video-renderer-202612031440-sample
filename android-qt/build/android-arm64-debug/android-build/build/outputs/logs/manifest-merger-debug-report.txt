@@ -1,0 +1,265 @@
+-- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:70:9-78:20
+	android:grantUriPermissions
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:74:13-47
+	android:authorities
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:72:13-62
+	android:exported
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:73:13-37
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:71:13-62
+manifest
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:15:1-80:12
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:15:1-80:12
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:15:1-80:12
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:15:1-80:12
+MERGED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\4c3ca771abed64b70370a93954df21e0\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\Master Xu\.gradle\caches\8.12\transforms\97d804ade5479cbdee6d72a2d6093ca6\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\40ab35f05645c03df0864921cec21236\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\11325bc04b0d3d6a13d0cf683915bbe4\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\5c61a7fe28780313b8dfd1000b17457b\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\069a9a438c5dc018f300b7fec8e6db3b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\6dbf51755f6828c54a9a4fe74a6c5fef\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
+	package
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:16:5-30
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+	android:versionName
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:19:5-30
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:15:11-69
+	android:versionCode
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:18:5-28
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+	android:installLocation
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:17:5-35
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:21:5-22:38
+	android:maxSdkVersion
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:22:9-35
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:21:22-77
+uses-permission#android.permission.READ_MEDIA_VIDEO
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:24:5-75
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:24:22-72
+uses-permission#android.permission.READ_MEDIA_IMAGES
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:26:5-76
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:26:22-73
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:28:5-80
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:28:22-76
+uses-permission#android.permission.BLUETOOTH
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:29:5-69
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:29:22-65
+uses-permission#android.permission.CAMERA
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:30:5-66
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:30:22-62
+uses-permission#android.permission.INTERNET
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:31:5-68
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:31:22-64
+uses-permission#android.permission.MODIFY_AUDIO_SETTINGS
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:32:5-81
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:32:22-77
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:33:5-72
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:33:22-68
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:34:5-82
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:34:22-78
+supports-screens
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:35:5-39:39
+	android:largeScreens
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:37:9-36
+	android:smallScreens
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:39:9-36
+	android:normalScreens
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:38:9-37
+	android:anyDensity
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:36:9-34
+application
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:40:5-79:19
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:40:5-79:19
+MERGED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\11325bc04b0d3d6a13d0cf683915bbe4\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\11325bc04b0d3d6a13d0cf683915bbe4\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+	android:extractNativeLibs
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+	android:requestLegacyExternalStorage
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:45:9-52
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+	android:label
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:43:9-38
+	android:hardwareAccelerated
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:42:9-43
+	android:icon
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:44:9-43
+	android:allowBackup
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:46:9-35
+	android:fullBackupOnly
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:47:9-39
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:41:9-71
+activity#org.qtproject.qt.android.bindings.QtActivity
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:48:9-67:20
+	android:screenOrientation
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:53:13-52
+	android:label
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:51:13-42
+	android:launchMode
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:52:13-43
+	android:exported
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:54:13-36
+	android:configChanges
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:50:13-182
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:49:13-72
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:55:13-58:29
+action#android.intent.action.MAIN
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:56:17-69
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:56:25-66
+category#android.intent.category.LAUNCHER
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:57:17-77
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:57:27-74
+meta-data#android.app.lib_name
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:60:13-62:53
+	android:value
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:62:17-50
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:61:17-52
+meta-data#android.app.arguments
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:64:13-66:36
+	android:value
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:66:17-33
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:65:17-53
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:75:13-77:59
+	android:resource
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:77:17-57
+	android:name
+		ADDED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml:76:17-67
+uses-sdk
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+MERGED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\4c3ca771abed64b70370a93954df21e0\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\4c3ca771abed64b70370a93954df21e0\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\Master Xu\.gradle\caches\8.12\transforms\97d804ade5479cbdee6d72a2d6093ca6\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\Master Xu\.gradle\caches\8.12\transforms\97d804ade5479cbdee6d72a2d6093ca6\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\40ab35f05645c03df0864921cec21236\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\40ab35f05645c03df0864921cec21236\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\11325bc04b0d3d6a13d0cf683915bbe4\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\11325bc04b0d3d6a13d0cf683915bbe4\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\5c61a7fe28780313b8dfd1000b17457b\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\5c61a7fe28780313b8dfd1000b17457b\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\069a9a438c5dc018f300b7fec8e6db3b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\069a9a438c5dc018f300b7fec8e6db3b\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\6dbf51755f6828c54a9a4fe74a6c5fef\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\6dbf51755f6828c54a9a4fe74a6c5fef\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+permission#com.xumou.ascii.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+uses-permission#com.xumou.ascii.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Master Xu\.gradle\caches\8.12\transforms\66ef5ded101de47073ce566a6d2e608d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92

@@ -1,0 +1,18 @@
+{
+  "classes": [
+    {
+      "className": "XuAsciiView",
+      "lineNumber": 13,
+      "object": true,
+      "qualifiedClassName": "XuAsciiView",
+      "superClasses": [
+        {
+          "access": "public",
+          "name": "QWidget"
+        }
+      ]
+    }
+  ],
+  "inputFile": "xu_ascii_view.h",
+  "outputRevision": 69
+}

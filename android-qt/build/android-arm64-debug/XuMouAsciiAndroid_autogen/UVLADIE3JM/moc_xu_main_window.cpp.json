@@ -1,0 +1,164 @@
+{
+  "classes": [
+    {
+      "className": "XuMainWindow",
+      "lineNumber": 30,
+      "object": true,
+      "qualifiedClassName": "XuMainWindow",
+      "slots": [
+        {
+          "access": "private",
+          "index": 0,
+          "name": "openVideo",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 1,
+          "name": "openImage",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 2,
+          "name": "togglePlay",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 3,
+          "name": "stopPlayback",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 4,
+          "name": "savePng",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 5,
+          "name": "exportTxt",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 6,
+          "name": "exportVideo",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 7,
+          "name": "showAbout",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "columns",
+              "type": "int"
+            }
+          ],
+          "index": 8,
+          "name": "onColumnsChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "fps",
+              "type": "int"
+            }
+          ],
+          "index": 9,
+          "name": "onFpsChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "volume",
+              "type": "int"
+            }
+          ],
+          "index": 10,
+          "name": "onVolumeChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "checked",
+              "type": "bool"
+            }
+          ],
+          "index": 11,
+          "name": "onFillChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "frame",
+              "type": "QImage"
+            }
+          ],
+          "index": 12,
+          "name": "onFrameReady",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "playing",
+              "type": "bool"
+            }
+          ],
+          "index": 13,
+          "name": "onPlayingChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "message",
+              "type": "QString"
+            }
+          ],
+          "index": 14,
+          "name": "onPlayerError",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "visible",
+              "type": "bool"
+            }
+          ],
+          "index": 15,
+          "name": "togglePanel",
+          "returnType": "void"
+        }
+      ],
+      "superClasses": [
+        {
+          "access": "public",
+          "name": "QMainWindow"
+        }
+      ]
+    }
+  ],
+  "inputFile": "xu_main_window.h",
+  "outputRevision": 69
+}

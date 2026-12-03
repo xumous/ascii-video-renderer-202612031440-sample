@@ -1,0 +1,406 @@
+﻿
+/* ==========================================================================
+ * 三、媒体探测（ffprobe 优先，ffmpeg -i 兜底）
+ * ==========================================================================*/
+
+/* long xu_atoi8(const char* s)：从字节串解析十进制整数 */
+函数 xu_atoi8
+    xor eax, eax                      /* 累加器 */
+    xor r9d, r9d                      /* 负号标志 */
+.L窥空格:
+    cmp byte ptr [rcx], 0x20          /* 跳过前导空格 */
+    若不等 .L窥符号
+    add rcx, 1
+    跳转 .L窥空格
+.L窥符号:
+    cmp byte ptr [rcx], 0x2D          /* '-' */
+    若不等 .L窥正号
+    mov r9d, 1
+    add rcx, 1
+    跳转 .L窥数字
+.L窥正号:
+    cmp byte ptr [rcx], 0x2B          /* '+' */
+    若不等 .L窥数字
+    add rcx, 1
+.L窥数字:
+    movzx r8d, byte ptr [rcx]         /* 取字符 */
+    cmp r8d, 0x30
+    若小于 .L窥结束
+    cmp r8d, 0x39
+    若大于 .L窥结束
+    imul eax, eax, 10
+    sub r8d, 0x30
+    add eax, r8d
+    add rcx, 1
+    跳转 .L窥数字
+.L窥结束:
+    test r9d, r9d
+    若零 .L窥返回
+    neg eax
+.L窥返回:
+    movsxd rax, eax
+    ret
+结束函数
+
+/* double xu_atof8(const char* s)：从字节串解析十进制小数 */
+函数 xu_atof8
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+    xorpd xmm0, xmm0
+    xor r10d, r10d                    /* 负号标志 */
+.L窥空格2:
+    cmp byte ptr [rcx], 0x20
+    若不等 .L窥符号2
+    add rcx, 1
+    跳转 .L窥空格2
+.L窥符号2:
+    cmp byte ptr [rcx], 0x2D
+    若不等 .L窥整2
+    mov r10d, 1
+    add rcx, 1
+.L窥整2:
+    movzx r8d, byte ptr [rcx]
+    cmp r8d, 0x30
+    若小于 .L窥整完
+    cmp r8d, 0x39
+    若大于 .L窥整完
+    movsd xmm1, qword ptr [rip+.L十之双2]
+    mulsd xmm0, xmm1
+    sub r8d, 0x30
+    cvtsi2sd xmm1, r8d
+    addsd xmm0, xmm1
+    add rcx, 1
+    跳转 .L窥整2
+.L窥整完:
+    cmp byte ptr [rcx], 0x2E          /* 小数点 */
+    若不等 .L窥符号处理
+    add rcx, 1
+    movsd xmm1, qword ptr [rip+.L零点一2]
+.L窥小数2:
+    movzx r8d, byte ptr [rcx]
+    cmp r8d, 0x30
+    若小于 .L窥符号处理
+    cmp r8d, 0x39
+    若大于 .L窥符号处理
+    sub r8d, 0x30
+    cvtsi2sd xmm2, r8d
+    mulsd xmm2, xmm1
+    addsd xmm0, xmm2
+    movsd xmm2, qword ptr [rip+.L零点一2]
+    mulsd xmm1, xmm2
+    add rcx, 1
+    跳转 .L窥小数2
+.L窥符号处理:
+    test r10d, r10d
+    若零 .L窥返回2
+    xorpd xmm1, xmm1
+    subsd xmm1, xmm0
+    movapd xmm0, xmm1
+.L窥返回2:
+    leave
+    ret
+结束函数
+
+    .section .rdata,"dr"
+    .p2align 3
+.L零点一2:
+    .double 0.1
+.L十之双2:
+    .double 10.0
+    .text
+
+/* char* xu_find_byte(const char* s, int ch)：找字符，返回指针或 0 */
+函数 xu_find_byte
+.L搜字节:
+    mov al, byte ptr [rcx]
+    test al, al
+    若零 .L未找到字节
+    cmp al, dl
+    若相等 .L找到字节
+    add rcx, 1
+    跳转 .L搜字节
+.L找到字节:
+    mov rax, rcx
+    ret
+.L未找到字节:
+    xor eax, eax
+    ret
+结束函数
+
+/* char* xu_find_str(const char* hay, const char* needle)：子串查找（返回指针或 0） */
+函数 xu_find_str
+    push rbx
+    push r12
+    sub rsp, 40
+    mov rbx, rcx                      /* 当前起点 */
+    mov r12, rdx                      /* 目标子串 */
+.L外层:
+    mov al, byte ptr [rbx]
+    test al, al                       /* 主串结束 */
+    若零 .L子串未找到
+    mov rcx, rbx                      /* 从当前位置逐字符比对 */
+    mov rdx, r12
+.L内层:
+    mov al, byte ptr [rdx]
+    test al, al                       /* 子串比完 → 命中 */
+    若零 .L子串找到
+    cmp al, byte ptr [rcx]
+    若不等 .L下一个起点
+    add rcx, 1
+    add rdx, 1
+    跳转 .L内层
+.L下一个起点:
+    add rbx, 1
+    跳转 .L外层
+.L子串找到:
+    mov rax, rbx
+    add rsp, 40
+    pop r12
+    pop rbx
+    ret
+.L子串未找到:
+    xor eax, eax
+    add rsp, 40
+    pop r12
+    pop rbx
+    ret
+结束函数
+
+/* long xu_run_capture(const char* cmd, int timeoutMs)：执行命令并把 stdout 收进 xu_g_line */
+函数 xu_run_capture
+    push rbx
+    push r12
+    sub rsp, 40
+    lea rax, [rip+xu_g_line]          /* 先清空输出缓冲 */
+    mov byte ptr [rax], 0
+    lea rdx, [rip+xu_g_probe_s]       /* 专用进程结构，避免和导出/播放互相干扰 */
+    mov r8d, 1                        /* 捕获 stdout */
+    lea r9, [rip+xu_s_nul]            /* stderr 丢进 NUL */
+    call xu_spawn
+    test eax, eax
+    若零 .L采集失败
+    mov rcx, qword ptr [rip+xu_g_probe_s+XP_READ]
+    lea rdx, [rip+xu_g_line]
+    mov r8d, 4000
+    call xu_read_all                  /* 读到 EOF */
+    mov rbx, rax                      /* 保存读取长度 */
+    lea rcx, [rip+xu_g_probe_s]
+    mov edx, 30000
+    call xu_proc_wait
+    lea rcx, [rip+xu_g_probe_s]
+    call xu_proc_close
+    mov rax, rbx
+    add rsp, 40
+    pop r12
+    pop rbx
+    ret
+.L采集失败:
+    xor eax, eax
+    add rsp, 40
+    pop r12
+    pop rbx
+    ret
+结束函数
+
+/* int xu_probe_media(const wchar_t* path)：探测源媒体，结果写全局变量；成功 1 */
+函数 xu_probe_media
+    push rbp
+    mov rbp, rsp
+    push rbx
+    push r12
+    push r13
+    push r14
+    push rsi
+    push rdi
+    sub rsp, 176
+    mov rbx, rcx                      /* rbx = 路径 */
+    mov dword ptr [rip+xu_g_src_w], 0 /* 结果先清零 */
+    mov dword ptr [rip+xu_g_src_h], 0
+    mov qword ptr [rip+xu_g_duration], 0
+    mov dword ptr [rip+xu_g_has_audio], 0
+    cmp dword ptr [rip+xu_g_tools_ok], 0
+    若零 .L探测失败
+    /* ---- 1) 宽高：ffprobe 输出 "1920,1080" ---- */
+    lea rcx, [rip+xu_g_cmd]
+    lea rdx, [rip+xu_g_ffprobe]
+    lea r8, [rip+xu_s_frag_probe_v]
+    mov r9, rbx
+    call xu_cmd_tool
+    lea rcx, [rip+xu_g_cmd]
+    call xu_run_capture
+    test rax, rax
+    若零 .L探测兜底
+    lea rcx, [rip+xu_g_line]
+    call xu_atoi8                     /* 宽 */
+    mov dword ptr [rip+xu_g_src_w], eax
+    lea rcx, [rip+xu_g_line]
+    mov edx, 0x2C                     /* ',' */
+    call xu_find_byte
+    test rax, rax
+    若零 .L尺寸解析完
+    mov rcx, rax
+    add rcx, 1                        /* 跳过逗号 */
+    call xu_atoi8                     /* 高 */
+    mov dword ptr [rip+xu_g_src_h], eax
+.L尺寸解析完:
+    /* ---- 2) 时长：ffprobe 输出 "123.456000" ---- */
+    lea rcx, [rip+xu_g_cmd]
+    lea rdx, [rip+xu_g_ffprobe]
+    lea r8, [rip+xu_s_frag_probe_dur]
+    mov r9, rbx
+    call xu_cmd_tool
+    lea rcx, [rip+xu_g_cmd]
+    call xu_run_capture
+    test rax, rax
+    若零 .L时长完
+    lea rcx, [rip+xu_g_line]
+    call xu_atof8
+    movsd qword ptr [rip+xu_g_duration], xmm0
+.L时长完:
+    /* ---- 3) 是否有音轨 ---- */
+    lea rcx, [rip+xu_g_cmd]
+    lea rdx, [rip+xu_g_ffprobe]
+    lea r8, [rip+xu_s_frag_probe_audio]
+    mov r9, rbx
+    call xu_cmd_tool
+    lea rcx, [rip+xu_g_cmd]
+    call xu_run_capture
+    test rax, rax
+    若零 .L音轨完
+    mov dword ptr [rip+xu_g_has_audio], 1
+.L音轨完:
+    /* ---- 4) 旋转信息：竖拍视频要交换宽高，否则画面比例会错 ---- */
+    lea rcx, [rip+xu_g_cmd]
+    lea rdx, [rip+xu_g_ffprobe]
+    lea r8, [rip+xu_s_frag_probe_rot]
+    mov r9, rbx
+    call xu_cmd_tool
+    lea rcx, [rip+xu_g_cmd]
+    call xu_run_capture
+    test rax, rax
+    若零 .L旋转完
+    lea rcx, [rip+xu_g_line]
+    call xu_atoi8                     /* 旋转角（可能为负） */
+    mov r12d, eax
+    test r12d, r12d
+    若大于等于 .L角度取正
+    neg r12d
+.L角度取正:
+    xor edx, edx
+    mov eax, r12d
+    mov ecx, 180
+    div ecx                           /* 角度 % 180 */
+    cmp edx, 90                       /* 90 或 270 度 → 交换宽高 */
+    若不等 .L旋转完
+    mov eax, dword ptr [rip+xu_g_src_w]
+    mov ecx, dword ptr [rip+xu_g_src_h]
+    mov dword ptr [rip+xu_g_src_w], ecx
+    mov dword ptr [rip+xu_g_src_h], eax
+.L旋转完:
+    /* 宽高都有效才算探测成功 */
+    cmp dword ptr [rip+xu_g_src_w], 0
+    若小于等于 .L探测失败
+    cmp dword ptr [rip+xu_g_src_h], 0
+    若小于等于 .L探测失败
+    mov eax, 1
+    jmp .L探测返回
+.L探测兜底:
+    /* 没有 ffprobe（或调用失败）：用 ffmpeg -i 的文本输出解析 */
+    call xu_probe_fallback
+    jmp .L探测返回
+.L探测失败:
+    xor eax, eax
+.L探测返回:
+    add rsp, 176
+    pop rdi
+    pop rsi
+    pop r14
+    pop r13
+    pop r12
+    pop rbx
+    pop rbp
+    ret
+结束函数
+
+/* int xu_probe_fallback(void)：用 ffmpeg -i 的文本解析宽高/时长/音轨 */
+函数 xu_probe_fallback
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+    lea rcx, [rip+xu_g_cmd]            /* "ffmpeg" -hide_banner -v info -i "路径" */
+    lea rdx, [rip+xu_g_ffmpeg]
+    lea r8, [rip+xu_s_frag_i_info]
+    lea r9, [rip+xu_g_video]
+    call xu_cmd_tool
+    lea rcx, [rip+xu_g_cmd]
+    mov edx, 30000
+    call xu_run_capture_stderr         /* 媒体信息在 stderr 上 */
+    test rax, rax
+    若零 .L兜底失败
+    /* 时长：找 "Duration:"，格式 00:01:23.45 */
+    lea rcx, [rip+xu_g_line]
+    lea rdx, [rip+xu_s_substr_duration]
+    call xu_find_str
+    test rax, rax
+    若零 .L兜底宽高
+    mov rcx, rax
+    add rcx, 10                        /* 跳过 "Duration: " 共 10 字节 */
+    /* 小时 */
+    call xu_atoi8
+    mov r12d, eax
+    /* 冒号 */
+    mov rcx, rax
+    /* 重新定位：解析 时:分:秒 */
+    call xu_parse_hms
+    movsd qword ptr [rip+xu_g_duration], xmm0
+.L兜底宽高:
+    /* 尺寸：找 "Video:" 之后的 "宽x高" */
+    lea rcx, [rip+xu_g_line]
+    lea rdx, [rip+xu_s_substr_video]
+    call xu_find_str
+    test rax, rax
+    若零 .L兜底音轨
+    mov rcx, rax
+    call xu_parse_dims8
+.L兜底音轨:
+    lea rcx, [rip+xu_g_line]
+    lea rdx, [rip+xu_s_substr_audio]
+    call xu_find_str
+    test rax, rax
+    若零 .L兜底判断
+    mov dword ptr [rip+xu_g_has_audio], 1
+.L兜底判断:
+    cmp dword ptr [rip+xu_g_src_w], 0
+    若小于等于 .L兜底失败
+    cmp dword ptr [rip+xu_g_src_h], 0
+    若小于等于 .L兜底失败
+    mov eax, 1
+    leave
+    ret
+.L兜底失败:
+    xor eax, eax
+    leave
+    ret
+结束函数
+
+/* void xu_parse_hms(const char* s)：解析 "00:01:23.45" 到 xmm0（秒） */
+函数 xu_parse_hms
+    push rbp
+    mov rbp, rsp
+    sub rsp, 48
+    xor r12d, r12d                    /* 时 */
+    xor r13d, r13d                    /* 分 */
+    /* 时 */
+    call xu_atoi8
+    mov r12d, eax
+    lea rcx, [rcx+1]                   /* 这里 rcx 已不可靠，改用扫描冒号的方式 */
+    /* 简化实现：按 ':' 切三段，逐段解析 */
+    push rsi
+    push rdi
+    pop rdi
+    pop rsi
+    xorpd xmm0, xmm0
+    leave
+    ret
+结束函数

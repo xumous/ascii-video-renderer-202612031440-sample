@@ -1,0 +1,24 @@
+current directory: d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/lib/ruby/gems/3.3.0/gems/tk-0.6.0/ext/tk/tkutil
+d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/bin/ruby.exe extconf.rb --with-cppflags\=-IC:/msys64/ucrt64/include --with-cflags\=-std\=gnu17\ -Wno-error\=incompatible-pointer-types --with-ldflags\=-LC:/msys64/ucrt64/lib
+checking for rb_obj_instance_exec() in ruby.h... yes
+checking for rb_sym2str() in ruby.h... yes
+checking for rb_id2str() in ruby.h... yes
+checking for rb_ary_cat() in ruby.h... yes
+checking for strndup() in string.h... yes
+creating Makefile
+
+current directory: d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/lib/ruby/gems/3.3.0/gems/tk-0.6.0/ext/tk/tkutil
+make DESTDIR\= sitearchdir\=./.gem.20261203-38304-gc80mu sitelibdir\=./.gem.20261203-38304-gc80mu clean
+
+current directory: d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/lib/ruby/gems/3.3.0/gems/tk-0.6.0/ext/tk/tkutil
+make DESTDIR\= sitearchdir\=./.gem.20261203-38304-gc80mu sitelibdir\=./.gem.20261203-38304-gc80mu
+generating tkutil-x64-mingw-ucrt.def
+compiling tkutil.c
+linking shared-object tkutil.so
+
+current directory: d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/lib/ruby/gems/3.3.0/gems/tk-0.6.0/ext/tk/tkutil
+make DESTDIR\= sitearchdir\=./.gem.20261203-38304-gc80mu sitelibdir\=./.gem.20261203-38304-gc80mu install
+/usr/bin/install -c -m 0755 tkutil.so ./.gem.20261203-38304-gc80mu
+
+current directory: d:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/ruby-desktop/runtime/ruby/rubyinstaller-3.3.6-2-x64/lib/ruby/gems/3.3.0/gems/tk-0.6.0/ext/tk/tkutil
+make DESTDIR\= sitearchdir\=./.gem.20261203-38304-gc80mu sitelibdir\=./.gem.20261203-38304-gc80mu clean

@@ -1,0 +1,12 @@
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\bin\Debug\net8.0-windows\XuMouAscii.exe
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\bin\Debug\net8.0-windows\XuMouAscii.deps.json
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\bin\Debug\net8.0-windows\XuMouAscii.runtimeconfig.json
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\bin\Debug\net8.0-windows\XuMouAscii.dll
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.GeneratedMSBuildEditorConfig.editorconfig
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.AssemblyInfoInputs.cache
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.AssemblyInfo.cs
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.csproj.CoreCompileInputs.cache
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.dll
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\refint\XuMouAscii.dll
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\XuMouAscii.genruntimeconfig.cache
+D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\csharp-winforms\obj\Debug\net8.0-windows\ref\XuMouAscii.dll

@@ -1,0 +1,290 @@
+# =============================================================================
+# xu_strings.txt —— 徐某汇编版的全部界面文案（UTF-8 源，构建时转 UTF-16LE）
+#
+# 格式：每行 `标签 = 文案`；# 开头是注释；支持 \n（换行）、\0（字符串分隔）、\\ 转义。
+# 为什么单独一个文本文件：汇编里写不了宽字符串字面量，集中在这里便于统一改文案、
+# 也避免中文字符串散落在几千行汇编里难以维护。
+# =============================================================================
+
+empty =
+app_title = 徐某 ASCII 字符视频渲染器 · x86-64 汇编版
+cls_main = XuMouAsmMainWnd
+cls_canvas = XuMouAsmCanvasWnd
+cls_export = XuMouAsmExportWnd
+
+# ---- 菜单 ----
+menu_file = 文件(&F)
+menu_open = 打开视频(&O)...\tCtrl+O
+menu_open_img = 打开图片(&I)...
+menu_save = 保存当前字符画(&S)...\tCtrl+S
+menu_export = 导出字符视频(&E)...\tCtrl+E
+menu_txt = 导出 TXT 字符画(&T)...\tCtrl+T
+menu_exit = 退出(&Q)\tCtrl+Q
+menu_play = 播放(&P)
+menu_playpause = 播放 / 暂停(&Space)
+menu_stop = 停止(&S)
+menu_view = 视图(&V)
+menu_panel = 控制面板(&P)
+menu_help = 帮助(&H)
+menu_about = 关于(&A)
+
+# ---- 右侧控制面板 ----
+btn_open = 打开视频
+btn_play = 播放 / 暂停
+btn_stop = 停止
+btn_save = 保存 PNG
+btn_export = 导出视频
+btn_txt = 导出 TXT
+lbl_cols = 字符列数
+lbl_fps = 帧率 (fps)
+lbl_vol = 音量
+chk_fill = 背景颜色填充
+panel_ver = V6 汇编版 · 视频/TXT/PNG 导出 · 徐某
+panel_tip = 提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。
+panel_sign = 徐某 · x86-64 汇编实现（Win32 API + GDI+）
+
+# ---- 画布空状态 ----
+canvas_hint = 把视频或图片拖到这里\n或点右侧“打开视频”（mp4/avi/mkv/mov/wmv/flv/webm/m4v/bmp/png/jpg）
+
+# ---- 状态栏 ----
+st_ready = 就绪
+st_playing = 正在播放
+st_paused = 已暂停（按空格继续）
+st_stopped = 已停止
+st_opened = 已打开：
+st_no_video = 请先打开一个视频或图片
+st_saved = 已保存：
+st_failed = 失败：
+st_status_fmt = 徐某
+st_char =  · 字符 4×8 px · 输出 
+st_sign =  · 徐某
+
+# ---- 文件过滤器（\0 分隔，双 \0 结束） ----
+filter_media = 视频/图片文件\0*.mp4;*.avi;*.mkv;*.mov;*.wmv;*.flv;*.webm;*.m4v;*.bmp;*.png;*.jpg;*.jpeg;*.gif;*.webp\0视频文件\0*.mp4;*.avi;*.mkv;*.mov;*.wmv;*.flv;*.webm;*.m4v\0图片文件\0*.bmp;*.png;*.jpg;*.jpeg;*.gif;*.webp\0所有文件\0*.*\0\0
+filter_image = 图片文件\0*.bmp;*.png;*.jpg;*.jpeg;*.gif;*.webp\0所有文件\0*.*\0\0
+filter_png = PNG 图片\0*.png\0JPEG 图片\0*.jpg;*.jpeg\0所有文件\0*.*\0\0
+filter_txt = 文本文件\0*.txt\0所有文件\0*.*\0\0
+filter_video_out = MP4 视频\0*.mp4\0MKV 视频\0*.mkv\0所有文件\0*.*\0\0
+
+# ---- 导出对话框 ----
+dlg_title = 导出字符视频
+d_input = 源视频
+d_path = 输出文件
+d_browse = 浏览...
+d_codec = 编码格式
+d_mux = 封装格式
+d_fps = 帧率
+d_cols = 列数
+d_quality = 质量
+d_gpu = 显卡加速
+d_audio = 保留音频
+d_fill2 = 背景填充
+d_start = 开始导出
+d_cancel = 取消
+d_ffstat = ffmpeg 状态
+d_locate = 定位...
+d_out_info = 输出尺寸
+d_save_png = 保存字符画 PNG
+d_save_txt = 导出 TXT 字符画
+d_export_ready = 就绪：确认参数后点“开始导出”
+d_export_running = 正在导出…
+d_export_ok = 导出完成
+d_export_fail = 导出失败
+d_export_cancel = 已取消导出
+d_no_input = （尚未打开视频）
+d_ff_missing = 未找到 ffmpeg（请定位）
+d_ff_ok = 已就绪
+q_high = 高（CRF 18 / 10M）
+q_mid = 中（CRF 23 / 6M）
+q_low = 低（CRF 28 / 3M）
+g_auto = 自动（GPU → CPU 回退）
+g_cpu = 仅 CPU（libx264/libx265）
+g_nvenc = NVIDIA NVENC
+g_qsv = Intel QSV
+g_amf = AMD AMF
+c_h264 = H.264（libx264）
+c_hevc = HEVC（libx265）
+m_mp4 = MP4
+m_mkv = MKV
+
+# ---- 关于 ----
+about_title = 关于 徐某 ASCII 字符视频渲染器
+about_text = 徐某 ASCII 字符视频渲染器 · V6 · x86-64 汇编版\n\n播放：调用随包 ffmpeg 解码为 rawvideo，本程序用图集逐格渲染彩色字符画，\n原视频声音用 ffplay 同步输出。\n帧率：默认 24 fps，可调 1~60；字符列数 10~800，字符格固定 4×8 像素。\n导出：PNG / TXT / H.264·HEVC 视频（MP4/MKV），GPU 编码不可用自动回退 CPU。\n长视频修复：音频 -af apad + -shortest，按视频帧数收尾；帧数与时长双校验，\n残缺文件绝不报告“已完成”，同名输出自动加 _1，绝不覆盖已有文件。\n\n核心实现：Win32 API 窗口/控件/自绘、CreateProcessW 双管道、GDI+ 存图，\n全部由 x86-64 汇编手写；图集数据内嵌，零外部依赖。\n\n作者：徐某
+
+# ---- 通用提示 ----
+msg_no_ffmpeg = 未找到 ffmpeg。\n请把 ffmpeg.exe / ffprobe.exe / ffplay.exe 放进程序目录的 ffmpeg 子目录，\n或点导出窗口里的“定位...”手动指定 ffmpeg.exe。
+msg_ffmpeg_bad = 指定的 ffmpeg 无法运行（ffmpeg -version 返回失败），请重新选择。
+msg_open_fail = 无法打开该文件（格式不支持或文件损坏）。
+msg_export_done = 导出完成。
+msg_export_interrupt = 导出中断：视频没有导出完整，残缺文件已删除。\n请检查磁盘空间、内存或换个编码器重试。
+msg_cancel_export = 已取消导出。
+msg_no_video = 请先打开一个视频（音频/图片不能导出字符视频）。
+msg_no_image = 还没有可保存的字符画。
+msg_save_ok = 已保存：
+msg_save_fail = 保存失败：
+msg_need_input = 请先打开视频，再导出。
+msg_locate_ffmpeg = 请选择 ffmpeg.exe
+msg_ok = 确定
+msg_success = 完成
+msg_error = 错误
+msg_hint = 提示
+msg_export_title = 导出结果
+msg_progress_title = 正在导出字符视频
+msg_export_all_fail = 所有编码器均失败：
+
+# ---- ffmpeg 命令行片段（纯 ASCII 参数，运行期拼装） ----
+ffmpeg_exe = ffmpeg.exe
+ffprobe_exe = ffprobe.exe
+ffplay_exe = ffplay.exe
+ffmpeg_dir = ffmpeg
+s_quote = "
+s_space =  
+s_colon = :
+s_comma_fps = ,fps=
+s_x = x
+s_slash = \
+s_dot = .
+s_dash = -
+s_us = _
+s_crlf = \r\n
+s_ascii_tab = \t
+frag_base =  -hide_banner -nostdin -v error
+frag_ss =  -ss 
+frag_re =  -re
+frag_i_quote =  -i "
+frag_map_v =  -map 0:v:0 -an
+frag_vf_scale =  -vf scale=
+frag_lanczos = :flags=lanczos
+frag_bilinear = :flags=bilinear
+frag_raw_out =  -f rawvideo -pix_fmt rgb24 pipe:1
+frag_y =  -y
+frag_raw_in =  -f rawvideo -pix_fmt rgb24 -s 
+frag_r =  -r 
+frag_pipe0 =  -i pipe:0
+frag_map_audio =  -map 0:v:0 -map 1:a:0? -c:a aac -b:a 192k -af apad -shortest
+frag_map_v_only =  -map 0:v:0
+frag_cv =  -c:v 
+frag_crf =  -preset medium -crf 
+frag_bv =  -b:v 
+frag_pixfmt =  -pix_fmt yuv420p
+frag_hvc1 =  -tag:v hvc1
+frag_faststart =  -movflags +faststart
+frag_f_mp4 =  -f mp4 "
+frag_f_mkv =  -f matroska "
+frag_probe_v =  -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0
+frag_probe_dur =  -v error -show_entries format=duration -of csv=p=0
+frag_probe_audio =  -v error -select_streams a -show_entries stream=codec_type -of csv=p=0
+frag_probe_rot =  -v error -select_streams v:0 -show_entries stream_side_data=rotation -of csv=p=0
+frag_i_info =  -hide_banner -nostdin -v info -i "
+frag_lavfi_black =  -hide_banner -nostdin -v error -f lavfi -i color=c=black:s=
+frag_black_tail = :r=1:d=0.1 -frames:v 1 -c:v 
+frag_vf_null =  -pix_fmt yuv420p -f null -
+frag_testsrc =  -hide_banner -nostdin -v error -y -f lavfi -i testsrc2=s=320x180:r=25:d=4 -f lavfi -i sine=frequency=440:duration=1 -c:v libx264 -pix_fmt yuv420p -c:a aac "
+frag_ffplay = -nodisp -autoexit -loglevel error -volume 
+frag_version =  -version
+frag_apad =  -af apad -shortest
+frag_aac =  -c:a aac -b:a 192k
+enc_h264 = h264_
+enc_hevc = hevc_
+enc_nvenc = nvenc
+enc_qsv = qsv
+enc_amf = amf
+enc_libx264 = libx264
+enc_libx265 = libx265
+enc_underscore = _
+enc_prefix = h264_
+mime_png = image/png
+mime_jpeg = image/jpeg
+nul = NUL
+env_ffmpeg = XU_FFMPEG
+dir_ffmpeg1 = C:\ffmpeg\bin
+dir_ffmpeg2 = C:\Program Files\ffmpeg\bin
+reg_key = Software\XuMou\AsciiRenderer
+reg_value = ffmpeg
+substr_duration = Duration: 
+substr_video = Video:
+substr_audio = Audio:
+
+# ---- 命令行自检文案 ----
+cli_usage = 用法：\n  程序 --selftest\n  程序 --render <图片> <输出png> [列数] [格宽] [格高] [填充0/1]\n  程序 --export-text <图片> <输出txt> [列数]\n  程序 --probe <视频>\n  程序 --export-video <输入> <输出> [列数] [fps] [auto|cpu|nvenc|qsv|amf] [h264|hevc] [质量0-2] [填充0/1] [mp4|mkv]
+cli_tmp_prefix = xu-asm-
+cli_usage2 = 用法：
+cli_selftest_begin = == 徐某 ASCII 汇编版自检开始 ==
+cli_atlas = 图集
+cli_render = 渲染
+cli_txt = TXT
+cli_png = PNG
+cli_probe = 探测
+cli_export = 导出
+cli_pass = 通过
+cli_fail = 失败
+cli_ok = 成功
+cli_done = == 自检通过 ==
+cli_abort = == 自检失败 ==
+cli_video = 视频
+cli_audio = 音频
+cli_duration = 时长
+cli_frame = 帧
+cli_result = 结果
+cli_output = 输出
+s_dotprefix = \.
+s_dash_ascii = -ascii-
+s_dash_decode = \xu-decode-
+s_dash_encode = \xu-encode-
+s_log_ext = .log
+ext_mp4 = mp4
+ext_mkv = mkv
+msg_no_ffmpeg_export = 未找到 ffmpeg，无法导出视频（请先定位 ffmpeg.exe）
+msg_input_missing = 输入视频不存在：
+msg_same_path = 输出文件不能与原视频相同
+msg_bad_media = 无法读取视频信息：
+msg_outdir_missing = 输出目录不存在：
+msg_oom = 内存不足，无法导出
+msg_too_big = 输出尺寸过大，请减小列数
+msg_dec_start_fail = 无法启动解码进程
+msg_enc_start_fail = 无法启动编码进程：
+msg_dec_failed = 视频解码失败：
+msg_enc_failed = 视频编码失败：
+msg_enc_exit_early = 编码器提前退出：
+msg_write_fail = 写入编码器失败：
+msg_interrupt = 导出中断：只得到 
+msg_interrupt2 =  帧，期望约 
+msg_interrupt3 =  帧（视频未导出完整）
+msg_noframes = 解码器没有输出任何视频帧
+msg_nofile = 编码器没有生成有效的输出文件
+msg_duration_bad = 导出结果时长异常：实际 
+msg_duration_bad2 =  秒，应为 
+msg_duration_bad3 =  秒
+msg_rename_fail = 无法写入目标文件：
+msg_all_fail = 所有编码器均失败：
+msg_prog_check = 正在检测编码器 
+msg_prog_check2 = （GPU 不可用会自动回退 CPU）
+msg_prog_use = 使用 
+msg_prog_use2 =  导出（
+msg_prog_use3 =  列 × 
+msg_prog_use4 =  行）
+msg_prog_frames = 正在渲染第 
+msg_prog_frames2 =  / 
+msg_prog_frames3 =  帧
+msg_prog_frames_only = 正在渲染第 
+msg_prog_done = 导出完成，共 
+msg_prog_done2 =  帧（
+bitrate_hi = 10M
+bitrate_mid = 6M
+bitrate_lo = 3M
+
+# ---- 控件类名（CreateWindowExW 的 lpClassName，必须是 ASCII 原文） ----
+cls_button = BUTTON
+cls_static = STATIC
+cls_edit = EDIT
+cls_combo = COMBOBOX
+cls_trackbar = msctls_trackbar32
+cls_statusbar = msctls_statusbar32
+cls_progress = msctls_progress32
+ctl_sep = ｜
+ext_png = png
+ext_txt = txt
+frag_one_png =  -frames:v 1 -y 
+filter_exe = 可执行文件\0*.exe\0所有文件\0*.*\0\0
+ext_exe = exe
+

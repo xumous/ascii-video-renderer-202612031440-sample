@@ -1,0 +1,9 @@
+./ascii.go
+./atlas.go
+./cli.go
+./dialog.go
+./ffmpeg.go
+./gui.go
+./imageio.go
+./main.go
+./win32.go

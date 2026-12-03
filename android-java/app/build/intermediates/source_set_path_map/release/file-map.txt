@@ -1,0 +1,7 @@
+com.xumou.ascii.app-pngs-0 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\generated\res\pngs\release
+com.xumou.ascii.app-resValues-1 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\generated\res\resValues\release
+com.xumou.ascii.app-packageReleaseResources-2 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.xumou.ascii.app-packageReleaseResources-3 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.xumou.ascii.app-merged_res-4 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\intermediates\merged_res\release
+com.xumou.ascii.app-main-5 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res
+com.xumou.ascii.app-release-6 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\release\res

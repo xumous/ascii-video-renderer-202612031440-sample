@@ -1,0 +1,26 @@
+[
+  {
+    "merged": "com.xumou.ascii-release-13:/mipmap-hdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii-android-build-14:/mipmap-hdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii-release-13:/mipmap-xxhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii-android-build-14:/mipmap-xxhdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii-release-13:/mipmap-xxxhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii-android-build-14:/mipmap-xxxhdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii-release-13:/mipmap-mdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii-android-build-14:/mipmap-mdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii-release-13:/mipmap-xhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii-android-build-14:/mipmap-xhdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii-release-13:/xml_qtprovider_paths.xml.flat",
+    "source": "com.xumou.ascii-android-build-14:/xml/qtprovider_paths.xml"
+  }
+]

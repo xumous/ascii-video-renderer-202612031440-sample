@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 自适应启动图标（API 26+）。
+     知识点：自适应图标由“背景层 + 前景层”两张图叠加，系统按启动器形状（圆/方/水滴）自动裁剪，
+     所以前景内容必须留在中间 72dp 安全区内（生成脚本已按 66% 缩放）。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 背景层：纯色即可，系统会铺满整块画布。 -->
+    <background android:drawable="@color/ic_launcher_background"/>
+    <!-- 前景层：App.ico 缩放后居中的 PNG（各密度由 tools/make_icons.py 生成）。 -->
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

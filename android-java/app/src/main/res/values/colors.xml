@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 颜色资源。
+     自适应图标需要一个纯色背景层，这里集中定义，方便换主题色。 -->
+<resources>
+    <!-- 自适应图标背景色：与 App.ico 边缘的浅色底接近，换成深色也能被系统自动适配。 -->
+    <color name="ic_launcher_background">#FFF3F6</color>
+    <!-- 画布背景：纯黑，字符画的前景/背景色都是相对黑底设计的。 -->
+    <color name="canvas_black">#FF000000</color>
+    <!-- 状态栏文字颜色：浅灰，黑底上可读。 -->
+    <color name="status_text">#FFB0BEC5</color>
+</resources>

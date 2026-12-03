@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 徐某 ASCII 视频工坊 · JSP MVC 部署描述符（视图全部为 *.jsp） -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+    <display-name>XyxAsciiJsp</display-name> <!-- 应用名 -->
+    <listener>
+        <listener-class>xyx.web.BootListener</listener-class>
+    </listener> <!-- 启动监听 -->
+    <servlet> <!-- REST 控制器 -->
+        <servlet-name>api</servlet-name>
+        <servlet-class>xyx.web.ApiServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>api</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping> <!-- 映射 -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list> <!-- 欢迎页 -->
+</web-app>

@@ -1,0 +1,471 @@
+---
+events:
+  - kind: "message-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineSystem.cmake:200 (message)"
+      - "CMakeLists.txt:14 (project)"
+    message: |
+      The target system is: Android - 1 - aarch64
+      The host system is: Windows - 10.0.26100 - AMD64
+  - kind: "message-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:14 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe 
+      Build flags: -g;-DANDROID;-fdata-sections;-ffunction-sections;-funwind-tables;-fstack-protector-strong;-no-canonical-prefixes;-D_FORTIFY_SOURCE=2;-Wformat;-Werror=format-security
+      Id flags: -c;--target=aarch64-none-linux-android28 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+      
+      The CXX compiler identification is Clang, found in:
+        D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/3.30.5/CompilerIdCXX/CMakeCXXCompilerId.o
+
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:14 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_32b16
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat    -fPIE   -v -MD -MT CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles\\cmTC_32b16.dir\\CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -c C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp
+        Android (12470979, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+        Target: aarch64-none-linux-android28
+        Thread model: posix
+        InstalledDir: C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin
+         (in-process)
+         "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1\\\\bin\\\\CLANG_~1.EXE" -cc1 -triple aarch64-none-linux-android28 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +neon -target-feature +v8a -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k -resource-dir "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18" -dependency-file "CMakeFiles\\\\cmTC_32b16.dir\\\\CMakeCXXCompilerABI.cpp.o.d" -MT CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -internal-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1" -internal-isystem "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/include" -internal-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include" -Wformat -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fcxx-exceptions -fexceptions -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -x c++ C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 18.0.3 based upon LLVM 18.0.3 default target x86_64-w64-windows-gnu
+        ignoring nonexistent directory "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"
+        ignoring nonexistent directory "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1\x0d
+         C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1/lib/clang/18/include\x0d
+         C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android\x0d
+         C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include\x0d
+        End of search list.\x0d
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments   -v CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_32b16   && cd ."
+        Android (12470979, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+        Target: aarch64-none-linux-android28
+        Thread model: posix
+        InstalledDir: C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin
+         "C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin/ld.lld" "--sysroot=C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_32b16 "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtbegin_dynamic.o" "-LC:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/aarch64" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib" --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtend_android.o"\x0d
+
+      exitCode: 0
+  - kind: "message-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:14 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1]
+          add: [C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/lib/clang/18/include]
+          add: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+          add: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+        end of search list found
+        collapse include dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1]
+        collapse include dir [C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/lib/clang/18/include] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include]
+        collapse include dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android]
+        collapse include dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+        implicit include dirs: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/include;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include]
+
+
+  - kind: "message-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:14 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k']
+        ignore line: []
+        ignore line: [Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_32b16]
+        ignore line: [[1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat    -fPIE   -v -MD -MT CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles\\cmTC_32b16.dir\\CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -c C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Android (12470979  based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+        ignore line: [Target: aarch64-none-linux-android28]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin]
+        ignore line: [ (in-process)]
+        ignore line: [ "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1\\\\bin\\\\CLANG_~1.EXE" -cc1 -triple aarch64-none-linux-android28 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +neon -target-feature +v8a -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-7b0t1k -resource-dir "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18" -dependency-file "CMakeFiles\\\\cmTC_32b16.dir\\\\CMakeCXXCompilerABI.cpp.o.d" -MT CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -internal-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1" -internal-isystem "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/include" -internal-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include" -internal-externc-isystem "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include" -Wformat -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fcxx-exceptions -fexceptions -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -x c++ C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 18.0.3 based upon LLVM 18.0.3 default target x86_64-w64-windows-gnu]
+        ignore line: [ignoring nonexistent directory "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/c++/v1\x0d]
+        ignore line: [ C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1/lib/clang/18/include\x0d]
+        ignore line: [ C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android\x0d]
+        ignore line: [ C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include\x0d]
+        ignore line: [End of search list.\x0d]
+        ignore line: [[2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Wl --build-id=sha1 -Wl --no-rosegment -Wl --no-undefined-version -Wl --fatal-warnings -Wl --no-undefined -Qunused-arguments   -v CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_32b16   && cd ."]
+        ignore line: [Android (12470979  based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)]
+        ignore line: [Target: aarch64-none-linux-android28]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin]
+        link line: [ "C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin/ld.lld" "--sysroot=C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=4096 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_32b16 "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtbegin_dynamic.o" "-LC:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/aarch64" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android" "-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib" --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl -lc "C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a" -l:libunwind.a -ldl "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtend_android.o"\x0d]
+          arg [C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin/ld.lld] ==> ignore
+          arg [--sysroot=C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot] ==> ignore
+          arg [-EL] ==> ignore
+          arg [--fix-cortex-a53-843419] ==> ignore
+          arg [-znow] ==> ignore
+          arg [-zrelro] ==> ignore
+          arg [-zmax-page-size=4096] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [aarch64linux] ==> ignore
+          arg [-pie] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/system/bin/linker64] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_32b16] ==> ignore
+          arg [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtbegin_dynamic.o] ==> obj [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtbegin_dynamic.o]
+          arg [-LC:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/aarch64] ==> dir [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/aarch64]
+          arg [-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28] ==> dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28]
+          arg [-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+          arg [-LC:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+          arg [--build-id=sha1] ==> ignore
+          arg [--no-rosegment] ==> ignore
+          arg [--no-undefined-version] ==> ignore
+          arg [--fatal-warnings] ==> ignore
+          arg [--no-undefined] ==> ignore
+          arg [CMakeFiles/cmTC_32b16.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+          arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+          arg [-ldl] ==> lib [dl]
+          arg [-lc] ==> lib [c]
+          arg [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+          arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+          arg [-ldl] ==> lib [dl]
+          arg [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtend_android.o] ==> obj [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtend_android.o]
+        linker tool for 'CXX': C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin/ld.lld
+        remove lib [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+        remove lib [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/libclang_rt.builtins-aarch64-android.a]
+        collapse library dir [C:\\\\Users\\\\MASTER~1\\\\AppData\\\\Local\\\\Android\\\\Sdk\\\\ndk\\\\272~1.124\\\\TOOLCH~1\\\\llvm\\\\prebuilt\\\\WINDOW~1/lib/clang/18/lib/linux/aarch64] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64]
+        collapse library dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28]
+        collapse library dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android]
+        collapse library dir [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib] ==> [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+        implicit libs: [-l:libunwind.a;dl;c;-l:libunwind.a;dl]
+        implicit objs: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtbegin_dynamic.o;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/crtend_android.o]
+        implicit dirs: [C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/lib/clang/18/lib/linux/aarch64;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android;C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib]
+        implicit fwks: []
+
+
+  - kind: "message-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:14 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Users/MASTER~1/AppData/Local/Android/Sdk/ndk/272~1.124/TOOLCH~1/llvm/prebuilt/WINDOW~1/bin/ld.lld" "-v"
+      LLD 18.0.3 (compatible with GNU linkers)
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/FindThreads.cmake:99 (CHECK_CXX_SOURCE_COMPILES)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake:36 (find_dependency)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Dependencies.cmake:35 (_qt_internal_find_third_party_dependencies)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Config.cmake:172 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/kwin"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_b7a82
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -DCMAKE_HAVE_LIBC_PTHREAD  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_b7a82.dir/src.cxx.o -MF CMakeFiles\\cmTC_b7a82.dir\\src.cxx.o.d -o CMakeFiles/cmTC_b7a82.dir/src.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy/src.cxx
+        FAILED: CMakeFiles/cmTC_b7a82.dir/src.cxx.o 
+        C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -DCMAKE_HAVE_LIBC_PTHREAD  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_b7a82.dir/src.cxx.o -MF CMakeFiles\\cmTC_b7a82.dir\\src.cxx.o.d -o CMakeFiles/cmTC_b7a82.dir/src.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy/src.cxx
+        D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-8j5aoy/src.cxx:13:3: error: use of undeclared identifier 'pthread_cancel'
+           13 |   pthread_cancel(thread);
+              |   ^\x0d
+        1 error generated.\x0d
+        ninja: build stopped: subcommand failed.
+
+      exitCode: 1
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/FindThreads.cmake:136 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/FindThreads.cmake:169 (_threads_check_flag_pthread)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake:36 (find_dependency)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Dependencies.cmake:35 (_qt_internal_find_third_party_dependencies)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Config.cmake:172 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    checks:
+      - "Check if compiler accepts -pthread"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-2w55ln"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-2w55ln"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/kwin"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "THREADS_HAVE_PTHREAD_ARG"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-2w55ln'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_f0838
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_f0838.dir/CheckForPthreads.cxx.o -MF CMakeFiles\\cmTC_f0838.dir\\CheckForPthreads.cxx.o.d -o CMakeFiles/cmTC_f0838.dir/CheckForPthreads.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-2w55ln/CheckForPthreads.cxx
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_f0838.dir/CheckForPthreads.cxx.o -o cmTC_f0838  -pthread  -latomic -lm && cd ."
+
+      exitCode: 0
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/FindWrapAtomic.cmake:36 (check_cxx_source_compiles)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake:36 (find_dependency)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Core/Qt6CoreDependencies.cmake:35 (_qt_internal_find_third_party_dependencies)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Core/Qt6CoreConfig.cmake:45 (include)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Config.cmake:233 (find_package)"
+      - "CMakeLists.txt:25 (find_package)"
+    checks:
+      - "Performing Test HAVE_STDATOMIC"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-c2273h"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-c2273h"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/kwin"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "HAVE_STDATOMIC"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-c2273h'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_bfa71
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -DHAVE_STDATOMIC  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_bfa71.dir/src.cxx.o -MF CMakeFiles\\cmTC_bfa71.dir\\src.cxx.o.d -o CMakeFiles/cmTC_bfa71.dir/src.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-c2273h/src.cxx
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_bfa71.dir/src.cxx.o -o cmTC_bfa71  -latomic -lm && cd ."
+
+      exitCode: 0
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules/FindEGL.cmake:128 (check_cxx_source_compiles)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/FindGLESv2.cmake:13 (find_package)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake:36 (find_dependency)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Gui/Qt6GuiDependencies.cmake:36 (_qt_internal_find_third_party_dependencies)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake:43 (include)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Config.cmake:233 (find_package)"
+      - "CMakeLists.txt:25 (find_package)"
+    checks:
+      - "Performing Test HAVE_EGL"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-b0l78n"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-b0l78n"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/kwin"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "HAVE_EGL"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-b0l78n'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_d6378
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -DHAVE_EGL  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_d6378.dir/src.cxx.o -MF CMakeFiles\\cmTC_d6378.dir\\src.cxx.o.d -o CMakeFiles/cmTC_d6378.dir/src.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-b0l78n/src.cxx
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_d6378.dir/src.cxx.o -o cmTC_d6378  "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/libEGL.so"  -latomic -lm && cd ."
+
+      exitCode: 0
+  - kind: "try_compile-v1"
+    backtrace:
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CheckCXXSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/FindGLESv2.cmake:28 (check_cxx_source_compiles)"
+      - "C:/Qt2025/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake:36 (find_dependency)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Gui/Qt6GuiDependencies.cmake:36 (_qt_internal_find_third_party_dependencies)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake:43 (include)"
+      - "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/Qt6Config.cmake:233 (find_package)"
+      - "CMakeLists.txt:25 (find_package)"
+    checks:
+      - "Performing Test HAVE_GLESv2"
+    directories:
+      source: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-bz6e31"
+      binary: "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-bz6e31"
+    cmakeVariables:
+      ANDROID_ABI: "arm64-v8a"
+      ANDROID_ARM_MODE: "thumb"
+      ANDROID_NATIVE_API_LEVEL: "28"
+      ANDROID_NDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018"
+      ANDROID_PIE: "TRUE"
+      ANDROID_PLATFORM: "android-28"
+      ANDROID_SDK_ROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk"
+      ANDROID_STL: "c++_shared"
+      ANDROID_TOOLCHAIN: "clang"
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang-scan-deps.exe"
+      CMAKE_CXX_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_CXX_FLAGS: "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  "
+      CMAKE_CXX_FLAGS_DEBUG: "-fno-limit-debug-info "
+      CMAKE_C_COMPILER_TARGET: "aarch64-none-linux-android28"
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  "
+      CMAKE_MODULE_PATH: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/platforms;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/extra-cmake-modules/find-modules;C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake/Qt6/3rdparty/kwin"
+      CMAKE_POSITION_INDEPENDENT_CODE: "TRUE"
+      CMAKE_SYSROOT: "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot"
+      QT_ADDITIONAL_PACKAGES_PREFIX_PATH: ""
+      QT_CHAINLOAD_TOOLCHAIN_FILE: ""
+      QT_TOOLCHAIN_INCLUDE_FILE: ""
+      QT_TOOLCHAIN_RELOCATABLE_CMAKE_DIR: "C:/Qt2025/6.9.2/android_arm64_v8a/lib/cmake"
+      QT_TOOLCHAIN_RELOCATABLE_PREFIX: ""
+    buildResult:
+      variable: "HAVE_GLESv2"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-bz6e31'
+        
+        Run Build Command(s): C:/Qt2025/Tools/Ninja/ninja.exe -v cmTC_746c0
+        [1/2] C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -DHAVE_GLESv2  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -std=gnu++17 -fPIE -MD -MT CMakeFiles/cmTC_746c0.dir/src.cxx.o -MF CMakeFiles\\cmTC_746c0.dir\\src.cxx.o.d -o CMakeFiles/cmTC_746c0.dir/src.cxx.o -c D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/CMakeScratch/TryCompile-bz6e31/src.cxx
+        [2/2] C:\\Windows\\system32\\cmd.exe /C "cd . && C:\\Users\\MASTER~1\\AppData\\Local\\Android\\Sdk\\ndk\\272~1.124\\TOOLCH~1\\llvm\\prebuilt\\WINDOW~1\\bin\\CLANG_~1.EXE --target=aarch64-none-linux-android28 --sysroot="C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot" -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments CMakeFiles/cmTC_746c0.dir/src.cxx.o -o cmTC_746c0  "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/libGLESv2.so"  "C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/lib/aarch64-linux-android/28/libEGL.so"  -latomic -lm && cd ."
+
+      exitCode: 0
+...

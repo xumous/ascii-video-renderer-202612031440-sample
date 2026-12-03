@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 主题样式。
+     要求“界面默认系统样式”，所以直接继承系统 Theme.DeviceDefault，
+     不引入 Material / AndroidX 主题，保证任何 Android 9+ 设备上外观都是原生控件。 -->
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault">
+        <!-- 状态栏与导航栏用纯黑，和字符画画布连成一片，视觉上更沉浸。 -->
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <!-- 窗口背景黑色：画布之外的空白区域也不会闪白。 -->
+        <item name="android:windowBackground">#FF000000</item>
+        <!-- 标题栏文字颜色，默认系统值即可，这里显式写黑底白字。 -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

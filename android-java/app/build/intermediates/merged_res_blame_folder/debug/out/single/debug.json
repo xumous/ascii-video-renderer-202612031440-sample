@@ -1,0 +1,118 @@
+[
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xhdpi_ic_launcher_alt.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xhdpi/ic_launcher_alt.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxxhdpi/ic_launcher_round.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-hdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-hdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxhdpi_ic_launcher_alt.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxhdpi/ic_launcher_alt.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher_alt.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxxhdpi/ic_launcher_alt.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-hdpi_ic_launcher_alt_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-hdpi/ic_launcher_alt_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xhdpi/ic_launcher_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-hdpi/ic_launcher_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxxhdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxhdpi/ic_launcher_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-hdpi_ic_launcher_round.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-hdpi/ic_launcher_round.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher_alt_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxxhdpi/ic_launcher_alt_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-anydpi-v26/ic_launcher_round.xml"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xhdpi_ic_launcher_alt_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xhdpi/ic_launcher_alt_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-mdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-mdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-mdpi_ic_launcher_alt_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-mdpi/ic_launcher_alt_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-mdpi_ic_launcher_round.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-mdpi/ic_launcher_round.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxhdpi/ic_launcher.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/layout_activity_main.xml.flat",
+    "source": "com.xumou.ascii.app-main-6:/layout/activity_main.xml"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxhdpi/ic_launcher_round.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xhdpi_ic_launcher_round.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xhdpi/ic_launcher_round.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xxhdpi_ic_launcher_alt_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xxhdpi/ic_launcher_alt_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-hdpi_ic_launcher_alt.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-hdpi/ic_launcher_alt.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-mdpi/ic_launcher_foreground.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher_alt.xml.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-anydpi-v26/ic_launcher_alt.xml"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-mdpi_ic_launcher_alt.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-mdpi/ic_launcher_alt.png"
+  },
+  {
+    "merged": "com.xumou.ascii.app-merged_res-4:/mipmap-xhdpi_ic_launcher.png.flat",
+    "source": "com.xumou.ascii.app-main-6:/mipmap-xhdpi/ic_launcher.png"
+  }
+]

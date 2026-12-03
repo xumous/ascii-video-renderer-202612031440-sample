@@ -1,0 +1,36 @@
+R_DEF: Internal format may change without notice
+local
+color canvas_black
+color ic_launcher_background
+color status_text
+id btn_about
+id btn_export_txt
+id btn_export_video
+id btn_open_image
+id btn_open_video
+id btn_play_pause
+id btn_save_png
+id btn_selftest
+id btn_stop
+id chk_fill
+id chk_loop
+id lbl_columns
+id lbl_fps
+id lbl_volume
+id sb_columns
+id sb_fps
+id sb_volume
+id txt_hint
+id txt_size
+id view_ascii
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_alt
+mipmap ic_launcher_alt_foreground
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
+string app_name
+string hint_empty
+string status_idle
+string title_main
+style AppTheme

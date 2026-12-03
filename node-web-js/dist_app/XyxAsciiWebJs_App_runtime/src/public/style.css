@@ -1,0 +1,349 @@
+/* 徐某 ASCII 字符视频播放/导出器 · Node.js 网页版样式
+ * 设计原则（SPEC 第 5 节）：默认系统样式、不花哨；字符画布黑底、等比最大填充；
+ * 控制面板紧凑、参数可读；状态栏永远显示“列×行 · 4×8 px · 输出 W×H · 徐某”。
+ */
+
+/* 全局重置：去掉浏览器默认的 margin/padding，避免不同浏览器排版差异 */
+* {
+    box-sizing: border-box; /* 宽高包含内边距与边框，尺寸计算更直观 */
+}
+
+/* html/body 撑满视口，作为纵向 flex 容器的基础 */
+html, body {
+    height: 100%; /* 让 main 能按剩余高度伸缩 */
+    margin: 0; /* 去掉默认外边距 */
+    padding: 0; /* 去掉默认内边距 */
+}
+
+/* body：系统默认字体栈，浅灰背景，整体纵向排列 */
+body {
+    display: flex; /* 顶栏 / 主体 / 状态栏三段式 */
+    flex-direction: column; /* 纵向排列 */
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; /* 中文优先黑体 */
+    font-size: 13px; /* 面板文字大小，和桌面版控件接近 */
+    color: #202020; /* 正文深灰，避免纯黑刺眼 */
+    background: #f2f3f5; /* 浅灰底，衬托黑色画布 */
+    overflow: hidden; /* 页面本身不滚动，滚动交给画布区 */
+}
+
+/* 顶部标题栏 */
+.topbar {
+    display: flex; /* 标题与徽标左右分布 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 两端对齐 */
+    padding: 8px 14px; /* 内边距 */
+    background: #ffffff; /* 白底 */
+    border-bottom: 1px solid #dcdfe3; /* 细分隔线 */
+    flex: none; /* 不参与高度伸缩 */
+}
+
+/* 主标题 */
+.topbar h1 {
+    margin: 0; /* 去掉默认外边距 */
+    font-size: 15px; /* 比正文稍大 */
+    font-weight: 600; /* 中粗 */
+    white-space: nowrap; /* 不换行，窄屏时由下面的徽标换行 */
+}
+
+/* 端口/技术栈徽标 */
+.badge {
+    font-size: 12px; /* 小字 */
+    color: #666; /* 灰色次要信息 */
+    background: #f5f6f8; /* 浅底 */
+    border: 1px solid #e3e5e8; /* 描边 */
+    border-radius: 3px; /* 圆角 */
+    padding: 2px 8px; /* 内边距 */
+    white-space: nowrap; /* 不换行 */
+}
+
+/* 主体区域：左侧画布 + 右侧面板 */
+.layout {
+    flex: 1 1 auto; /* 占据除顶栏/状态栏外的全部高度 */
+    display: flex; /* 横向排列 */
+    min-height: 0; /* 关键：允许子项在 flex 中正确收缩（否则画布会撑破） */
+}
+
+/* 画布舞台：黑底、居中、裁剪溢出 */
+.stage {
+    position: relative; /* 作为空状态提示与拖拽遮罩的定位父级 */
+    flex: 1 1 auto; /* 占满剩余宽度 */
+    display: flex; /* 内部画布居中 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    background: #000000; /* 字符画黑底（与渲染输出一致） */
+    overflow: hidden; /* 画布超出就裁剪，不出现滚动条 */
+    min-width: 0; /* 允许在窄屏下收缩 */
+}
+
+/* 画布：等比最大填充整个舞台（object-fit: contain 保证比例不变、四周自动留黑边） */
+#screen {
+    width: 100%; /* 撑满舞台宽度 */
+    height: 100%; /* 撑满舞台高度 */
+    object-fit: contain; /* 关键：按原比例缩放到最大，多出的部分留黑边（等价桌面版的等比最大填充） */
+    display: block; /* 去掉行内元素底部空隙 */
+    background: #000000; /* 留黑边区域也是黑底 */
+    image-rendering: auto; /* 让浏览器平滑缩放，字符边缘不至于锯齿 */
+}
+
+/* 空状态提示：绝对居中，灰色文字 */
+.empty {
+    position: absolute; /* 叠在画布上方 */
+    left: 50%; /* 水平居中 */
+    top: 50%; /* 垂直居中 */
+    transform: translate(-50%, -50%); /* 按自身尺寸回退一半 */
+    color: #8a8f96; /* 灰字 */
+    font-size: 14px; /* 稍大 */
+    pointer-events: none; /* 不阻挡鼠标拖拽事件 */
+    text-align: center; /* 多行时居中 */
+}
+
+/* 拖拽高亮遮罩：默认隐藏，拖动文件到舞台上时显示 */
+.dropmask {
+    position: absolute; /* 覆盖整个舞台 */
+    inset: 0; /* 上下左右都贴边 */
+    display: none; /* 默认不显示 */
+    align-items: center; /* 文字垂直居中 */
+    justify-content: center; /* 文字水平居中 */
+    background: rgba(20, 120, 220, 0.18); /* 半透明蓝，提示可放置 */
+    border: 2px dashed #1478dc; /* 虚线边框 */
+    color: #ffffff; /* 白字 */
+    font-size: 15px; /* 醒目 */
+    pointer-events: none; /* 事件仍落到舞台 */
+}
+
+/* 舞台处于拖拽状态时显示遮罩（由 JS 添加 dragging 类） */
+.stage.dragging .dropmask {
+    display: flex; /* 显示 */
+}
+
+/* 右侧控制面板 */
+.panel {
+    flex: 0 0 288px; /* 固定 288px 宽，不参与伸缩 */
+    padding: 10px; /* 内边距 */
+    background: #ffffff; /* 白底 */
+    border-left: 1px solid #dcdfe3; /* 与画布的分隔线 */
+    overflow-y: auto; /* 控件多时纵向滚动 */
+    display: flex; /* 控件纵向排列 */
+    flex-direction: column; /* 纵向 */
+    gap: 8px; /* 控件间距统一 */
+}
+
+/* 面板里所有按钮的基础样式（系统风格） */
+.panel button {
+    padding: 6px 10px; /* 内边距 */
+    font-size: 13px; /* 与面板文字一致 */
+    font-family: inherit; /* 继承中文字体 */
+    color: #202020; /* 深灰字 */
+    background: #f7f8fa; /* 浅灰底 */
+    border: 1px solid #c9cdd3; /* 描边 */
+    border-radius: 3px; /* 小圆角 */
+    cursor: pointer; /* 手型光标 */
+    white-space: nowrap; /* 不换行 */
+}
+
+/* 按钮悬停：加深底色，给出可点击反馈 */
+.panel button:hover {
+    background: #eceff3; /* 悬停色 */
+}
+
+/* 按钮按下：轻微内凹效果 */
+.panel button:active {
+    background: #dfe3e8; /* 按下色 */
+}
+
+/* 主导按钮（打开文件）：使用系统蓝，视觉上更醒目 */
+.panel button.primary {
+    background: #1478dc; /* 蓝色 */
+    border-color: #0f63b8; /* 深一点的边框 */
+    color: #ffffff; /* 白字 */
+    font-weight: 600; /* 中粗 */
+}
+
+/* 主导按钮悬停 */
+.panel button.primary:hover {
+    background: #0f6ac6; /* 稍深 */
+}
+
+/* 横向按钮行：多个按钮并排 */
+.row {
+    display: flex; /* 横向 */
+    gap: 8px; /* 间距 */
+}
+
+/* 行内按钮等分宽度 */
+.row button {
+    flex: 1 1 0; /* 平均分配 */
+}
+
+/* 服务器路径输入行 */
+.pathrow {
+    display: flex; /* 输入框 + 按钮 */
+    gap: 6px; /* 间距 */
+}
+
+/* 路径输入框 */
+.pathrow input {
+    flex: 1 1 auto; /* 占满剩余宽度 */
+    min-width: 0; /* 允许收缩 */
+    padding: 5px 6px; /* 内边距 */
+    font-size: 12px; /* 小字 */
+    font-family: inherit; /* 继承字体 */
+    border: 1px solid #c9cdd3; /* 描边 */
+    border-radius: 3px; /* 圆角 */
+    background: #ffffff; /* 白底 */
+}
+
+/* 路径行按钮不参与等分 */
+.pathrow button {
+    flex: 0 0 auto; /* 按内容宽度 */
+}
+
+/* 导出进度容器 */
+.progress {
+    display: none; /* 默认隐藏，导出时由 JS 显示 */
+    flex-direction: column; /* 进度条在上、文字在下 */
+    gap: 6px; /* 间距 */
+    padding: 8px; /* 内边距 */
+    border: 1px solid #e3e5e8; /* 描边 */
+    border-radius: 3px; /* 圆角 */
+    background: #fafbfc; /* 极浅底 */
+}
+
+/* 进度条轨道 */
+.progress .bar {
+    height: 10px; /* 高度 */
+    background: #e6e9ed; /* 轨道底色 */
+    border-radius: 5px; /* 圆角 */
+    overflow: hidden; /* 裁剪填充条圆角 */
+}
+
+/* 进度条填充 */
+.progress .fill {
+    height: 100%; /* 撑满轨道 */
+    width: 0%; /* 初始 0，由 JS 设置 */
+    background: #1478dc; /* 蓝色进度 */
+    transition: width 0.2s linear; /* 平滑变化，避免闪烁 */
+}
+
+/* 进度文字 */
+.progress .ptext {
+    font-size: 12px; /* 小字 */
+    color: #555; /* 灰色 */
+    word-break: break-all; /* 长错误信息换行 */
+    max-height: 72px; /* 限制高度 */
+    overflow-y: auto; /* 超出滚动 */
+}
+
+/* 下载结果链接 */
+.progress .dl {
+    flex: 1 1 auto; /* 占据剩余宽度 */
+    display: flex; /* 垂直居中 */
+    align-items: center; /* 居中 */
+    justify-content: center; /* 居中 */
+    font-size: 12px; /* 小字 */
+    color: #ffffff; /* 白字 */
+    background: #1f9d55; /* 绿色表示成功 */
+    border-radius: 3px; /* 圆角 */
+    text-decoration: none; /* 去掉下划线 */
+    padding: 6px 8px; /* 内边距 */
+}
+
+/* 参数控件（滑块）标签 */
+.ctl {
+    display: flex; /* 文字在上、滑块在下 */
+    flex-direction: column; /* 纵向 */
+    gap: 2px; /* 间距 */
+    font-size: 12px; /* 小字 */
+    color: #444; /* 中灰 */
+}
+
+/* 滑块本身：占满宽度，使用系统默认外观 */
+.ctl input[type="range"] {
+    width: 100%; /* 撑满面板 */
+    margin: 0; /* 去掉默认外边距 */
+}
+
+/* 数值高亮 */
+.ctl b {
+    color: #1478dc; /* 蓝色数字，便于扫读 */
+    font-weight: 600; /* 中粗 */
+}
+
+/* 复选框行 */
+.check {
+    display: flex; /* 复选框与文字同行 */
+    align-items: center; /* 垂直居中 */
+    gap: 6px; /* 间距 */
+    font-size: 12px; /* 小字 */
+    color: #444; /* 中灰 */
+}
+
+/* 媒体信息块 */
+.info {
+    font-size: 12px; /* 小字 */
+    color: #555; /* 灰字 */
+    line-height: 1.5; /* 行高 */
+    padding: 6px 8px; /* 内边距 */
+    background: #f7f8fa; /* 浅底 */
+    border: 1px solid #e3e5e8; /* 描边 */
+    border-radius: 3px; /* 圆角 */
+    word-break: break-word; /* 超长文件名才换行，避免把“1920×1080”这类数字从中间截断 */
+    overflow-wrap: anywhere; /* 极端长的无空格字符串仍然可以断行，不会撑破面板 */
+}
+
+/* 版本说明块 */
+.version {
+    font-size: 12px; /* 小字 */
+    color: #555; /* 灰字 */
+    line-height: 1.55; /* 行高，多行可读 */
+    border-top: 1px solid #e3e5e8; /* 与上方控件分隔 */
+    padding-top: 8px; /* 分隔线下方留白 */
+    word-break: break-word; /* 长词换行 */
+}
+
+/* 版本说明标题 */
+.version b {
+    color: #202020; /* 深色标题 */
+    display: block; /* 独占一行 */
+    margin-bottom: 4px; /* 与正文间距 */
+}
+
+/* 版本说明段落 */
+.version p {
+    margin: 0; /* 去掉默认外边距 */
+    white-space: pre-line; /* 保留后端返回的换行，但合并多余空格 */
+}
+
+/* 底部状态栏 */
+.statusbar {
+    flex: none; /* 固定高度 */
+    display: flex; /* 左右分布 */
+    justify-content: space-between; /* 两端对齐 */
+    align-items: center; /* 垂直居中 */
+    gap: 12px; /* 两端之间留白 */
+    padding: 5px 14px; /* 内边距 */
+    font-size: 12px; /* 小字 */
+    color: #555; /* 灰字 */
+    background: #ffffff; /* 白底 */
+    border-top: 1px solid #dcdfe3; /* 顶部分隔线 */
+}
+
+/* 状态栏左右两段都允许省略号，避免长文本撑破布局 */
+.statusbar span {
+    white-space: nowrap; /* 不换行 */
+    overflow: hidden; /* 超出隐藏 */
+    text-overflow: ellipsis; /* 省略号 */
+}
+
+/* 右侧状态固定不收缩（格式由 SPEC 规定） */
+#status {
+    flex: 0 0 auto; /* 按内容宽度 */
+    color: #333; /* 比左侧提示更深 */
+}
+
+/* 窄屏适配：面板变窄时缩小宽度，保证画布仍有空间 */
+@media (max-width: 900px) {
+    .panel {
+        flex-basis: 236px; /* 更窄的面板 */
+    }
+}

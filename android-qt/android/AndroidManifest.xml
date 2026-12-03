@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+  ============================================================================
+  徐某 ASCII 字符视频 · Android 清单文件
+  ============================================================================
+  说明：
+    1. package 属性的值由 androiddeployqt 依据 CMake 里的 QT_ANDROID_PACKAGE_NAME
+       覆盖（这里写的是同一份值，便于阅读）；
+    2. 版本号占位符（INSERT_VERSION_CODE / INSERT_VERSION_NAME）必须保留，
+       androiddeployqt 会把 CMake 里的版本号填进去；
+    3. 权限：读取媒体文件需要 READ_EXTERNAL_STORAGE（API 28~32）或
+       READ_MEDIA_VIDEO（API 33 以上）。导出目录用应用外部私有目录，不需要写权限。
+  ============================================================================
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.xumou.ascii"
+          android:installLocation="auto"
+          android:versionCode="-- %%INSERT_VERSION_CODE%% --"
+          android:versionName="-- %%INSERT_VERSION_NAME%% --">
+    <!-- Android 9~12 读取外部媒体文件需要的权限 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+                     android:maxSdkVersion="32"/>
+    <!-- Android 13+ 细分的视频读取权限 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <!-- Android 13+ 细分的图片读取权限（打开图片功能需要） -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- 播放视频/音频需要网络以外的媒体能力，这里不需要 INTERNET，故不声明 -->
+    <!-- %%INSERT_PERMISSIONS -->
+    <!-- %%INSERT_FEATURES -->
+    <supports-screens
+            android:anyDensity="true"
+            android:largeScreens="true"
+            android:normalScreens="true"
+            android:smallScreens="true"/>
+    <application
+            android:name="org.qtproject.qt.android.bindings.QtApplication"
+            android:hardwareAccelerated="true"
+            android:label="徐某 ASCII 字符视频"
+            android:icon="@mipmap/ic_launcher"
+            android:requestLegacyExternalStorage="true"
+            android:allowBackup="true"
+            android:fullBackupOnly="false">
+        <activity
+                android:name="org.qtproject.qt.android.bindings.QtActivity"
+                android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
+                android:label="徐某 ASCII 字符视频"
+                android:launchMode="singleTop"
+                android:screenOrientation="unspecified"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <meta-data
+                    android:name="android.app.lib_name"
+                    android:value="-- %%INSERT_APP_LIB_NAME%% --"/>
+
+            <meta-data
+                    android:name="android.app.arguments"
+                    android:value="-- %%INSERT_APP_ARGUMENTS%% --"/>
+        </activity>
+
+        <!-- Qt 自带的 FileProvider：用于把内部文件以 content:// 分享出去 -->
+        <provider
+                android:name="androidx.core.content.FileProvider"
+                android:authorities="${applicationId}.qtprovider"
+                android:exported="false"
+                android:grantUriPermissions="true">
+            <meta-data
+                    android:name="android.support.FILE_PROVIDER_PATHS"
+                    android:resource="@xml/qtprovider_paths"/>
+        </provider>
+    </application>
+</manifest>

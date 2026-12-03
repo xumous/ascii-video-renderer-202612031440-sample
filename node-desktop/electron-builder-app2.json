@@ -1,0 +1,45 @@
+{
+  "appId": "cn.xumou.asciivideo",
+  "productName": "徐某ASCII视频渲染器",
+  "copyright": "徐某",
+  "directories": {
+    "output": "dist_app",
+    "buildResources": "assets"
+  },
+  "files": [
+    "src/**/*",
+    "assets/**/*",
+    "package.json",
+    "!**/*.map",
+    "!**/*.md"
+  ],
+  "extraResources": [
+    {
+      "from": "ffmpeg",
+      "to": "ffmpeg"
+    },
+    {
+      "from": "assets",
+      "to": "assets"
+    }
+  ],
+  "asar": true,
+  "compression": "normal",
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "assets/App2.ico",
+    "artifactName": "XuMouAsciiVideo-${version}-App2.exe",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "XuMouAsciiVideo-${version}-App2.exe",
+    "requestExecutionLevel": "user"
+  }
+}

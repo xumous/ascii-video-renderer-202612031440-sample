@@ -1,0 +1,102 @@
+// =============================================================================
+// 徐某 ASCII 字符视频 · Android Gradle 构建脚本
+// -----------------------------------------------------------------------------
+// 本文件基于 Qt 6.9.2 官方模板（$QT/src/android/templates/build.gradle）改写：
+//   * 保留 androiddeployqt 注入的变量（androidPackageName / qtAndroidDir 等）；
+//   * java.srcDirs 加入 'src'，让 android/src/com/xumou/ascii/*.java 参与编译
+//     （JNI 桥接类就在这里）；
+//   * 打开 Java 8 语法支持，AGP 8 默认要求；
+//   * 关闭 lint 阻断，避免打包被风格检查卡住。
+// 注意：androidBuildToolsVersion / androidCompileSdkVersion 等变量由
+//       gradle.properties 提供，该文件由 androiddeployqt 自动生成，不要手改。
+// =============================================================================
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // Android Gradle Plugin 版本，与 Qt 6.9.2 模板保持一致。
+        //noinspection AndroidGradlePluginVersion
+        classpath 'com.android.tools.build:gradle:8.8.0'
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+// qtGradlePluginType 由 androiddeployqt 写入（com.android.application 或 library）。
+apply plugin: qtGradlePluginType
+
+dependencies {
+    // Qt 会把依赖 jar/aar 放到 libs 目录。
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+    // Qt 6 Android 依赖 androidx.core（FileProvider 等）。
+    //noinspection GradleDependency
+    implementation 'androidx.core:core:1.16.0'
+}
+
+android {
+    // 包名：由 androiddeployqt 从 CMake 的 QT_ANDROID_PACKAGE_NAME 注入。
+    namespace = androidPackageName
+
+    // 编译 SDK / 构建工具 / NDK 版本都由 gradle.properties 提供。
+    compileSdkVersion androidCompileSdkVersion
+    buildToolsVersion androidBuildToolsVersion
+    ndkVersion = androidNdkVersion
+
+    sourceSets {
+        main {
+            // 清单文件使用我们自定义的（带中文应用名与图标）。
+            manifest.srcFile 'AndroidManifest.xml'
+            // Java 源目录：Qt 自带 + 本项目 android/src（JNI 桥接类）。
+            java.srcDirs = [qtAndroidDir + '/src', 'src', 'java']
+            aidl.srcDirs = [qtAndroidDir + '/src', 'src', 'aidl']
+            // 资源目录：Qt 自带 + 本项目 res（启动图标）。
+            res.srcDirs = [qtAndroidDir + '/res', 'res']
+            resources.srcDirs = ['resources']
+            renderscript.srcDirs = ['src']
+            // 资源文件（App.ico / App2.ico 随包分发）。
+            assets.srcDirs = ['assets']
+            // Qt 的 .so 由 androiddeployqt 放到 libs 下。
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    tasks.withType(JavaCompile) {
+        // 增量编译，改一个 Java 文件不需要重编全部。
+        options.incremental = true
+    }
+
+    compileOptions {
+        // 使用 Java 8 语法（lambda、try-with-resources 等）。
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        // 风格问题不阻断打包（正式发布前应改回 true 并逐条修复）。
+        abortOnError = false
+    }
+
+    aaptOptions {
+        // Qt 的 .rcc 资源文件本身已压缩，再压缩会拖慢启动且几乎不省空间。
+        noCompress 'rcc'
+    }
+
+    defaultConfig {
+        // 只保留英文资源，减小 APK 体积（Qt 自带的多语言资源很多）。
+        resConfig "en"
+        // 最低/目标 SDK 由 androiddeployqt 注入（本项目为 28）。
+        minSdkVersion qtMinSdkVersion
+        targetSdkVersion qtTargetSdkVersion
+        // ABI 过滤：只打包需要的那一两种架构。
+        ndk.abiFilters = qtTargetAbiList.split(",")
+    }
+
+    // 签名配置：release 包在本脚本里不配置签名，由构建脚本用 apksigner 手工签名，
+    // 这样 keystore 口令不会写进源码仓库。
+}

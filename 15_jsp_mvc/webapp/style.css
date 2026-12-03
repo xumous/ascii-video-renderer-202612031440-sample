@@ -1,0 +1,417 @@
+/* 徐某 ASCII 视频工坊 · 网页版样式：深色舞台 + 青绿色强调色，长时间看不累 */
+:root {
+    --bg: #0b0d10; /* 页面底色 */
+    --panel: #14181d; /* 面板底色 */
+    --card: #181e24; /* 卡片 */
+    --line: #232b33; /* 分隔线 */
+    --text: #e8eef5; /* 主文字 */
+    --muted: #8894a2; /* 次要文字 */
+    --accent: #2ee6a8; /* 强调色 */
+    --accent2: #1fb98a; /* 强调色深 */
+    --danger: #ff6b6b; /* 警告 */
+}
+
+* {
+    box-sizing: border-box
+}
+
+/* 让 padding 不影响宽度计算 */
+html, body {
+    height: 100%
+}
+
+/* 满屏 */
+body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #152028 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif
+}
+
+/* 字体与背景 */
+h1, h2 {
+    margin: 0
+}
+
+/* 去默认间距 */
+button {
+    font: inherit;
+    color: var(--text);
+    background: #1e262e;
+    border: 1px solid #2b3540;
+    border-radius: 9px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: .15s
+}
+
+/* 通用按钮 */
+button:hover {
+    background: #27313b;
+    border-color: #3a4753
+}
+
+/* 悬停 */
+button.primary {
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    color: #03120c;
+    border: 0;
+    font-weight: 700
+}
+
+/* 主按钮 */
+button.primary:hover {
+    filter: brightness(1.06)
+}
+
+/* 主按钮悬停 */
+button.wide {
+    width: 100%;
+    margin-top: 8px
+}
+
+/* 通栏按钮 */
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 22px
+}
+
+/* 滑块 */
+input[type=text], select {
+    width: 100%;
+    background: #0e1318;
+    border: 1px solid #2a343e;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    outline: none
+}
+
+/* 输入框 */
+input[type=text]:focus, select:focus {
+    border-color: var(--accent)
+}
+
+/* 聚焦 */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 13, 16, .75);
+    backdrop-filter: blur(8px)
+}
+
+/* 顶栏 */
+.brand {
+    display: flex;
+    gap: 14px;
+    align-items: center
+}
+
+/* 品牌区 */
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #2ee6a8, #1a8cff);
+    color: #04120c;
+    font-weight: 900;
+    font-size: 22px;
+    box-shadow: 0 6px 20px rgba(46, 230, 168, .25)
+}
+
+/* 徽标 */
+.brand h1 {
+    font-size: 18px;
+    letter-spacing: .5px
+}
+
+/* 标题 */
+.brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px
+}
+
+/* 副标题 */
+.top-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+/* 右侧 */
+.badge {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(46, 230, 168, .12);
+    color: var(--accent);
+    border: 1px solid rgba(46, 230, 168, .25)
+}
+
+/* 状态徽标 */
+.badge.ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--line)
+}
+
+/* 次要徽标 */
+.layout {
+    display: grid;
+    grid-template-columns:minmax(0, 1fr) 330px;
+    gap: 16px;
+    padding: 16px 22px 26px;
+    max-width: 1800px;
+    margin: 0 auto
+}
+
+/* 主布局 */
+.stage {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+/* 舞台 */
+.dropzone {
+    position: relative;
+    flex: 1;
+    min-height: 420px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #05070a;
+    display: grid;
+    place-items: center;
+    overflow: hidden
+}
+
+/* 画布容器 */
+.dropzone.drag {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46, 230, 168, .15) inset
+}
+
+/* 拖入高亮 */
+#screen {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    image-rendering: pixelated;
+    display: block
+}
+
+/* 画布：保持像素感 */
+.hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    pointer-events: none;
+    text-align: center
+}
+
+/* 空状态提示 */
+.hint strong {
+    color: var(--text);
+    font-size: 18px
+}
+
+/* 提示标题 */
+.upload-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #0e1318
+}
+
+/* 上传进度条槽 */
+#uploadFill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width .2s
+}
+
+/* 上传进度 */
+.transport {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px
+}
+
+/* 播放控制条 */
+.transport #seek {
+    flex: 1
+}
+
+/* 进度条占满 */
+.time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    min-width: 110px;
+    text-align: right
+}
+
+/* 时间 */
+.vol {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    white-space: nowrap
+}
+
+/* 音量 */
+.vol input {
+    width: 100px
+}
+
+/* 音量条宽 */
+.openrow {
+    display: flex;
+    gap: 8px
+}
+
+/* 打开行 */
+.openrow input {
+    flex: 1
+}
+
+/* 路径输入 */
+.statusline {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 4px
+}
+
+/* 状态行 */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+/* 右侧栏 */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px
+}
+
+/* 卡片 */
+.card h2 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase
+}
+
+/* 卡片标题 */
+.row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px
+}
+
+/* 行 */
+.row b {
+    color: var(--text)
+}
+
+/* 数值 */
+.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    cursor: pointer
+}
+
+/* 勾选 */
+.field {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px
+}
+
+/* 字段 */
+.field select {
+    margin-top: 4px
+}
+
+/* 下拉间距 */
+.checks {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+/* 勾选组 */
+.progress {
+    height: 6px;
+    background: #0e1318;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px
+}
+
+/* 导出进度槽 */
+#exportFill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), #1a8cff);
+    transition: width .2s
+}
+
+/* 导出进度 */
+.small {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 0 0
+}
+
+/* 小字 */
+@media (max-width: 1100px) {
+    .layout {
+        grid-template-columns:1fr
+    }
+
+    .panel {
+        flex-direction: row;
+        flex-wrap: wrap
+    }
+
+    .card {
+        flex: 1 1 240px
+    }
+}
+
+/* 窄屏自适应 */

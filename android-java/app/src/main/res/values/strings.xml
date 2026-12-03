@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 字符串资源。
+     知识点：Android 要求所有界面文案放进 strings.xml，便于本地化与统一修改。 -->
+<resources>
+    <!-- 应用名（桌面图标下方显示的文字）。 -->
+    <string name="app_name">徐某 ASCII 字符视频</string>
+    <!-- 主界面标题（ActionBar 上显示，署名“徐某”）。 -->
+    <string name="title_main">徐某 ASCII 字符视频播放/导出器</string>
+    <!-- 空画布时的提示文字。 -->
+    <string name="hint_empty">点击“打开视频/打开图片”开始\n字符格 4×8 px · 列数 10~800 · 徐某</string>
+    <!-- 状态栏默认文字。 -->
+    <string name="status_idle">就绪 · 字符 4×8 px · 徐某</string>
+</resources>

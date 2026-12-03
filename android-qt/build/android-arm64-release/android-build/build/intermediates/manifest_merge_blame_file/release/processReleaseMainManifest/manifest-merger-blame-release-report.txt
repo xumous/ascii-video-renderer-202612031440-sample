@@ -1,0 +1,214 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<!--
+3  ============================================================================
+4  徐某 ASCII 字符视频 · Android 清单文件
+5  ============================================================================
+6  说明：
+7    1. package 属性的值由 androiddeployqt 依据 CMake 里的 QT_ANDROID_PACKAGE_NAME
+8       覆盖（这里写的是同一份值，便于阅读）；
+9    2. 版本号占位符（INSERT_VERSION_CODE / INSERT_VERSION_NAME）必须保留，
+10       androiddeployqt 会把 CMake 里的版本号填进去；
+11    3. 权限：读取媒体文件需要 READ_EXTERNAL_STORAGE（API 28~32）或
+12       READ_MEDIA_VIDEO（API 33 以上）。导出目录用应用外部私有目录，不需要写权限。
+13  ============================================================================
+14-->
+15<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+16    package="com.xumou.ascii"
+17    android:installLocation="auto"
+18    android:versionCode="6"
+19    android:versionName="6.0" >
+20
+21    <uses-sdk
+22        android:minSdkVersion="28"
+23        android:targetSdkVersion="28" />
+24    <!-- Android 9~12 读取外部媒体文件需要的权限 -->
+25    <uses-permission
+25-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:21:5-22:38
+26        android:name="android.permission.READ_EXTERNAL_STORAGE"
+26-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:21:22-77
+27        android:maxSdkVersion="32" />
+27-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:22:9-35
+28    <!-- Android 13+ 细分的视频读取权限 -->
+29    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+29-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:24:5-75
+29-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:24:22-72
+30    <!-- Android 13+ 细分的图片读取权限（打开图片功能需要） -->
+31    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+31-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:26:5-76
+31-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:26:22-73
+32    <!-- 播放视频/音频需要网络以外的媒体能力，这里不需要 INTERNET，故不声明 -->
+33    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+33-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:28:5-80
+33-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:28:22-76
+34    <uses-permission android:name="android.permission.BLUETOOTH" />
+34-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:29:5-69
+34-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:29:22-65
+35    <uses-permission android:name="android.permission.CAMERA" />
+35-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:30:5-66
+35-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:30:22-62
+36    <uses-permission android:name="android.permission.INTERNET" />
+36-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:31:5-68
+36-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:31:22-64
+37    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+37-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:32:5-81
+37-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:32:22-77
+38    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+38-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:33:5-72
+38-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:33:22-68
+39    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+39-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:34:5-82
+39-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:34:22-78
+40
+41    <supports-screens
+41-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:35:5-39:39
+42        android:anyDensity="true"
+42-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:36:9-34
+43        android:largeScreens="true"
+43-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:37:9-36
+44        android:normalScreens="true"
+44-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:38:9-37
+45        android:smallScreens="true" />
+45-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:39:9-36
+46
+47    <permission
+47-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+48        android:name="com.xumou.ascii.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+48-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+49        android:protectionLevel="signature" />
+49-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+50
+51    <uses-permission android:name="com.xumou.ascii.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+51-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+51-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+52
+53    <application
+53-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:40:5-79:19
+54        android:name="org.qtproject.qt.android.bindings.QtApplication"
+54-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:41:9-71
+55        android:allowBackup="true"
+55-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:46:9-35
+56        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+56-->[androidx.core:core:1.16.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\cd87e00273f71ab1b50eeca4d086fdcf\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+57        android:extractNativeLibs="false"
+58        android:fullBackupOnly="false"
+58-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:47:9-39
+59        android:hardwareAccelerated="true"
+59-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:42:9-43
+60        android:icon="@mipmap/ic_launcher"
+60-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:44:9-43
+61        android:label="徐某 ASCII 字符视频"
+61-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:43:9-38
+62        android:requestLegacyExternalStorage="true" >
+62-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:45:9-52
+63        <activity
+63-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:48:9-67:20
+64            android:name="org.qtproject.qt.android.bindings.QtActivity"
+64-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:49:13-72
+65            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
+65-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:50:13-182
+66            android:exported="true"
+66-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:54:13-36
+67            android:label="徐某 ASCII 字符视频"
+67-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:51:13-42
+68            android:launchMode="singleTop"
+68-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:52:13-43
+69            android:screenOrientation="unspecified" >
+69-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:53:13-52
+70            <intent-filter>
+70-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:55:13-58:29
+71                <action android:name="android.intent.action.MAIN" />
+71-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:56:17-69
+71-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:56:25-66
+72
+73                <category android:name="android.intent.category.LAUNCHER" />
+73-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:57:17-77
+73-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:57:27-74
+74            </intent-filter>
+75
+76            <meta-data
+76-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:60:13-62:53
+77                android:name="android.app.lib_name"
+77-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:61:17-52
+78                android:value="XuMouAsciiAndroid" />
+78-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:62:17-50
+79            <meta-data
+79-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:64:13-66:36
+80                android:name="android.app.arguments"
+80-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:65:17-53
+81                android:value="" />
+81-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:66:17-33
+82        </activity>
+83
+84        <!-- Qt 自带的 FileProvider：用于把内部文件以 content:// 分享出去 -->
+85        <provider
+86            android:name="androidx.core.content.FileProvider"
+86-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:71:13-62
+87            android:authorities="com.xumou.ascii.qtprovider"
+87-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:72:13-62
+88            android:exported="false"
+88-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:73:13-37
+89            android:grantUriPermissions="true" >
+89-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:74:13-47
+90            <meta-data
+90-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:75:13-77:59
+91                android:name="android.support.FILE_PROVIDER_PATHS"
+91-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:76:17-67
+92                android:resource="@xml/qtprovider_paths" />
+92-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build\AndroidManifest.xml:77:17-57
+93        </provider>
+94        <provider
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+95            android:name="androidx.startup.InitializationProvider"
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:25:13-67
+96            android:authorities="com.xumou.ascii.androidx-startup"
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:26:13-68
+97            android:exported="false" >
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:27:13-37
+98            <meta-data
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+99                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+100                android:value="androidx.startup" />
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+101        </provider>
+102
+103        <receiver
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+104            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+105            android:directBootAware="false"
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+106            android:enabled="true"
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+107            android:exported="true"
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+108            android:permission="android.permission.DUMP" >
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+109            <intent-filter>
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+110                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+111            </intent-filter>
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+113                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+114            </intent-filter>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+116                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+117            </intent-filter>
+118            <intent-filter>
+118-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+119                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Master Xu\.gradle\caches\8.12\transforms\b69fddadd08775edbdbfcc16b1ca3b40\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+120            </intent-filter>
+121        </receiver>
+122    </application>
+123
+124</manifest>

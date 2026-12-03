@@ -1,0 +1,113 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<!--
+3 徐某 ASCII 字符视频播放/导出器 —— 应用清单。
+4     知识点：Android 的“四大组件”都必须在这里登记，否则运行时找不到；
+5     权限也要在这里声明，运行时再按需申请（API 23+ 的危险权限模型）。
+6-->
+7<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+8    package="com.xumou.ascii"
+9    android:versionCode="1"
+10    android:versionName="1.0" >
+11
+12    <uses-sdk
+13        android:minSdkVersion="28"
+14        android:targetSdkVersion="34" />
+15
+16    <!--
+17         旧系统（API 28）写公共目录需要写外部存储权限；API 29+ 用 MediaStore 写入，不再需要。
+18         maxSdkVersion=28 让新系统不会看到这条权限，避免“申请了却被系统自动拒绝”的困惑。
+19    -->
+20    <uses-permission
+20-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:9:5-11:38
+21        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+21-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:10:9-65
+22        android:maxSdkVersion="28" />
+22-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:11:9-35
+23    <!--
+24     打开视频/图片用的是 SAF（系统文件选择器），不需要读存储权限，
+25         本应用不采集摄像头/麦克风数据，因此没有其它运行时权限。
+26    -->
+27    <!--
+28 应用节点：名称、图标、主题、备份策略。
+29         allowBackup=false：本应用没有需要备份的用户数据，关掉可避免被云备份拉起。
+30    -->
+31    <application
+31-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:18:5-53:19
+32        android:allowBackup="false"
+32-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:19:9-36
+33        android:extractNativeLibs="false"
+34        android:hardwareAccelerated="true"
+34-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:25:9-43
+35        android:icon="@mipmap/ic_launcher"
+35-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:20:9-43
+36        android:label="@string/app_name"
+36-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:21:9-41
+37        android:largeHeap="true"
+37-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:26:9-33
+38        android:roundIcon="@mipmap/ic_launcher_round"
+38-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:22:9-54
+39        android:supportsRtl="true"
+39-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:23:9-35
+40        android:theme="@style/AppTheme" >
+40-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:24:9-40
+41
+42        <!--
+43             唯一的主 Activity：字符画预览 + 控制面板全部在这一个页面里完成。
+44             exported=true + LAUNCHER intent-filter：让它出现在桌面上可被点击启动。
+45        -->
+46        <activity
+46-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:30:9-52:20
+47            android:name="com.xumou.ascii.MainActivity"
+47-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:31:13-41
+48            android:configChanges="orientation|screenSize|keyboardHidden"
+48-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:33:13-74
+49            android:exported="true"
+49-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:32:13-36
+50            android:screenOrientation="fullSensor"
+50-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:34:13-51
+51            android:windowSoftInputMode="adjustResize" >
+51-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:35:13-55
+52            <intent-filter>
+52-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:36:13-39:29
+53                <action android:name="android.intent.action.MAIN" />
+53-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:37:17-69
+53-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:37:25-66
+54
+55                <category android:name="android.intent.category.LAUNCHER" />
+55-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:38:17-77
+55-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:38:27-74
+56            </intent-filter>
+57
+58            <!-- 支持从其它应用“分享/打开方式”直接把视频发给本应用。 -->
+59            <intent-filter>
+59-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:42:13-46:29
+60                <action android:name="android.intent.action.VIEW" />
+60-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:43:17-69
+60-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:43:25-66
+61
+62                <category android:name="android.intent.category.DEFAULT" />
+62-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:44:17-76
+62-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:44:27-73
+63
+64                <data android:mimeType="video/*" />
+64-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:45:17-52
+64-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:45:23-49
+65            </intent-filter>
+66            <intent-filter>
+66-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:47:13-51:29
+67                <action android:name="android.intent.action.VIEW" />
+67-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:43:17-69
+67-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:43:25-66
+68
+69                <category android:name="android.intent.category.DEFAULT" />
+69-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:44:17-76
+69-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:44:27-73
+70
+71                <data android:mimeType="image/*" />
+71-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:45:17-52
+71-->D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\AndroidManifest.xml:45:23-49
+72            </intent-filter>
+73        </activity>
+74    </application>
+75
+76</manifest>

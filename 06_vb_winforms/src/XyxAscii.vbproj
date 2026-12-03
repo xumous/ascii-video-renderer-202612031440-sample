@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk"> <!-- 徐某 ASCII 视频工坊 · VB.NET WinForms 工程 -->
+  <PropertyGroup> <!-- 属性 -->
+    <OutputType>WinExe</OutputType> <!-- 窗口程序 -->
+    <TargetFramework>net10.0-windows</TargetFramework> <!-- .NET 10 -->
+    <UseWindowsForms>true</UseWindowsForms> <!-- WinForms -->
+    <RootNamespace>XyxAscii</RootNamespace> <!-- 命名空间 -->
+    <AssemblyName>XyxAsciiVb</AssemblyName> <!-- 程序集名 -->
+    <ApplicationIcon>App.ico</ApplicationIcon> <!-- 图标，可用 -p:ApplicationIcon=App2.ico 覆盖 -->
+    <Nullable>disable</Nullable>
+    <NoWarn>WFO1000</NoWarn> <!-- 关闭 WinForms 设计器序列化告警（本项目不使用设计器） --> <!-- 关闭可空检查 -->
+    <ImplicitUsings>disable</ImplicitUsings> <!-- 显式导入 -->
+    <PlatformTarget>x64</PlatformTarget> <!-- 64 位 -->
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages> <!-- 精简资源 -->
+  </PropertyGroup>
+  <ItemGroup> <!-- 内嵌 FFmpeg -->
+    <EmbeddedResource Include="..\assets\ffmpeg.gz" Condition="Exists('..\assets\ffmpeg.gz')"> <!-- FFmpeg -->
+      <LogicalName>ffmpeg.gz</LogicalName> <!-- 资源名 -->
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\ffplay.gz" Condition="Exists('..\assets\ffplay.gz')"> <!-- FFplay -->
+      <LogicalName>ffplay.gz</LogicalName> <!-- 资源名 -->
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

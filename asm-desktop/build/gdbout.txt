@@ -1,0 +1,47 @@
+﻿Breakpoint 1 at 0x14000246b
+[New Thread 33376.0xda0]
+[New Thread 33376.0x9c50]
+[New Thread 33376.0x6168]
+[New Thread 33376.0x9b88]
+
+Thread 1 hit Breakpoint 1, 0x00007ff6edb4246b in xu_engine_resample ()
+0x00007ff6edb4246c in xu_engine_resample ()
+0x00007ff6edb4246f in xu_engine_resample ()
+0x00007ff6edb42470 in xu_engine_resample ()
+0x00007ff6edb42471 in xu_engine_resample ()
+0x00007ff6edb42472 in xu_engine_resample ()
+0x00007ff6edb42474 in xu_engine_resample ()
+0x00007ff6edb42476 in xu_engine_resample ()
+0x00007ff6edb42478 in xu_engine_resample ()
+0x00007ff6edb4247f in xu_engine_resample ()
+0x00007ff6edb42482 in xu_engine_resample ()
+0x00007ff6edb42488 in xu_engine_resample ()
+0x00007ff6edb4248b in xu_engine_resample ()
+0x00007ff6edb42491 in xu_engine_resample ()
+0x00007ff6edb42494 in xu_engine_resample ()
+0x00007ff6edb4249a in xu_engine_resample ()
+0x00007ff6edb4249e in xu_engine_resample ()
+
+---- after prologue ----
+rbx            0x267d2e20230       2644942914096
+rbp            0x9e287ffb10        0x9e287ffb10
+rsp            0x9e287ffa30        0x9e287ffa30
+Watchpoint 2: $rbx
+
+Thread 1 hit Watchpoint 2: $rbx
+
+Old value = 2644942914096
+New value = 10733921379680960
+0x00007ff6edb42774 in xu_engine_resample ()
+
+---- rbx changed ----
+rbx            0x262271d2e202c0    10733921379680960
+rip            0x7ff6edb42774      0x7ff6edb42774 <xu_engine_resample+777>
+   0x7ff6edb4276c <xu_engine_resample+769>:	decl   -0x75(%rax)
+   0x7ff6edb4276f <xu_engine_resample+772>:	rex.RB mov $0x48,%r8b
+   0x7ff6edb42772 <xu_engine_resample+775>:	add    %eax,%ebx
+A debugging session is active.
+
+	Inferior 1 [process 33376] will be killed.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]

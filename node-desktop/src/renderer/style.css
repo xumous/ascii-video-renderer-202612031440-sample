@@ -1,0 +1,363 @@
+/* 徐某 ASCII 视频渲染器 · 界面样式（默认系统风格：只用系统字体与灰阶配色，不做花哨装饰） */
+
+/* 全局盒模型：宽高包含内边距与边框，布局计算更直观 */
+* {
+    box-sizing: border-box;
+}
+
+/* 页面根：占满窗口，纵向三段（主体 + 状态栏） */
+html,
+body {
+    margin: 0; /* 去掉浏览器默认边距 */
+    height: 100%; /* 撑满窗口高度 */
+    overflow: hidden; /* 禁止滚动：画布自适应，滚动条只会添乱 */
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; /* 中文优先的系统字体 */
+    font-size: 13px; /* 默认字号，和系统对话框接近 */
+    color: #1f1f1f; /* 正文颜色（深灰，比纯黑柔和） */
+    background: #f3f3f3; /* 面板底色（浅灰） */
+    user-select: none; /* 界面文字不允许选中，避免拖动时选到文字 */
+}
+
+/* 主体：横向两栏，高度 = 窗口高度 - 状态栏 26px */
+.app-body {
+    display: flex; /* 左右分栏 */
+    height: calc(100% - 26px); /* 预留状态栏 */
+}
+
+/* 画布舞台：黑底，弹性占满剩余宽度，内容居中 */
+.stage {
+    position: relative; /* 空状态提示要用绝对定位 */
+    flex: 1 1 auto; /* 占据剩余空间 */
+    min-width: 0; /* 允许 flex 子项收缩（否则 canvas 会把面板挤出去） */
+    background: #000; /* 字符画黑底，与原版一致 */
+    display: flex; /* 居中画布 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    overflow: hidden; /* 超出部分裁掉 */
+}
+
+/* 画布：等比最大填充（object-fit: contain 对 canvas 的位图内容同样生效） */
+#canvas {
+    max-width: 100%; /* 最宽不超过舞台 */
+    max-height: 100%; /* 最高不超过舞台 */
+    width: auto; /* 宽高由内容决定 */
+    height: auto; /* 同上 */
+    image-rendering: pixelated; /* 放大时保持像素块（字符笔画的方块感），不做平滑 */
+    display: none; /* 没有画面时隐藏，避免显示 10×10 的黑块 */
+}
+
+/* 画布有内容时的显示方式（由脚本加 class） */
+#canvas.has-frame {
+    display: block; /* 显示 */
+}
+
+/* 空状态提示：居中文字块 */
+.empty {
+    position: absolute; /* 覆盖在舞台上 */
+    inset: 0; /* 四边贴边 */
+    display: flex; /* 纵向排布 */
+    flex-direction: column; /* 竖排 */
+    align-items: center; /* 水平居中 */
+    justify-content: center; /* 垂直居中 */
+    gap: 8px; /* 行间距 */
+    color: #9a9a9a; /* 暗灰文字，不抢画面 */
+    text-align: center; /* 多行居中 */
+    pointer-events: none; /* 不挡拖放事件 */
+}
+
+/* 空状态主标题 */
+.empty-title {
+    font-size: 20px; /* 稍大 */
+    color: #cfcfcf; /* 浅灰 */
+    letter-spacing: 1px; /* 轻微字距，正式一点 */
+}
+
+/* 空状态提示行 */
+.empty-tip {
+    font-size: 13px; /* 正文字号 */
+}
+
+/* 空状态补充说明 */
+.empty-sub {
+    font-size: 12px; /* 更小 */
+    color: #767676; /* 更暗 */
+}
+
+/* 右侧控制面板：固定宽度，纵向排列，可滚动（内容多时） */
+.panel {
+    flex: 0 0 292px; /* 固定 292px 宽 */
+    width: 292px; /* 显式宽度 */
+    padding: 10px 12px 14px; /* 内边距 */
+    border-left: 1px solid #d8d8d8; /* 与画布的分隔线 */
+    background: #f7f7f7; /* 面板浅底 */
+    overflow-y: auto; /* 内容超高时滚动 */
+    display: flex; /* 纵向排列 */
+    flex-direction: column; /* 竖排 */
+    gap: 8px; /* 元素间距 */
+}
+
+/* 面板分组标题 */
+.panel-title {
+    margin-top: 4px; /* 与上一组留白 */
+    padding-bottom: 2px; /* 与下方内容的间距 */
+    font-weight: 600; /* 加粗 */
+    color: #4a4a4a; /* 深灰 */
+    border-bottom: 1px solid #e2e2e2; /* 细下划线，起到分组作用 */
+    font-size: 12px; /* 比正文小一点 */
+}
+
+/* 通用按钮：系统风格（浅色底、细边框、圆角 3px） */
+button {
+    font: inherit; /* 继承页面字体 */
+    padding: 6px 10px; /* 内边距 */
+    border: 1px solid #b9b9b9; /* 边框 */
+    border-radius: 3px; /* 小圆角 */
+    background: linear-gradient(#fdfdfd, #ececec); /* 轻微渐变，像系统按钮 */
+    color: #1f1f1f; /* 文字色 */
+    cursor: pointer; /* 手型 */
+    white-space: nowrap; /* 不换行 */
+}
+
+/* 悬停态 */
+button:hover:not(:disabled) {
+    background: linear-gradient(#ffffff, #e4e4e4); /* 提亮 */
+    border-color: #8f8f8f; /* 边框加深 */
+}
+
+/* 按下态 */
+button:active:not(:disabled) {
+    background: #e0e0e0; /* 压下变深 */
+}
+
+/* 禁用态 */
+button:disabled {
+    color: #9c9c9c; /* 灰字 */
+    background: #f0f0f0; /* 灰底 */
+    cursor: default; /* 普通指针 */
+}
+
+/* 宽按钮：占满整行 */
+button.wide {
+    width: 100%; /* 满宽 */
+}
+
+/* 主按钮（开始导出） */
+button.primary {
+    border-color: #2f6fb5; /* 蓝边 */
+    background: linear-gradient(#5a9bd8, #3f7fbe); /* 蓝底 */
+    color: #fff; /* 白字 */
+    font-weight: 600; /* 加粗 */
+}
+
+/* 主按钮悬停 */
+button.primary:hover:not(:disabled) {
+    background: linear-gradient(#6aabe8, #4a8ace); /* 提亮 */
+}
+
+/* 无边框按钮（关闭 ✕） */
+button.plain {
+    border: none; /* 无边框 */
+    background: transparent; /* 透明 */
+    padding: 2px 6px; /* 小内边距 */
+    font-size: 14px; /* 稍大 */
+}
+
+/* 横向排列容器 */
+.row {
+    display: flex; /* 横向 */
+    gap: 6px; /* 间距 */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 可伸缩元素 */
+.grow {
+    flex: 1 1 auto; /* 占满剩余宽度 */
+    min-width: 0; /* 允许收缩 */
+}
+
+/* 表单字段：标签 + 控件竖排 */
+.field {
+    display: flex; /* 竖排 */
+    flex-direction: column; /* 标签在上 */
+    gap: 3px; /* 小间距 */
+    font-size: 12px; /* 标签小一点 */
+    color: #3d3d3d; /* 深灰 */
+}
+
+/* 字段里的数值高亮 */
+.field b {
+    color: #0b5cad; /* 蓝色数字，一眼看到当前值 */
+    font-weight: 600; /* 加粗 */
+}
+
+/* 滑块：占满宽度 */
+.field input[type="range"] {
+    width: 100%; /* 满宽 */
+    margin: 0; /* 去掉默认外边距 */
+}
+
+/* 文本框 / 数字框 / 下拉框 */
+input[type="text"],
+input[type="number"],
+select {
+    font: inherit; /* 继承字体 */
+    padding: 4px 6px; /* 内边距 */
+    border: 1px solid #b9b9b9; /* 边框 */
+    border-radius: 3px; /* 圆角 */
+    background: #fff; /* 白底 */
+    color: #1f1f1f; /* 文字色 */
+    user-select: text; /* 输入框允许选中（覆盖全局 user-select: none） */
+}
+
+/* 复选框行 */
+.check {
+    display: flex; /* 横向 */
+    align-items: flex-start; /* 顶部对齐（文字可能换行） */
+    gap: 6px; /* 间距 */
+    font-size: 12px; /* 小字 */
+    color: #3d3d3d; /* 深灰 */
+    line-height: 1.4; /* 行高 */
+}
+
+/* 信息块（媒体信息 / 源输出信息） */
+.info {
+    font-size: 12px; /* 小字 */
+    color: #2f2f2f; /* 正文色 */
+    background: #efefef; /* 浅灰块 */
+    border: 1px solid #e0e0e0; /* 边框 */
+    border-radius: 3px; /* 圆角 */
+    padding: 6px 8px; /* 内边距 */
+    white-space: pre-wrap; /* 保留换行 */
+    word-break: break-all; /* 长路径换行 */
+    user-select: text; /* 允许复制路径 */
+}
+
+/* 版本说明文字 */
+.detail {
+    font-size: 11px; /* 更小 */
+    color: #5a5a5a; /* 中灰 */
+    line-height: 1.5; /* 行高 */
+    white-space: pre-wrap; /* 保留换行 */
+    user-select: text; /* 允许选中复制 */
+}
+
+/* 底部提示 */
+.hint {
+    font-size: 11px; /* 小字 */
+    color: #7a7a7a; /* 暗灰 */
+    line-height: 1.5; /* 行高 */
+    margin-top: auto; /* 推到底部 */
+    border-top: 1px solid #e2e2e2; /* 上分隔线 */
+    padding-top: 6px; /* 间距 */
+}
+
+/* 状态栏：底部固定 26px 高，左右两端对齐 */
+.statusbar {
+    height: 26px; /* 固定高 */
+    display: flex; /* 横向 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 左右分开 */
+    padding: 0 10px; /* 左右内边距 */
+    font-size: 12px; /* 小字 */
+    color: #333; /* 文字色 */
+    background: #ececec; /* 浅灰底 */
+    border-top: 1px solid #d8d8d8; /* 上边框 */
+}
+
+/* 状态栏左侧提示：过长时省略 */
+#status-left {
+    overflow: hidden; /* 溢出隐藏 */
+    text-overflow: ellipsis; /* 省略号 */
+    white-space: nowrap; /* 不换行 */
+}
+
+/* 状态栏右侧信息：不收缩 */
+#status-right {
+    flex: 0 0 auto; /* 固定宽度 */
+    color: #4a4a4a; /* 深灰 */
+}
+
+/* 导出对话框遮罩层：覆盖全窗口，半透明黑 */
+.modal-mask {
+    position: fixed; /* 固定定位 */
+    inset: 0; /* 四边贴边 */
+    background: rgba(0, 0, 0, 0.38); /* 半透明遮罩 */
+    display: flex; /* 居中面板 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    z-index: 50; /* 盖在状态栏之上 */
+}
+
+/* 隐藏状态（hidden 属性 + CSS 双保险） */
+.modal-mask[hidden] {
+    display: none; /* 不显示 */
+}
+
+/* 对话框面板 */
+.modal {
+    width: 560px; /* 固定宽 */
+    max-width: calc(100vw - 40px); /* 窗口很窄时自适应 */
+    max-height: calc(100vh - 40px); /* 窗口很矮时可滚动 */
+    background: #f7f7f7; /* 浅底 */
+    border: 1px solid #b5b5b5; /* 边框 */
+    border-radius: 4px; /* 圆角 */
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); /* 投影，突出层级 */
+    display: flex; /* 纵向 */
+    flex-direction: column; /* 头/体/脚 */
+    overflow: hidden; /* 圆角裁剪 */
+}
+
+/* 对话框标题栏 */
+.modal-head {
+    display: flex; /* 左右 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 标题左、关闭右 */
+    padding: 8px 10px; /* 内边距 */
+    font-weight: 600; /* 加粗 */
+    background: #ececec; /* 灰底 */
+    border-bottom: 1px solid #d8d8d8; /* 下边框 */
+}
+
+/* 对话框主体：可滚动 */
+.modal-body {
+    padding: 12px; /* 内边距 */
+    display: flex; /* 纵向 */
+    flex-direction: column; /* 竖排 */
+    gap: 10px; /* 间距 */
+    overflow-y: auto; /* 内容多时滚动 */
+}
+
+/* 对话框底部按钮区 */
+.modal-foot {
+    display: flex; /* 横向 */
+    justify-content: flex-end; /* 右对齐 */
+    gap: 8px; /* 间距 */
+    padding: 10px 12px; /* 内边距 */
+    border-top: 1px solid #d8d8d8; /* 上边框 */
+    background: #f0f0f0; /* 略深底 */
+}
+
+/* 进度条外框 */
+.progress {
+    height: 14px; /* 高度 */
+    background: #e2e2e2; /* 灰底 */
+    border: 1px solid #c8c8c8; /* 边框 */
+    border-radius: 3px; /* 圆角 */
+    overflow: hidden; /* 裁剪内条 */
+}
+
+/* 进度条内条 */
+.progress-bar {
+    height: 100%; /* 占满高度 */
+    width: 0%; /* 初始 0，脚本按帧数更新 */
+    background: linear-gradient(90deg, #4a8ace, #2f6fb5); /* 蓝色渐变 */
+    transition: width 0.15s linear; /* 平滑过渡 */
+}
+
+/* 进度文字 */
+.progress-text {
+    font-size: 12px; /* 小字 */
+    color: #444; /* 深灰 */
+    white-space: pre-wrap; /* 保留换行（错误信息可能多行） */
+    user-select: text; /* 允许复制 */
+}

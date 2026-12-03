@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk"> <!-- 徐某 ASCII 视频工坊 · C# WinForms 工程文件 -->
+  <PropertyGroup> <!-- 工程属性 -->
+    <OutputType>WinExe</OutputType> <!-- 桌面窗口程序，不弹控制台 -->
+    <TargetFramework>net10.0-windows</TargetFramework> <!-- 使用本机 .NET 10（长期支持版） -->
+    <UseWindowsForms>true</UseWindowsForms> <!-- 启用 WinForms -->
+    <Nullable>disable</Nullable> <!-- 关闭可空引用检查，代码更直白 -->
+    <ImplicitUsings>disable</ImplicitUsings> <!-- 显式 using，方便逐行注释 -->
+    <AssemblyName>XyxAscii</AssemblyName> <!-- 程序集名 -->
+    <RootNamespace>XyxAscii</RootNamespace> <!-- 命名空间 -->
+    <ApplicationIcon>App.ico</ApplicationIcon> <!-- 默认图标，可用 -p:ApplicationIcon=App2.ico 覆盖 -->
+    <Platforms>AnyCPU;x64</Platforms> <!-- 支持平台 -->
+    <PlatformTarget>x64</PlatformTarget> <!-- 目标 64 位，避免大图内存不足 -->
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks> <!-- 不使用 unsafe，靠 Marshal 拷贝 -->
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages> <!-- 只保留中英文资源，减小体积 -->
+  </PropertyGroup>
+  <ItemGroup> <!-- 资源 -->
+    <EmbeddedResource Include="..\assets\ffmpeg.gz" Condition="Exists('..\assets\ffmpeg.gz')"> <!-- 内置 FFmpeg（压缩） -->
+      <LogicalName>ffmpeg.gz</LogicalName> <!-- 运行时按这个名字取 -->
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\assets\ffplay.gz" Condition="Exists('..\assets\ffplay.gz')"> <!-- 内置 FFplay（音频播放） -->
+      <LogicalName>ffplay.gz</LogicalName> <!-- 运行时按这个名字取 -->
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

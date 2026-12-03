@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- 徐某 ASCII 视频渲染器 · 渲染进程页面（原生 HTML，无框架、默认系统样式） -->
+<html lang="zh-CN">
+<head>
+    <!-- 字符集：界面全是中文，必须声明 UTF-8，否则会乱码 -->
+    <meta charset="UTF-8"/>
+    <!-- 内容安全策略：禁止外部资源与外联脚本，只允许本地文件与内联样式；
+         这样即使有人往字符画数据里塞 HTML 也不会被执行（预览只画 canvas） -->
+    <meta content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+          http-equiv="Content-Security-Policy"/>
+    <!-- 标题（窗口标题栏显示） -->
+    <title>徐某 ASCII 视频渲染器</title>
+    <!-- 样式表 -->
+    <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- 主体：左侧画布 + 右侧控制面板 -->
+<div class="app-body">
+    <!-- 左侧：字符画画布区域（黑底，等比最大填充） -->
+    <div class="stage" id="stage">
+        <!-- 画布：尺寸由脚本按“列×4、行×8”设置，CSS 负责等比缩放到容器内 -->
+        <canvas height="10" id="canvas" width="10"></canvas>
+        <!-- 空状态提示：没有打开文件时显示，打开后隐藏 -->
+        <div class="empty" id="empty">
+            <div class="empty-title">徐某 ASCII 视频渲染器</div>
+            <div class="empty-tip">把视频或图片拖到窗口里，或点击右侧“打开视频/图片”</div>
+            <div class="empty-sub">默认 300 列 · 字符格 4×8 px · 背景填充开启</div>
+        </div>
+    </div>
+
+    <!-- 右侧：控制面板 -->
+    <aside class="panel" id="panel">
+        <!-- 分组标题 -->
+        <div class="panel-title">文件</div>
+        <!-- 打开文件按钮 -->
+        <button class="wide" id="btn-open">打开视频/图片…</button>
+
+        <!-- 分组标题 -->
+        <div class="panel-title">播放</div>
+        <!-- 播放/暂停与停止并排 -->
+        <div class="row">
+            <button class="grow" disabled id="btn-play">播放</button>
+            <button disabled id="btn-stop">停止</button>
+        </div>
+        <!-- 音量：0~100，默认 50（只影响原视频声音，不影响字符画） -->
+        <label class="field">
+            <span>音量 <b id="vol-val">50</b></span>
+            <input id="vol" max="100" min="0" step="1" type="range" value="50"/>
+        </label>
+
+        <!-- 分组标题 -->
+        <div class="panel-title">显示</div>
+        <!-- 列数：10~800，默认 300（字符格固定 4×8，行数按比例换算） -->
+        <label class="field">
+            <span>列数 <b id="cols-val">300</b></span>
+            <input id="cols" max="800" min="10" step="1" type="range" value="300"/>
+        </label>
+        <!-- 帧率：1~60，默认 24 -->
+        <label class="field">
+            <span>帧率 <b id="fps-val">24</b> fps</span>
+            <input id="fps" max="60" min="1" step="1" type="range" value="24"/>
+        </label>
+        <!-- 背景颜色填充开关 -->
+        <label class="check">
+            <input checked id="fill" type="checkbox"/>
+            <span>背景颜色填充（关=纯黑底只显示彩色笔画）</span>
+        </label>
+
+        <!-- 分组标题 -->
+        <div class="panel-title">输出</div>
+        <!-- 三个输出按钮 -->
+        <button class="wide" disabled id="btn-png">保存当前字符画（PNG）</button>
+        <button class="wide" disabled id="btn-txt">导出 TXT 字符画</button>
+        <button class="wide" disabled id="btn-video">导出字符视频…</button>
+
+        <!-- 分组标题 -->
+        <div class="panel-title">信息</div>
+        <!-- 媒体信息：文件名、分辨率、时长 -->
+        <div class="info" id="media-info">未打开文件</div>
+        <!-- 版本说明（由 atlas.js 的 STYLE_DETAIL 填充） -->
+        <div class="detail" id="detail"></div>
+        <!-- 底部提示 -->
+        <div class="hint">
+            空格=播放/暂停　Ctrl+O=打开　Ctrl+S=PNG　Ctrl+T=TXT　Ctrl+E=导出视频　Ctrl+Q=退出<br/>
+            长视频修复：音频补静音后按视频帧数收尾；帧数/时长双重校验，残缺文件不报完成，同名自动加 _1。
+        </div>
+    </aside>
+</div>
+
+<!-- 底部状态栏：左=操作提示，右=列×行 · 字符格 · 输出尺寸 · 署名 -->
+<footer class="statusbar">
+    <span id="status-left">就绪</span>
+    <span id="status-right">列×行：-　字符 4×8 px　输出 -　徐某</span>
+</footer>
+
+<!-- 导出视频对话框（模态遮罩 + 面板，默认隐藏） -->
+<div class="modal-mask" hidden id="export-mask">
+    <div aria-label="导出字符视频" class="modal" role="dialog">
+        <!-- 标题栏 -->
+        <div class="modal-head">
+            <span>导出字符视频</span>
+            <button class="plain" id="btn-close-export" title="关闭">✕</button>
+        </div>
+        <!-- 表单区 -->
+        <div class="modal-body">
+            <!-- 输出路径 + 浏览 -->
+            <label class="field">
+                <span>输出文件</span>
+                <div class="row">
+                    <input class="grow" id="exp-path" placeholder="选择输出路径…" type="text"/>
+                    <button id="btn-browse">浏览…</button>
+                </div>
+            </label>
+            <!-- 编码 / 封装 -->
+            <div class="row">
+                <label class="field grow">
+                    <span>编码</span>
+                    <select id="exp-codec">
+                        <option selected value="h264">H.264（兼容性最好）</option>
+                        <option value="hevc">HEVC / H.265（体积更小）</option>
+                    </select>
+                </label>
+                <label class="field grow">
+                    <span>封装</span>
+                    <select id="exp-container">
+                        <option selected value="mp4">MP4</option>
+                        <option value="mkv">MKV</option>
+                    </select>
+                </label>
+            </div>
+            <!-- 帧率 / 列数 / 质量 -->
+            <div class="row">
+                <label class="field grow">
+                    <span>帧率</span>
+                    <input id="exp-fps" max="60" min="1" type="number" value="24"/>
+                </label>
+                <label class="field grow">
+                    <span>列数</span>
+                    <input id="exp-cols" max="800" min="10" type="number" value="300"/>
+                </label>
+                <label class="field grow">
+                    <span>质量</span>
+                    <select id="exp-quality">
+                        <option value="0">高</option>
+                        <option selected value="1">中</option>
+                        <option value="2">低</option>
+                    </select>
+                </label>
+            </div>
+            <!-- GPU 加速 -->
+            <label class="field">
+                <span>GPU 加速</span>
+                <select id="exp-gpu">
+                    <option selected value="auto">自动（NVENC→QSV→AMF→CPU）</option>
+                    <option value="cpu">仅 CPU（libx264/libx265）</option>
+                    <option value="nvenc">NVENC（NVIDIA）</option>
+                    <option value="qsv">QSV（Intel）</option>
+                    <option value="amf">AMF（AMD）</option>
+                </select>
+            </label>
+            <!-- 两个开关 -->
+            <label class="check">
+                <input checked id="exp-audio" type="checkbox"/>
+                <span>保留原视频音频（音频不足时补静音，绝不用音频长度截断视频）</span>
+            </label>
+            <label class="check">
+                <input checked id="exp-fill" type="checkbox"/>
+                <span>背景颜色填充</span>
+            </label>
+            <!-- 源/输出信息 -->
+            <div class="info" id="exp-info">源：-　输出：-</div>
+            <!-- ffmpeg 状态 -->
+            <div class="row">
+                <div class="info grow" id="exp-ffmpeg">ffmpeg：检测中…</div>
+                <button id="btn-locate">定位 ffmpeg…</button>
+            </div>
+            <!-- 进度条 -->
+            <div class="progress">
+                <div class="progress-bar" id="exp-bar"></div>
+            </div>
+            <div class="progress-text" id="exp-progress">就绪</div>
+        </div>
+        <!-- 底部按钮 -->
+        <div class="modal-foot">
+            <button class="primary" id="btn-start-export">开始导出</button>
+            <button id="btn-cancel-export">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 图集与渲染引擎：与主进程共用同一份代码（双环境导出，页面里挂到 window 上） -->
+<script src="../atlas.js"></script>
+<!-- 渲染引擎 -->
+<script src="../ascii.js"></script>
+<!-- 界面逻辑 -->
+<script src="app.js"></script>
+</body>
+</html>

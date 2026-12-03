@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merger version="3">
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res"/>
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res">
+            <file name="activity_main"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\layout\activity_main.xml"
+                  qualifiers="" type="layout"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-anydpi-v26\ic_launcher.xml"
+                  qualifiers="anydpi-v26" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-anydpi-v26\ic_launcher_alt.xml"
+                  qualifiers="anydpi-v26" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml"
+                  qualifiers="anydpi-v26" type="mipmap"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-hdpi\ic_launcher.png"
+                  qualifiers="hdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-hdpi\ic_launcher_alt.png"
+                  qualifiers="hdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-hdpi\ic_launcher_alt_foreground.png"
+                  qualifiers="hdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-hdpi\ic_launcher_foreground.png"
+                  qualifiers="hdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-hdpi\ic_launcher_round.png"
+                  qualifiers="hdpi-v4" type="mipmap"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-mdpi\ic_launcher.png"
+                  qualifiers="mdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-mdpi\ic_launcher_alt.png"
+                  qualifiers="mdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-mdpi\ic_launcher_alt_foreground.png"
+                  qualifiers="mdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-mdpi\ic_launcher_foreground.png"
+                  qualifiers="mdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-mdpi\ic_launcher_round.png"
+                  qualifiers="mdpi-v4" type="mipmap"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xhdpi\ic_launcher.png"
+                  qualifiers="xhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xhdpi\ic_launcher_alt.png"
+                  qualifiers="xhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xhdpi\ic_launcher_alt_foreground.png"
+                  qualifiers="xhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xhdpi\ic_launcher_foreground.png"
+                  qualifiers="xhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xhdpi\ic_launcher_round.png"
+                  qualifiers="xhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxhdpi\ic_launcher.png"
+                  qualifiers="xxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxhdpi\ic_launcher_alt.png"
+                  qualifiers="xxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxhdpi\ic_launcher_alt_foreground.png"
+                  qualifiers="xxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxhdpi\ic_launcher_foreground.png"
+                  qualifiers="xxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxhdpi\ic_launcher_round.png"
+                  qualifiers="xxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png"
+                  qualifiers="xxxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxxhdpi\ic_launcher_alt.png"
+                  qualifiers="xxxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_alt_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxxhdpi\ic_launcher_alt_foreground.png"
+                  qualifiers="xxxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_foreground"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxxhdpi\ic_launcher_foreground.png"
+                  qualifiers="xxxhdpi-v4" type="mipmap"/>
+            <file name="ic_launcher_round"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\mipmap-xxxhdpi\ic_launcher_round.png"
+                  qualifiers="xxxhdpi-v4" type="mipmap"/>
+            <file path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\values\colors.xml"
+                  qualifiers="">
+                <color name="ic_launcher_background">#FFF3F6</color>
+                <color name="canvas_black">#FF000000</color>
+                <color name="status_text">#FFB0BEC5</color>
+            </file>
+            <file path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\values\strings.xml"
+                  qualifiers="">
+                <string name="app_name">徐某 ASCII 字符视频</string>
+                <string name="title_main">徐某 ASCII 字符视频播放/导出器</string>
+                <string name="hint_empty">点击“打开视频/打开图片”开始\n字符格 4×8 px · 列数 10~800 · 徐某</string>
+                <string name="status_idle">就绪 · 字符 4×8 px · 徐某</string>
+            </file>
+            <file path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\main\res\values\styles.xml"
+                  qualifiers="">
+                <style name="AppTheme" parent="@android:style/Theme.DeviceDefault">
+
+                    <item name="android:statusBarColor">#FF000000</item>
+                    <item name="android:navigationBarColor">#FF000000</item>
+
+                    <item name="android:windowBackground">#FF000000</item>
+
+                    <item name="android:windowLightStatusBar">false</item>
+                </style>
+            </file>
+        </source>
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="release$Generated" generated="true"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\release\res"/>
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="release" generated-set="release$Generated"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\src\release\res"/>
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\generated\res\resValues\release"/>
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated"
+             generated-set="generated$Generated"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-java\app\build\generated\res\resValues\release"/>
+    </dataSet>
+    <mergedItems/>
+</merger>

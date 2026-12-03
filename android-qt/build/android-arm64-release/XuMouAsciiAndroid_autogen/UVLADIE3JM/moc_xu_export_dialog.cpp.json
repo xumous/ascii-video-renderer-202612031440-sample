@@ -1,0 +1,68 @@
+{
+  "classes": [
+    {
+      "className": "XuExportDialog",
+      "lineNumber": 31,
+      "object": true,
+      "qualifiedClassName": "XuExportDialog",
+      "slots": [
+        {
+          "access": "private",
+          "index": 0,
+          "name": "startExport",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "index": 1,
+          "name": "onCancelClicked",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "percent",
+              "type": "int"
+            },
+            {
+              "name": "text",
+              "type": "QString"
+            }
+          ],
+          "index": 2,
+          "name": "onProgress",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "ok",
+              "type": "bool"
+            },
+            {
+              "name": "message",
+              "type": "QString"
+            },
+            {
+              "name": "path",
+              "type": "QString"
+            }
+          ],
+          "index": 3,
+          "name": "onFinished",
+          "returnType": "void"
+        }
+      ],
+      "superClasses": [
+        {
+          "access": "public",
+          "name": "QDialog"
+        }
+      ]
+    }
+  ],
+  "inputFile": "xu_export_dialog.h",
+  "outputRevision": 69
+}

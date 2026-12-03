@@ -1,0 +1,9 @@
+// 根工程构建脚本（徐某 ASCII 字符视频播放/导出器 · Android Java）。
+// 这里只声明“插件版本”，真正的应用配置在 app/build.gradle 里。
+// 知识点：AGP 8.1.4 是本机 Gradle 缓存里已有的版本（无需联网下载插件即可构建），
+// 它要求 Gradle 8.x + JDK 17 以上；本项目用 Gradle 8.9 + JDK 19，正好匹配。
+
+plugins {
+    // apply false 表示“只解析插件、不在根工程应用”，插件由子模块 app 应用。
+    id 'com.android.application' version '8.1.4' apply false
+}

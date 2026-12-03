@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merger version="3">
+    <dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\assets">
+            <file name="App.ico"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\assets\App.ico"/>
+            <file name="App2.ico"
+                  path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\assets\App2.ico"/>
+        </source>
+    </dataSet>
+    <dataSet config="debug"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\src\debug\assets"/>
+    </dataSet>
+    <dataSet config="generated"
+             ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\build\intermediates\shader_assets\debug\compileDebugShaders\out"/>
+    </dataSet>
+</merger>

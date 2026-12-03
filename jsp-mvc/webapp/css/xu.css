@@ -1,0 +1,370 @@
+/* 徐某 ASCII 网页版样式表：深色界面、等宽字体、无第三方框架（避免额外下载）。 */
+
+/* 全局盒模型与字体：字符画界面适合深色底，减少眼睛疲劳。 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    /* 深灰背景配浅灰文字，和桌面版观感一致。 */
+    background: #14171c;
+    color: #d7dce3;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 顶部导航：固定高度，左侧标题右侧菜单。 */
+header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: #1c2027;
+    border-bottom: 1px solid #2b313a;
+}
+
+/* 站点标题。 */
+header.top h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* 署名高亮。 */
+header.top h1 span.brand {
+    color: #58c1ff;
+}
+
+/* 导航链接。 */
+header.top nav a {
+    color: #a9b4c2;
+    text-decoration: none;
+    margin-left: 16px;
+    font-size: 13px;
+}
+
+/* 悬停变亮。 */
+header.top nav a:hover {
+    color: #58c1ff;
+}
+
+/* 主内容区：居中最大宽度，两侧留白。 */
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px;
+}
+
+/* 卡片容器。 */
+.card {
+    background: #1b2027;
+    border: 1px solid #2b313a;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+}
+
+/* 卡片标题。 */
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #e8edf4;
+    font-weight: 600;
+}
+
+/* 卡片小标题。 */
+.card h3 {
+    margin: 14px 0 8px;
+    font-size: 13px;
+    color: #9fb0c3;
+    font-weight: 600;
+}
+
+/* 表单行：标签与控件同一行，标签固定宽度对齐。 */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+/* 表单标签。 */
+.row label {
+    min-width: 96px;
+    color: #93a1b1;
+    font-size: 13px;
+}
+
+/* 文本输入框。 */
+input[type="text"], input[type="number"], select {
+    background: #11151a;
+    border: 1px solid #323a45;
+    color: #dbe3ec;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+/* 路径输入框要宽一些。 */
+input.path {
+    flex: 1;
+    min-width: 320px;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+/* 滑块。 */
+input[type="range"] {
+    width: 260px;
+    accent-color: #58c1ff;
+}
+
+/* 数字显示（滑块旁边）。 */
+.value {
+    display: inline-block;
+    min-width: 48px;
+    text-align: right;
+    font-family: Consolas, monospace;
+    color: #58c1ff;
+}
+
+/* 按钮。 */
+button, .btn {
+    background: #2c3540;
+    border: 1px solid #3b4653;
+    color: #dfe7f0;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* 悬停。 */
+button:hover, .btn:hover {
+    background: #37424f;
+    border-color: #4d5b6b;
+}
+
+/* 主按钮：强调操作。 */
+button.primary, .btn.primary {
+    background: #1f6feb;
+    border-color: #1f6feb;
+    color: #fff;
+}
+
+/* 主按钮悬停。 */
+button.primary:hover, .btn.primary:hover {
+    background: #2f7ef7;
+}
+
+/* 危险按钮：取消/删除。 */
+button.danger, .btn.danger {
+    background: #8b2c2c;
+    border-color: #a33a3a;
+    color: #ffe7e7;
+}
+
+/* 禁用态。 */
+button:disabled, .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* 画布容器：黑色底，居中，等比缩放。 */
+.canvas-wrap {
+    background: #000;
+    border: 1px solid #2b313a;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    overflow: auto;
+}
+
+/* 字符画画布：像素化缩放，避免浏览器插值把字符糊掉。 */
+#asciiCanvas {
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+    max-width: 100%;
+    height: auto;
+    background: #000;
+}
+
+/* 原视频（隐藏但仍解码播放，用来取帧与出声）。
+   注意：这里刻意不用 display:none —— 部分浏览器会因此停止解码视频帧，
+   导致 drawImage 一直取到第一帧；用“移出视口 + 近透明 + 2px”更可靠。 */
+#srcVideo {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 2px;
+    height: 2px;
+    opacity: 0.01;
+    pointer-events: none;
+}
+
+/* 状态栏。 */
+.status {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: #93a1b1;
+    background: #1b2027;
+    border: 1px solid #2b313a;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+    font-family: Consolas, monospace;
+}
+
+/* 提示信息。 */
+.hint {
+    font-size: 12px;
+    color: #7f8c9b;
+}
+
+/* 错误提示条。 */
+.error-bar {
+    background: #3a1d1d;
+    border: 1px solid #6d3030;
+    color: #ffc9c9;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* 成功提示条。 */
+.ok-bar {
+    background: #16302a;
+    border: 1px solid #2c5d4f;
+    color: #b7f0d8;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* 表格。 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+/* 表头。 */
+th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid #262d36;
+    vertical-align: top;
+}
+
+/* 表头颜色。 */
+th {
+    color: #9fb0c3;
+    font-weight: 600;
+}
+
+/* 等宽文本（路径、状态）。 */
+.mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    color: #a9b8c8;
+    word-break: break-all;
+}
+
+/* 进度条外壳。 */
+.progress {
+    height: 16px;
+    background: #11151a;
+    border: 1px solid #323a45;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+/* 进度条内部。 */
+.progress > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #1f6feb, #58c1ff);
+    transition: width 0.25s linear;
+}
+
+/* 徽标（任务状态）。 */
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    border: 1px solid #3b4653;
+    color: #cbd6e3;
+}
+
+/* 各状态颜色。 */
+.badge.DONE {
+    color: #b7f0d8;
+    border-color: #2c5d4f;
+}
+
+.badge.FAILED {
+    color: #ffc9c9;
+    border-color: #6d3030;
+}
+
+.badge.RUNNING {
+    color: #cfe4ff;
+    border-color: #2f5a8f;
+}
+
+.badge.CANCELLED {
+    color: #e8d8b0;
+    border-color: #6b5b2a;
+}
+
+/* 预格式文本（文本预览、版本说明）。 */
+pre.text {
+    background: #0b0e12;
+    border: 1px solid #262d36;
+    border-radius: 6px;
+    padding: 10px;
+    max-height: 320px;
+    overflow: auto;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.15;
+    color: #c8d3df;
+    white-space: pre;
+}
+
+/* 页脚。 */
+footer.bottom {
+    text-align: center;
+    color: #6f7c8b;
+    font-size: 12px;
+    padding: 18px 10px 28px;
+    border-top: 1px solid #222831;
+    margin-top: 10px;
+}
+
+/* 小屏适配：画布与滑块自适应宽度。 */
+@media (max-width: 760px) {
+    input[type="range"] {
+        width: 160px;
+    }
+
+    input.path {
+        min-width: 180px;
+    }
+
+    .status {
+        flex-direction: column;
+    }
+}

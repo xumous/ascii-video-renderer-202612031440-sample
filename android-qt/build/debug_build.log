@@ -1,0 +1,113 @@
+﻿-- Android toolchain file within NDK detected: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake
+-- Android toolchain file within NDK detected: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake
+-- The CXX compiler identification is Clang 18.0.3
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Performing Test HAVE_EGL
+-- Performing Test HAVE_EGL - Success
+-- Found EGL: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include (found version "1.5")
+-- Performing Test HAVE_GLESv2
+-- Performing Test HAVE_GLESv2 - Success
+-- Found GLESv2: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include
+-- Found WrapVulkanHeaders: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include
+-- Configuring 'XuMouAsciiAndroid' for the following Android ABIs: arm64-v8a (default)
+-- Found android platform plugin at: C:/Qt2025/6.9.2/android_arm64_v8a/plugins/platforms/libplugins_platforms_qtforandroid_arm64-v8a.so
+-- Configuring done (4.6s)
+-- Generating done (0.3s)
+-- Build files have been written to: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug
+[1/16] Automatic MOC and UIC for target XuMouAsciiAndroid
+[2/16] Running AUTOMOC file extraction for target XuMouAsciiAndroid
+[3/16] Running moc --collect-json for target XuMouAsciiAndroid
+[4/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_renderer.cpp.o
+[5/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/XuMouAsciiAndroid_autogen/mocs_compilation.cpp.o
+[6/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_player.cpp.o
+[7/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_util.cpp.o
+[8/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_jni.cpp.o
+[9/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_export_worker.cpp.o
+[10/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_ascii_view.cpp.o
+[11/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/main.cpp.o
+[12/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_export_dialog.cpp.o
+[13/16] Building CXX object CMakeFiles/XuMouAsciiAndroid.dir/src/xu_main_window.cpp.o
+[14/16] Linking CXX shared module libXuMouAsciiAndroid_arm64-v8a.so
+[15/16] Copying XuMouAsciiAndroid binary to apk folder
+[16/16] Creating APK for XuMouAsciiAndroid
+Generating Android Package
+  Input file: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-XuMouAsciiAndroid-deployment-settings.json
+  Output directory: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-build/
+  Application binary: XuMouAsciiAndroid
+  Android build platform: android-35-ext14
+  Install to device: No
+Skipping createRCC
+> Task :preBuild UP-TO-DATE
+> Task :preDebugBuild UP-TO-DATE
+> Task :mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :javaPreCompileDebug
+> Task :checkDebugAarMetadata
+> Task :generateDebugResValues
+> Task :mapDebugSourceSetPaths
+> Task :generateDebugResources
+> Task :mergeDebugResources
+> Task :packageDebugResources
+> Task :createDebugCompatibleScreenManifests
+> Task :parseDebugLocalResources
+> Task :extractDeepLinksDebug
+
+> Task :processDebugMainManifest
+package="com.xumou.ascii" found in source AndroidManifest.xml: D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.xumou.ascii" from the source AndroidManifest.xml: D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\AndroidManifest.xml.
+
+> Task :processDebugManifest
+> Task :mergeDebugShaders
+> Task :compileDebugShaders NO-SOURCE
+> Task :generateDebugAssets UP-TO-DATE
+> Task :mergeDebugAssets
+> Task :processDebugJavaRes NO-SOURCE
+> Task :compressDebugAssets
+> Task :checkDebugDuplicateClasses
+> Task :mergeDebugJavaResource
+> Task :mergeDebugJniLibFolders
+> Task :mergeLibDexDebug
+> Task :validateSigningDebug
+> Task :writeDebugAppMetadata
+> Task :writeDebugSigningConfigVersions
+> Task :processDebugManifestForPackage
+> Task :mergeDebugNativeLibs
+> Task :processDebugResources
+> Task :desugarDebugFileDependencies
+> Task :stripDebugDebugSymbols
+
+> Task :compileDebugJavaWithJavac
+注: D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-debug\android-build\src\com\xumou\ascii\XuMp4Encoder.java使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :dexBuilderDebug
+> Task :mergeProjectDexDebug
+> Task :mergeExtDexDebug
+> Task :packageDebug
+> Task :createDebugApkListingFileRedirect
+> Task :assembleDebug
+
+[Incubating] Problems report is available at: file:///D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-build/build/reports/problems/problems-report.html
+
+
+
+BUILD SUCCESSFUL in 17s
+
+33 actionable tasks: 33 executed
+
+Android package built successfully in 20.819 ms.
+
+  -- File: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-build//build/outputs/apk/debug/android-build-debug.apk
+

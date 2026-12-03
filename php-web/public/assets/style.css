@@ -1,0 +1,338 @@
+/* ============================================================
+   徐某 ASCII 视频渲染器 · PHP 网页版 —— 样式表
+   设计原则：黑底、等宽字体、控件紧凑，尽量贴近桌面版观感。
+   ============================================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    background: #0b0b0d;
+    color: #d8d8dc;
+    font: 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #141418;
+    border-bottom: 1px solid #26262c;
+    flex: 0 0 auto;
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.logo {
+    font-weight: 700;
+    color: #0b0b0d;
+    background: #6ec1ff;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 12px;
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f0f0f4;
+}
+
+.tag {
+    font-size: 11px;
+    color: #9aa0aa;
+    border: 1px solid #33333a;
+    border-radius: 10px;
+    padding: 0 7px;
+}
+
+.server {
+    font-size: 11px;
+    color: #7f8792;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- 主体：左画布右面板 ---------- */
+.main {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+}
+
+.stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+#canvas {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    background: #000;
+}
+
+.empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #6f7683;
+    text-align: center;
+    pointer-events: none;
+    padding: 20px;
+}
+
+.empty .big {
+    font-size: 18px;
+    color: #aeb6c2;
+    margin: 0;
+}
+
+.empty p {
+    margin: 0;
+}
+
+.empty .hint {
+    font-size: 11px;
+    color: #565d68;
+    max-width: 520px;
+    word-break: break-all;
+}
+
+/* ---------- 右侧控制面板 ---------- */
+.panel {
+    flex: 0 0 300px;
+    background: #141418;
+    border-left: 1px solid #26262c;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.group {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.pathrow {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+button {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    background: #23232a;
+    color: #d8d8dc;
+    border: 1px solid #33333c;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:hover:not(:disabled) {
+    background: #2c2c35;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: #1d4e7a;
+    border-color: #2b6ea8;
+    color: #eaf4ff;
+}
+
+button.primary:hover:not(:disabled) {
+    background: #25608f;
+}
+
+input[type="text"], input[type="number"], select {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #0d0d10;
+    color: #d8d8dc;
+    border: 1px solid #33333c;
+    border-radius: 4px;
+    padding: 5px 6px;
+    font-size: 12px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.row label {
+    flex: 0 0 46px;
+    color: #9aa0aa;
+    font-size: 12px;
+}
+
+.row input[type="range"] {
+    flex: 1 1 auto;
+    accent-color: #4a9eff;
+}
+
+.row input[type="number"] {
+    flex: 0 0 68px;
+}
+
+.unit {
+    flex: 0 0 34px;
+    font-size: 11px;
+    color: #7f8792;
+    text-align: right;
+}
+
+.checkrow label {
+    flex: 1 1 auto;
+    color: #b9c0ca;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #26262c;
+    margin: 10px 0;
+}
+
+details {
+    margin-bottom: 8px;
+}
+
+summary {
+    cursor: pointer;
+    color: #b9c0ca;
+    font-size: 12px;
+    padding: 4px 0;
+}
+
+.about p {
+    margin: 5px 0;
+    font-size: 11.5px;
+    color: #9099a5;
+    line-height: 1.55;
+}
+
+.about code {
+    background: #1d1d23;
+    padding: 0 3px;
+    border-radius: 3px;
+    color: #9fd0ff;
+}
+
+/* ---------- 导出进度 ---------- */
+.progress {
+    height: 8px;
+    background: #0d0d10;
+    border: 1px solid #33333c;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 6px 0;
+}
+
+.progress .bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #2b6ea8, #6ec1ff);
+    transition: width .2s linear;
+}
+
+.expmsg {
+    font-size: 11.5px;
+    color: #9aa0aa;
+    min-height: 32px;
+    word-break: break-all;
+}
+
+.expmsg.error {
+    color: #ff8f8f;
+}
+
+.expmsg.done {
+    color: #8ce0a3;
+}
+
+.result {
+    font-size: 11.5px;
+}
+
+.result a {
+    color: #6ec1ff;
+}
+
+/* ---------- 状态栏 ---------- */
+.statusbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 14px;
+    background: #141418;
+    border-top: 1px solid #26262c;
+    font-size: 11.5px;
+    color: #8b929d;
+}
+
+#hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#stat {
+    flex: 0 0 auto;
+    color: #a9b1bd;
+}
+
+/* 窄屏时把面板摞到画布下面，保证手机也能操作 */
+@media (max-width: 820px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .panel {
+        flex: 0 0 auto;
+        max-height: 52vh;
+        border-left: none;
+        border-top: 1px solid #26262c;
+    }
+
+    .stage {
+        min-height: 42vh;
+    }
+}

@@ -1,0 +1,3 @@
+--with-cppflags=-IC:/msys64/ucrt64/include
+--with-cflags=-std=gnu17 -Wno-error=incompatible-pointer-types
+--with-ldflags=-LC:/msys64/ucrt64/lib

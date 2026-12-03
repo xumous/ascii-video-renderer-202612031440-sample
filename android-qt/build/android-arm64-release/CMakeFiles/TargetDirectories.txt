@@ -1,0 +1,17 @@
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/apk.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/aab.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/aar.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_other_files.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_copy_apk_dependencies.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/_qt_internal_apk_dependencies.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/apk_all.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/qt_internal_plugins.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_prepare_apk_dir.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_make_apk.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_make_aar.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_make_aab.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/edit_cache.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/rebuild_cache.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_autogen_timestamp_deps.dir
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/CMakeFiles/XuMouAsciiAndroid_autogen.dir

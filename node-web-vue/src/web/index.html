@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  徐某 ASCII 字符视频播放器 —— 网页版（Node + Vue3）单页界面
+
+  说明：
+    * 页面不引用任何 CDN / 外网资源，Vue3 运行时来自同目录 vendor/vue.global.prod.js，
+      图集来自 atlas-data.js，断网也能完整使用；
+    * 单页结构：顶栏操作区 + 中间画布 + 右侧控制面板 + 底部状态栏（署名"徐某"）；
+    * 所有交互逻辑在 app.js（Vue3 应用），绘制算法在 ascii-client.js。
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <!-- 移动端/窄窗口也按实际宽度渲染，避免缩放错位 -->
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <!-- 页面标题：浏览器标签显示应用名与署名 -->
+    <title>徐某 ASCII 字符视频播放器 · Node + Vue3 网页版</title>
+    <!-- 本地样式表（无外网字体/图标依赖） -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<!-- Vue 挂载点：整个界面都在这个容器里 -->
+<div class="app" id="app">
+    <!-- ===================== 顶栏：标题 + 主要操作 ===================== -->
+    <header class="topbar">
+        <!-- 左侧品牌区：字符标记 + 应用名 + 版本名 -->
+        <div class="brand">
+            <!-- 用一个字符当图标，纯 CSS 绘制，不依赖图片资源 -->
+            <span class="brand-mark">徐</span>
+            <div class="brand-text">
+                <!-- 应用名来自后端 /api/version，未取到时用兜底文案 -->
+                <h1>{{ info.appName || '徐某 ASCII 字符视频播放器' }}</h1>
+                <!-- 版本名（含技术栈标识） -->
+                <p>{{ info.styleName || 'V6 字符视频·网页版 Node+Vue3·视频/TXT导出' }}</p>
+            </div>
+        </div>
+        <!-- 右侧操作按钮：与 SPEC 里的菜单项一一对应 -->
+        <div class="top-actions">
+            <!-- 打开本地视频/图片（选择后自动上传到服务端） -->
+            <button class="btn" title="Ctrl+O 打开视频或图片" v-on:click="pickFile">打开</button>
+            <!-- 播放/暂停：同一个按钮切换 -->
+            <button class="btn" title="空格 播放/暂停" v-bind:disabled="!currentPath" v-on:click="togglePlay">
+                {{ playing ? '暂停' : '播放' }}
+            </button>
+            <!-- 停止：中断帧流、回到起点、清空画面 -->
+            <button class="btn" title="停止播放并清空画面" v-bind:disabled="!currentPath" v-on:click="stop">停止
+            </button>
+            <!-- 保存当前字符画为 PNG（浏览器本地生成，不走后端） -->
+            <button class="btn" title="Ctrl+S 保存 PNG" v-bind:disabled="!hasFrame" v-on:click="savePng">保存 PNG
+            </button>
+            <!-- 导出当前画面为 TXT 字符画 -->
+            <button class="btn" title="Ctrl+T 导出 TXT" v-bind:disabled="!hasFrame" v-on:click="saveTxt">导出 TXT
+            </button>
+            <!-- 打开导出视频对话框 -->
+            <button class="btn primary" title="Ctrl+E 导出字符视频" v-bind:disabled="!currentPath"
+                    v-on:click="openExport">导出视频
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================== 主工作区：画布 + 控制面板 ===================== -->
+    <main class="workspace">
+        <!-- 画布区：黑底等比居中；支持拖拽文件进来 -->
+        <section class="stage" v-on:dragover.prevent="onDragOver" v-on:drop.prevent="onDrop">
+            <!-- 字符画画布：实际像素尺寸 = 列数×4 × 行数×8，由 CSS 等比缩放显示 -->
+            <canvas class="ascii-canvas" ref="canvas"></canvas>
+            <!-- 空状态提示：没有打开文件时显示 -->
+            <div class="stage-empty" v-if="!currentPath">
+                <strong>拖入视频或图片开始</strong>
+                <span>也可以点击右上角「打开」，或从右侧选择服务器上白名单目录里的文件</span>
+            </div>
+            <!-- 已加载但未播放时的提示 -->
+            <div class="stage-empty" v-else-if="!playing && !paused">
+                <strong>已就绪</strong>
+                <span>点击「播放」开始逐帧转换（声音按原视频输出）</span>
+            </div>
+            <!-- 播放中在画布角落显示时间进度 -->
+            <div class="stage-badge" v-if="currentPath && (playing || paused)">
+                {{ positionText }} / {{ durationText }}
+            </div>
+        </section>
+
+        <!-- 控制面板：列数、帧率、音量、背景填充、文件信息、版本说明 -->
+        <aside class="panel">
+            <!-- 服务器文件选择：列出白名单目录下的媒体，避免手动敲路径 -->
+            <div class="panel-block">
+                <label class="field-label" for="server-file">服务器文件</label>
+                <select class="input" id="server-file" v-on:change="onSelectFile">
+                    <!-- 默认空选项 -->
+                    <option value="">— 从白名单目录选择 —</option>
+                    <!-- 按目录分组 -->
+                    <optgroup v-bind:key="group.dir" v-bind:label="group.dir" v-for="group in fileGroups">
+                        <!-- 目录下的每个媒体文件 -->
+                        <option v-bind:key="file.path" v-bind:value="file.path" v-for="file in group.files">
+                            {{ file.name }}（{{ file.sizeText }}）
+                        </option>
+                    </optgroup>
+                </select>
+                <!-- 没有可选项时给出提示 -->
+                <p class="hint" v-if="fileCount === 0">
+                    白名单目录里还没有媒体文件：可以把视频放进 node-web-vue/media，或直接「打开」上传。
+                </p>
+            </div>
+
+            <!-- 列数：10~800，默认 300；改动后立即按新列数重绘 -->
+            <div class="panel-block">
+                <div class="field-row">
+                    <label class="field-label" for="col-range">列数</label>
+                    <!-- 数值框与滑块双向绑定，满足"滑块 + 数值"的原版交互 -->
+                    <input class="input number" id="col-number" max="800" min="10" step="1" type="number"
+                           v-model.number="columns" v-on:change="onColumnsChange">
+                </div>
+                <input class="range" id="col-range" max="800" min="10" step="1" type="range"
+                       v-model.number="columns" v-on:change="onColumnsChange">
+                <p class="hint">字符格固定 4×8 像素，行数按视频宽高比自动换算（10~800 列）。</p>
+            </div>
+
+            <!-- 帧率：1~60，默认 24 -->
+            <div class="panel-block">
+                <div class="field-row">
+                    <label class="field-label" for="fps-number">帧率</label>
+                    <input class="input number" id="fps-number" max="60" min="1" step="1" type="number"
+                           v-model.number="fps" v-on:change="onFpsChange">
+                </div>
+                <p class="hint">字符画刷新帧率 1~60 fps，默认 24 fps。</p>
+            </div>
+
+            <!-- 音量：0~100，默认 50，直接控制浏览器音频元素 -->
+            <div class="panel-block">
+                <div class="field-row">
+                    <label class="field-label" for="volume-range">音量</label>
+                    <span class="value">{{ volume }}</span>
+                </div>
+                <input class="range" id="volume-range" max="100" min="0" step="1" type="range"
+                       v-model.number="volume" v-on:input="onVolumeChange">
+            </div>
+
+            <!-- 背景颜色填充开关：关=纯黑底只显示彩色笔画 -->
+            <div class="panel-block">
+                <label class="checkbox">
+                    <input type="checkbox" v-model="fill" v-on:change="onFillChange">
+                    <span>背景颜色填充</span>
+                </label>
+                <p class="hint">开：每个字符格用同色暗光补齐底色；关：纯黑底，只显示彩色笔画。</p>
+            </div>
+
+            <!-- 当前文件信息：分辨率、时长、字符布局 -->
+            <div class="panel-block">
+                <span class="field-label">当前文件</span>
+                <div class="info-list">
+                    <div><span>名称</span><b>{{ fileName || '—' }}</b></div>
+                    <div><span>分辨率</span><b>{{ mediaText }}</b></div>
+                    <div><span>时长</span><b>{{ durationText }}</b></div>
+                    <div><span>音轨</span><b>{{ hasAudio ? '有' : '无' }}</b></div>
+                    <div><span>字符布局</span><b>{{ layout.columns }} 列 × {{ layout.rows }} 行</b></div>
+                    <div><span>输出位图</span><b>{{ layout.width }} × {{ layout.height }} px</b></div>
+                </div>
+            </div>
+
+            <!-- 版本说明：内容来自后端 /api/version 的 styleDetail -->
+            <div class="panel-block">
+                <span class="field-label">版本说明</span>
+                <p class="detail">{{ info.styleDetail || '版本信息加载中…' }}</p>
+                <!-- ffmpeg 缺失时明确提示，避免用户以为是网页坏了 -->
+                <p class="hint warn" v-if="info.ffmpeg && !info.ffmpeg.found">
+                    未找到 ffmpeg：播放与导出都依赖它。请安装 ffmpeg 或把 ffmpeg.exe 放进 node-web-vue/ffmpeg/ 目录。
+                </p>
+                <p class="hint" v-else-if="info.ffmpeg">
+                    ffmpeg：{{ info.ffmpeg.path }}
+                </p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ===================== 状态栏：左侧提示 + 右侧布局与署名 ===================== -->
+    <footer class="statusbar">
+        <span class="status-left">{{ statusText }}</span>
+        <!-- 右侧固定格式：列×行 · 字符 4×8 px · 输出 W×H · 徐某 -->
+        <span class="status-right">{{ layout.columns }} 列 × {{ layout.rows }} 行 · 字符 4×8 px · 输出 {{ layout.width
+            }}×{{ layout.height }} · 徐某</span>
+    </footer>
+
+    <!-- ===================== 导出视频对话框 ===================== -->
+    <div class="modal-mask" v-if="showExport">
+        <div class="modal">
+            <h2>导出字符视频</h2>
+            <!-- 输出文件名 -->
+            <div class="modal-row">
+                <label for="exp-name">输出文件名</label>
+                <input class="input" id="exp-name" placeholder="ascii-video（同名自动追加 _1，不覆盖）" type="text"
+                       v-model="exportForm.name">
+            </div>
+            <!-- 编码格式 + 封装格式 -->
+            <div class="modal-row two">
+                <div>
+                    <label for="exp-codec">编码格式</label>
+                    <select class="input" id="exp-codec" v-model="exportForm.hevc">
+                        <option v-bind:value="false">H.264（libx264 / 显卡 h264_*）</option>
+                        <option v-bind:value="true">HEVC / H.265（libx265 / 显卡 hevc_*）</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="exp-container">封装格式</label>
+                    <select class="input" id="exp-container" v-model="exportForm.matroska">
+                        <option v-bind:value="false">MP4</option>
+                        <option v-bind:value="true">MKV</option>
+                    </select>
+                </div>
+            </div>
+            <!-- 帧率、列数、质量 -->
+            <div class="modal-row three">
+                <div>
+                    <label for="exp-fps">帧率</label>
+                    <input class="input" id="exp-fps" max="60" min="1" type="number" v-model.number="exportForm.fps">
+                </div>
+                <div>
+                    <label for="exp-cols">列数</label>
+                    <input class="input" id="exp-cols" max="800" min="10" type="number"
+                           v-model.number="exportForm.columns">
+                </div>
+                <div>
+                    <label for="exp-quality">质量</label>
+                    <select class="input" id="exp-quality" v-model.number="exportForm.quality">
+                        <option v-bind:value="0">高（CRF 18 / 10M）</option>
+                        <option v-bind:value="1">标准（CRF 23 / 6M）</option>
+                        <option v-bind:value="2">小体积（CRF 28 / 3M）</option>
+                    </select>
+                </div>
+            </div>
+            <!-- GPU 加速选择 -->
+            <div class="modal-row">
+                <label for="exp-encoder">编码加速</label>
+                <select class="input" id="exp-encoder" v-model="exportForm.encoder">
+                    <option value="auto">自动（NVENC → QSV → AMF → CPU 回退）</option>
+                    <option value="cpu">仅 CPU（libx264 / libx265）</option>
+                    <option value="nvenc">NVIDIA NVENC</option>
+                    <option value="qsv">Intel QSV</option>
+                    <option value="amf">AMD AMF</option>
+                </select>
+            </div>
+            <!-- 音频与背景填充开关 -->
+            <div class="modal-row two">
+                <label class="checkbox"><input type="checkbox" v-model="exportForm.audio"><span>保留音频（apad 补静音 + shortest，长视频不截断）</span></label>
+                <label class="checkbox"><input type="checkbox"
+                                               v-model="exportForm.fill"><span>背景颜色填充</span></label>
+            </div>
+            <!-- 源/输出信息 -->
+            <p class="hint">源：{{ fileName || '—' }} · {{ mediaText }} · {{ durationText }}</p>
+            <p class="hint">输出：约 {{ exportForm.columns }} 列 × {{ exportRows }} 行 → {{ exportForm.columns * 4
+                }}×{{ exportRows * 8 }} px · {{ exportForm.fps }} fps</p>
+            <!-- 进度条 -->
+            <div class="progress" v-if="job">
+                <div class="progress-bar" v-bind:style="{ width: job.percent + '%' }"></div>
+            </div>
+            <p class="hint" v-if="job">{{ job.message }}</p>
+            <!-- 失败原因（含"导出中断"这类校验失败） -->
+            <pre class="error-box" v-if="job && job.error">{{ job.error }}</pre>
+            <!-- 完成后的下载入口 -->
+            <p class="hint" v-if="job && job.status === 'done'">
+                产物：{{ job.outputName }}（{{ job.duration.toFixed(2) }} 秒，编码器 {{ job.encoder }}）
+                <a class="link" v-bind:href="'/api/download?job=' + job.id">下载</a>
+            </p>
+            <!-- 操作按钮 -->
+            <div class="modal-actions">
+                <button class="btn" v-bind:disabled="exporting" v-on:click="showExport = false">关闭</button>
+                <button class="btn danger" v-if="exporting" v-on:click="cancelExport">取消导出</button>
+                <button class="btn primary" v-bind:disabled="exporting || !currentPath" v-on:click="startExport">
+                    开始导出
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件选择框：选择后立即上传 -->
+    <input accept=".mp4,.avi,.mkv,.mov,.wmv,.flv,.webm,.m4v,.mpg,.mpeg,.bmp,.png,.jpg,.jpeg,.gif,.webp"
+           class="hidden-input" ref="fileInput"
+           type="file"
+           v-on:change="onFileInput">
+</div>
+
+<!-- Vue3 运行时：项目内文件，绝不引用 CDN（断网可用） -->
+<script src="vendor/vue.global.prod.js"></script>
+<!-- 内嵌图集数据（95 个字符的 4×8 蒙版 + 字符顺序 + 亮度查找表） -->
+<script src="atlas-data.js"></script>
+<!-- 前端字符画渲染器（与后端同一套算法） -->
+<script src="ascii-client.js"></script>
+<!-- Vue3 应用逻辑 -->
+<script src="app.js"></script>
+</body>
+</html>

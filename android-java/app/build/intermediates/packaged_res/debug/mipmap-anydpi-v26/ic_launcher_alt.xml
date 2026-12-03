@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 第二套自适应图标（App2.ico）。
+     用途：README 里说明的“两套图标”方案，若想换成 App2 图案，把 AndroidManifest 中的
+     android:icon 改成 @mipmap/ic_launcher_alt 即可，无需重新生成图片。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_alt_foreground"/>
+</adaptive-icon>

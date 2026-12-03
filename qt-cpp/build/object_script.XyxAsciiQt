@@ -1,0 +1,13 @@
+main.o
+xuascii.o
+xuasciiview.o
+xumedia.o
+xuexport.o
+xuexportdialog.o
+xumainwindow.o
+xyxasciiqt_plugin_import.o
+moc_xuasciiview.o
+moc_xumedia.o
+moc_xuexport.o
+moc_xuexportdialog.o
+moc_xumainwindow.o

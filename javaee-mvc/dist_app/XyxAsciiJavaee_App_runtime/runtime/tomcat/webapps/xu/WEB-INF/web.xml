@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  徐某 ASCII 字符视频渲染器 · Java EE Servlet 版
+  部署描述符：全部控制器都用 Servlet + 模板渲染，本工程不存在任何 .jsp 文件。
+  端口 17325（0.0.0.0）由 start.ps1 写入 Tomcat 的 conf/server.xml。
+-->
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <!-- 站点名称（Tomcat 管理页/日志里显示） -->
+    <display-name>xu-ascii-javaee</display-name>
+
+    <!-- 应用生命周期监听：启动建目录、停止杀子进程 -->
+    <listener>
+        <listener-class>xu.web.AppListener</listener-class>
+    </listener>
+
+    <!-- 首页：读取 templates/index.html 并渲染。
+         url-pattern 用空字符串表示“精确匹配上下文根”，这样 /static/* 仍由 Tomcat 默认
+         Servlet 处理（否则映射 "/" 会把所有静态资源都抢走，app.js/style.css 会返回首页 HTML）。 -->
+    <servlet>
+        <servlet-name>home</servlet-name>
+        <servlet-class>xu.web.HomeServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>home</servlet-name>
+        <url-pattern></url-pattern>
+    </servlet-mapping>
+
+    <!-- 统一 API：/api/probe、/api/grid、/api/play/*、/api/export/* … -->
+    <servlet>
+        <servlet-name>api</servlet-name>
+        <servlet-class>xu.web.ApiServlet</servlet-class>
+        <!-- 上传：不限文件大小（本地工具）。不指定 location，直接用容器默认临时目录，
+             避免 Tomcat 因 work 下的 uploads 子目录不存在而报“临时上传路径无效”。 -->
+        <multipart-config>
+            <max-file-size>-1</max-file-size>
+            <max-request-size>-1</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>api</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 媒体流：给浏览器 <audio> 播放原视频声音，支持 Range 分段请求 -->
+    <servlet>
+        <servlet-name>media</servlet-name>
+        <servlet-class>xu.web.MediaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>media</servlet-name>
+        <url-pattern>/media</url-pattern>
+    </servlet-mapping>
+
+    <!-- 补充容器默认没有的 MIME 类型，保证 <audio> 能识别 mkv/webm/m4v -->
+    <mime-mapping>
+        <extension>mkv</extension>
+        <mime-type>video/x-matroska</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>webm</extension>
+        <mime-type>video/webm</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>m4v</extension>
+        <mime-type>video/mp4</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>flv</extension>
+        <mime-type>video/x-flv</mime-type>
+    </mime-mapping>
+
+    <!-- 会话超时：本工具无需会话，设成 1 分钟，减少无谓的 HttpSession 占用 -->
+    <session-config>
+        <session-timeout>1</session-timeout>
+    </session-config>
+</web-app>

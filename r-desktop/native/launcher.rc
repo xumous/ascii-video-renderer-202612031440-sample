@@ -1,0 +1,21 @@
+1 ICON "D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/r-desktop/assets/App.ico"
+1 VERSIONINFO
+FILEVERSION 6,0,0,0
+PRODUCTVERSION 6,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "CompanyName", "徐某"
+      VALUE "FileDescription", "徐某 ASCII 视频渲染器（R + tcltk 桌面版）"
+      VALUE "FileVersion", "6.0.0.0"
+      VALUE "ProductName", "徐某 ASCII 视频渲染器"
+      VALUE "LegalCopyright", "徐某"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x804, 1200
+  END
+END

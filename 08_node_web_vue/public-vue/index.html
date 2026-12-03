@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- 徐某 ASCII 视频工坊 · Node + Vue 3 网页版（本地 vue.global.prod.js，零构建、可离线） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>徐某 ASCII 视频工坊 · Vue 版</title>
+    <link href="/style.css" rel="stylesheet"/>
+    <link href="/App.png" rel="icon"/>
+</head>
+<body>
+<div id="app">
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">徐</span>
+            <div>
+                <h1>徐某 ASCII 视频工坊 <small>Vue 版</small></h1>
+                <p>视频 / 图片 → 彩色字符画 · 一键导出字符视频</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <span :style="{color: health.ffmpeg ? '' : '#ff6b6b'}"
+                  class="badge">{{ health.ffmpeg ? 'FFmpeg 就绪' : '缺少 FFmpeg'
+                }}</span>
+            <span class="badge ghost">徐某 · 249050433</span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="stage">
+            <div :class="{drag: dragging}" @dragleave="dragging = false" @dragover.prevent="dragging = true"
+                 @drop.prevent="onDrop" class="dropzone">
+                <canvas height="540" ref="screen" width="960"></canvas>
+                <div class="hint" v-if="!path">
+                    <strong>把视频或图片拖到这里</strong>
+                    <span>也可以点击下方“选择文件”，或直接输入本机路径</span>
+                </div>
+                <div class="upload-bar" v-if="uploading">
+                    <div :style="{width: uploadPct + '%'}"></div>
+                </div>
+            </div>
+            <div class="transport">
+                <button @click="toggle" class="primary">{{ playing ? '❚❚ 暂停' : '▶ 播放' }}</button>
+                <button @click="stop">■ 停止</button>
+                <input @change="seek" max="1000" min="0" step="1" type="range" v-model.number="seekVal"/>
+                <span class="time">{{ fmt(displayPos) }} / {{ fmt(duration) }}</span>
+                <label class="vol">音量 <input @input="applyVolume" max="100" min="0" type="range"
+                                               v-model.number="volume"/></label>
+            </div>
+            <div class="openrow">
+                <input @keydown.enter="openPath(pathInput)" placeholder="本机视频路径，例如 D:\video\demo.mp4"
+                       type="text"
+                       v-model="pathInput"/>
+                <button @click="openPath(pathInput)">载入路径</button>
+                <button @click="$refs.file.click()">选择文件</button>
+                <input @change="onPick" accept="video/*,image/*" hidden ref="file" type="file"/>
+            </div>
+            <div class="statusline"><span>{{ status }}</span><span>{{ meta }}</span></div>
+        </section>
+
+        <aside class="panel">
+            <div class="card">
+                <h2>字符设置</h2>
+                <label class="row"><span>字符列数</span><b>{{ cols }}</b></label>
+                <input @input="scheduleRefresh" max="800" min="10" type="range" v-model.number="cols"/>
+                <label class="row"><span>刷新帧率</span><b>{{ fps }}</b></label>
+                <input @input="scheduleRefresh" max="60" min="1" type="range" v-model.number="fps"/>
+                <label class="check"><input @change="scheduleRefresh" type="checkbox" v-model="fill"/>
+                    填充字符格背景</label>
+            </div>
+            <div class="card">
+                <h2>导出设置</h2>
+                <label class="field">编码器
+                    <select v-model="encoder">
+                        <option value="auto">自动（GPU 优先）</option>
+                        <option value="nvenc">NVIDIA NVENC</option>
+                        <option value="qsv">Intel QuickSync</option>
+                        <option value="amf">AMD AMF</option>
+                        <option value="cpu">CPU 软编码</option>
+                    </select>
+                </label>
+                <label class="field">质量
+                    <select v-model.number="quality">
+                        <option :value="0">高质量</option>
+                        <option :value="1">标准</option>
+                        <option :value="2">小体积</option>
+                    </select>
+                </label>
+                <div class="checks">
+                    <label class="check"><input type="checkbox" v-model="mkv"/> MKV</label>
+                    <label class="check"><input type="checkbox" v-model="hevc"/> HEVC</label>
+                    <label class="check"><input type="checkbox" v-model="audio"/> 音频</label>
+                </div>
+                <button :disabled="exporting" @click="exportVideo" class="primary wide">导出字符视频</button>
+                <div class="progress">
+                    <div :style="{width: exportPct + '%'}"></div>
+                </div>
+                <div class="small">{{ exportMsg }}</div>
+            </div>
+            <div class="card">
+                <h2>当前画面</h2>
+                <button @click="savePng" class="wide">保存 PNG</button>
+                <button @click="saveTxt" class="wide">保存 TXT</button>
+                <p class="small">保存当前播放位置的字符画；TXT 与彩色画面使用同一套 48 级梯度。</p>
+            </div>
+        </aside>
+    </main>
+    <audio hidden ref="audio"></audio>
+</div>
+<script src="/vue.global.prod.js"></script>
+<script src="/app-vue.js"></script>
+</body>
+</html>

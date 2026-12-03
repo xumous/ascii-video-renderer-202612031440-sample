@@ -1,0 +1,25 @@
+03-Dec-2026 01:45:50.781 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版启动：项目根=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite
+03-Dec-2026 01:45:50.781 信息 [main] org.apache.catalina.core.ApplicationContext.log 输出目录=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\output
+03-Dec-2026 01:45:50.782 信息 [main] org.apache.catalina.core.ApplicationContext.log 图集加载完成：字符数=95
+03-Dec-2026 01:45:50.876 信息 [main] org.apache.catalina.core.ApplicationContext.log ffmpeg 状态：ffmpeg version 2026-02-15-git-33b215d155-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers  |  D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\ffmpeg\bin\ffmpeg.exe
+03-Dec-2026 01:50:35.434 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版已关闭
+03-Dec-2026 01:51:07.908 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版启动：项目根=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite
+03-Dec-2026 01:51:07.908 信息 [main] org.apache.catalina.core.ApplicationContext.log 输出目录=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\output
+03-Dec-2026 01:51:07.908 信息 [main] org.apache.catalina.core.ApplicationContext.log 图集加载完成：字符数=95
+03-Dec-2026 01:51:07.993 信息 [main] org.apache.catalina.core.ApplicationContext.log ffmpeg 状态：ffmpeg version 2026-02-15-git-33b215d155-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers  |  D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\ffmpeg\bin\ffmpeg.exe
+03-Dec-2026 01:55:11.330 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版已关闭
+03-Dec-2026 01:55:26.525 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版启动：项目根=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite
+03-Dec-2026 01:55:26.525 信息 [main] org.apache.catalina.core.ApplicationContext.log 输出目录=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\output
+03-Dec-2026 01:55:26.525 信息 [main] org.apache.catalina.core.ApplicationContext.log 图集加载完成：字符数=95
+03-Dec-2026 01:55:26.582 信息 [main] org.apache.catalina.core.ApplicationContext.log ffmpeg 状态：ffmpeg version 2026-02-15-git-33b215d155-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers  |  D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\ffmpeg\bin\ffmpeg.exe
+03-Dec-2026 01:59:16.617 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版已关闭
+03-Dec-2026 01:59:33.942 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版启动：项目根=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite
+03-Dec-2026 01:59:33.942 信息 [main] org.apache.catalina.core.ApplicationContext.log 输出目录=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\output
+03-Dec-2026 01:59:33.942 信息 [main] org.apache.catalina.core.ApplicationContext.log 图集加载完成：字符数=95
+03-Dec-2026 01:59:33.999 信息 [main] org.apache.catalina.core.ApplicationContext.log ffmpeg 状态：ffmpeg version 2026-02-15-git-33b215d155-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers  |  D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\ffmpeg\bin\ffmpeg.exe
+03-Dec-2026 02:07:19.894 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版已关闭
+03-Dec-2026 02:07:32.160 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版启动：项目根=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite
+03-Dec-2026 02:07:32.160 信息 [main] org.apache.catalina.core.ApplicationContext.log 输出目录=D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\output
+03-Dec-2026 02:07:32.160 信息 [main] org.apache.catalina.core.ApplicationContext.log 图集加载完成：字符数=95
+03-Dec-2026 02:07:32.214 信息 [main] org.apache.catalina.core.ApplicationContext.log ffmpeg 状态：ffmpeg version 2026-02-15-git-33b215d155-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers  |  D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\ffmpeg\bin\ffmpeg.exe
+03-Dec-2026 02:14:00.991 信息 [main] org.apache.catalina.core.ApplicationContext.log 徐某 ASCII 网页版已关闭

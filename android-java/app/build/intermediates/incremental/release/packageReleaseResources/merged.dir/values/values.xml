@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas_black">#FF000000</color>
+    <color name="ic_launcher_background">#FFF3F6</color>
+    <color name="status_text">#FFB0BEC5</color>
+    <string name="app_name">徐某 ASCII 字符视频</string>
+    <string name="hint_empty">点击“打开视频/打开图片”开始\n字符格 4×8 px · 列数 10~800 · 徐某</string>
+    <string name="status_idle">就绪 · 字符 4×8 px · 徐某</string>
+    <string name="title_main">徐某 ASCII 字符视频播放/导出器</string>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault">
+
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+
+        <item name="android:windowBackground">#FF000000</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+结果 
+结果 .
+结果 
+libx264
+
+
+
+"D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\asm-desktop\ffmpeg\ffmpeg.exe" -hide_banner -nostdin -v error -f lavfi -i color=c=black:s=240x136:r=1:d=0.1 -frames:v 1 -c:v libx264 -pix_fmt yuv420p -f null -
+结果1
+输出 .\.-ascii-6e8170c9.mp4
+输出 
+结果 无法写入目标文件：

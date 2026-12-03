@@ -1,0 +1,454 @@
+[
+  {
+    "classes": [
+      {
+        "className": "XuAsciiView",
+        "lineNumber": 13,
+        "object": true,
+        "qualifiedClassName": "XuAsciiView",
+        "superClasses": [
+          {
+            "access": "public",
+            "name": "QWidget"
+          }
+        ]
+      }
+    ],
+    "inputFile": "xu_ascii_view.h",
+    "outputRevision": 69
+  },
+  {
+    "classes": [
+      {
+        "className": "XuExportDialog",
+        "lineNumber": 31,
+        "object": true,
+        "qualifiedClassName": "XuExportDialog",
+        "slots": [
+          {
+            "access": "private",
+            "index": 0,
+            "name": "startExport",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 1,
+            "name": "onCancelClicked",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "percent",
+                "type": "int"
+              },
+              {
+                "name": "text",
+                "type": "QString"
+              }
+            ],
+            "index": 2,
+            "name": "onProgress",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "ok",
+                "type": "bool"
+              },
+              {
+                "name": "message",
+                "type": "QString"
+              },
+              {
+                "name": "path",
+                "type": "QString"
+              }
+            ],
+            "index": 3,
+            "name": "onFinished",
+            "returnType": "void"
+          }
+        ],
+        "superClasses": [
+          {
+            "access": "public",
+            "name": "QDialog"
+          }
+        ]
+      }
+    ],
+    "inputFile": "xu_export_dialog.h",
+    "outputRevision": 69
+  },
+  {
+    "classes": [
+      {
+        "className": "XuExportWorker",
+        "lineNumber": 38,
+        "object": true,
+        "qualifiedClassName": "XuExportWorker",
+        "signals": [
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "percent",
+                "type": "int"
+              },
+              {
+                "name": "text",
+                "type": "QString"
+              }
+            ],
+            "index": 0,
+            "name": "progress",
+            "returnType": "void"
+          },
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "ok",
+                "type": "bool"
+              },
+              {
+                "name": "message",
+                "type": "QString"
+              },
+              {
+                "name": "outputPath",
+                "type": "QString"
+              }
+            ],
+            "index": 1,
+            "name": "finished",
+            "returnType": "void"
+          }
+        ],
+        "slots": [
+          {
+            "access": "public",
+            "index": 2,
+            "name": "run",
+            "returnType": "void"
+          }
+        ],
+        "superClasses": [
+          {
+            "access": "public",
+            "name": "QObject"
+          }
+        ]
+      }
+    ],
+    "inputFile": "xu_export_worker.h",
+    "outputRevision": 69
+  },
+  {
+    "classes": [
+      {
+        "className": "XuMainWindow",
+        "lineNumber": 30,
+        "object": true,
+        "qualifiedClassName": "XuMainWindow",
+        "slots": [
+          {
+            "access": "private",
+            "index": 0,
+            "name": "openVideo",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 1,
+            "name": "openImage",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 2,
+            "name": "togglePlay",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 3,
+            "name": "stopPlayback",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 4,
+            "name": "savePng",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 5,
+            "name": "exportTxt",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 6,
+            "name": "exportVideo",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "index": 7,
+            "name": "showAbout",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "columns",
+                "type": "int"
+              }
+            ],
+            "index": 8,
+            "name": "onColumnsChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "fps",
+                "type": "int"
+              }
+            ],
+            "index": 9,
+            "name": "onFpsChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "volume",
+                "type": "int"
+              }
+            ],
+            "index": 10,
+            "name": "onVolumeChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "checked",
+                "type": "bool"
+              }
+            ],
+            "index": 11,
+            "name": "onFillChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "frame",
+                "type": "QImage"
+              }
+            ],
+            "index": 12,
+            "name": "onFrameReady",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "playing",
+                "type": "bool"
+              }
+            ],
+            "index": 13,
+            "name": "onPlayingChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "message",
+                "type": "QString"
+              }
+            ],
+            "index": 14,
+            "name": "onPlayerError",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "visible",
+                "type": "bool"
+              }
+            ],
+            "index": 15,
+            "name": "togglePanel",
+            "returnType": "void"
+          }
+        ],
+        "superClasses": [
+          {
+            "access": "public",
+            "name": "QMainWindow"
+          }
+        ]
+      }
+    ],
+    "inputFile": "xu_main_window.h",
+    "outputRevision": 69
+  },
+  {
+    "classes": [
+      {
+        "className": "XuPlayer",
+        "lineNumber": 26,
+        "object": true,
+        "qualifiedClassName": "XuPlayer",
+        "signals": [
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "frame",
+                "type": "QImage"
+              }
+            ],
+            "index": 0,
+            "name": "frameReady",
+            "returnType": "void"
+          },
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "playing",
+                "type": "bool"
+              }
+            ],
+            "index": 1,
+            "name": "playingChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "positionMs",
+                "type": "qint64"
+              },
+              {
+                "name": "durationMs",
+                "type": "qint64"
+              }
+            ],
+            "index": 2,
+            "name": "positionChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "public",
+            "arguments": [
+              {
+                "name": "message",
+                "type": "QString"
+              }
+            ],
+            "index": 3,
+            "name": "errorOccurred",
+            "returnType": "void"
+          }
+        ],
+        "slots": [
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "frame",
+                "type": "QVideoFrame"
+              }
+            ],
+            "index": 4,
+            "name": "onVideoFrame",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "state",
+                "type": "int"
+              }
+            ],
+            "index": 5,
+            "name": "onPlaybackStateChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "positionMs",
+                "type": "qint64"
+              }
+            ],
+            "index": 6,
+            "name": "onPositionChanged",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "error",
+                "type": "int"
+              },
+              {
+                "name": "errorString",
+                "type": "QString"
+              }
+            ],
+            "index": 7,
+            "name": "onErrorOccurred",
+            "returnType": "void"
+          },
+          {
+            "access": "private",
+            "arguments": [
+              {
+                "name": "status",
+                "type": "int"
+              }
+            ],
+            "index": 8,
+            "name": "onMediaStatusChanged",
+            "returnType": "void"
+          }
+        ],
+        "superClasses": [
+          {
+            "access": "public",
+            "name": "QObject"
+          }
+        ]
+      }
+    ],
+    "inputFile": "xu_player.h",
+    "outputRevision": 69
+  }
+]

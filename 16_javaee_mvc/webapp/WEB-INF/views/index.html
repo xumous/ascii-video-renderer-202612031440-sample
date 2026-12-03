@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- 徐某 ASCII 视频工坊 · Node 网页版前端（原生 JS，零框架，加载最快） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>${title}</title>
+    <link href="/style.css" rel="stylesheet"/>
+    <link href="/App.png" rel="icon"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">徐</span>
+        <div>
+            <h1>${title}</h1>
+            <p>视频 / 图片 → 彩色字符画 · 一键导出字符视频</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="badge" id="ffmpegBadge">检测 FFmpeg…</span>
+        <span class="badge ghost">${sign}</span>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="stage">
+        <div class="dropzone" id="dropzone">
+            <canvas height="540" id="screen" width="960"></canvas>
+            <div class="hint" id="hint">
+                <strong>把视频或图片拖到这里</strong>
+                <span>也可以点击下方“选择文件”，或直接输入本机路径</span>
+            </div>
+            <div class="upload-bar" hidden id="uploadBar">
+                <div id="uploadFill"></div>
+            </div>
+        </div>
+        <div class="transport">
+            <button class="primary" id="btnPlay">▶ 播放</button>
+            <button id="btnStop">■ 停止</button>
+            <input id="seek" max="1000" min="0" step="1" type="range" value="0"/>
+            <span class="time" id="time">00:00 / 00:00</span>
+            <label class="vol">音量 <input id="volume" max="100" min="0" type="range" value="80"/></label>
+        </div>
+        <div class="openrow">
+            <input id="pathInput" placeholder="本机视频路径，例如 D:\video\demo.mp4" type="text"/>
+            <button id="btnOpenPath">载入路径</button>
+            <button id="btnPick">选择文件</button>
+            <input accept="video/*,image/*" hidden id="fileInput" type="file"/>
+        </div>
+        <div class="statusline">
+            <span id="status">等待打开文件</span>
+            <span id="meta"></span>
+        </div>
+    </section>
+
+    <aside class="panel">
+        <div class="card">
+            <h2>字符设置</h2>
+            <label class="row"><span>字符列数</span><b id="colsVal">300</b></label>
+            <input id="cols" max="800" min="10" type="range" value="300"/>
+            <label class="row"><span>刷新帧率</span><b id="fpsVal">24</b></label>
+            <input id="fps" max="60" min="1" type="range" value="24"/>
+            <label class="check"><input checked id="fill" type="checkbox"/> 填充字符格背景</label>
+        </div>
+
+        <div class="card">
+            <h2>导出设置</h2>
+            <label class="field">编码器
+                <select id="encoder">
+                    <option value="auto">自动（GPU 优先）</option>
+                    <option value="nvenc">NVIDIA NVENC</option>
+                    <option value="qsv">Intel QuickSync</option>
+                    <option value="amf">AMD AMF</option>
+                    <option value="cpu">CPU 软编码</option>
+                </select>
+            </label>
+            <label class="field">质量
+                <select id="quality">
+                    <option value="0">高质量</option>
+                    <option selected value="1">标准</option>
+                    <option value="2">小体积</option>
+                </select>
+            </label>
+            <div class="checks">
+                <label class="check"><input id="mkv" type="checkbox"/> MKV</label>
+                <label class="check"><input id="hevc" type="checkbox"/> HEVC</label>
+                <label class="check"><input checked id="audio" type="checkbox"/> 音频</label>
+            </div>
+            <button class="primary wide" id="btnExport">导出字符视频</button>
+            <div class="progress">
+                <div id="exportFill"></div>
+            </div>
+            <div class="small" id="exportMsg">长视频会自动校验帧数，绝不假报完成</div>
+        </div>
+
+        <div class="card">
+            <h2>当前画面</h2>
+            <button class="wide" id="btnPng">保存 PNG</button>
+            <button class="wide" id="btnTxt">保存 TXT</button>
+            <p class="small">保存的是当前播放位置的字符画；TXT 使用同一套 48 级梯度。</p>
+        </div>
+    </aside>
+</main>
+
+<audio hidden id="audio"></audio>
+<script src="/app.js"></script>
+</body>
+</html>

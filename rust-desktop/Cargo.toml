@@ -1,0 +1,25 @@
+[package]
+# 包名：生成的 exe 就是 xu-ascii.exe（build.ps1 会再复制成两个带图标的名字）。
+name = "xu-ascii"
+version = "1.0.0"
+edition = "2021"
+description = "徐某 ASCII 字符视频渲染器（Rust 桌面版，零第三方依赖）"
+authors = ["徐某"]
+
+# 只有一个二进制目标，源码全部在 rust-desktop/src/ 下。
+[[bin]]
+name = "xu-ascii"
+path = "src/main.rs"
+
+# 本版本刻意不声明任何 [dependencies]：
+#   1. 离线也能构建（不需要 crates.io 网络）；
+#   2. 产物只有一个 exe，不依赖任何 DLL（除系统自带的 user32/gdi32/comctl32/shell32/gdiplus）。
+[dependencies]
+
+[profile.release]
+# 体积与速度兼顾：LTO + 单 codegen 单元 + strip 符号。
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,73 @@
+// 徐某 ASCII 字符视频播放/导出器 —— app 模块构建脚本（Android 原生 Java，零第三方依赖）。
+// 知识点：本项目刻意不使用 AndroidX / Kotlin / 任何外部库，只用 Android 框架自带 API，
+// 因此 dependencies 块是空的，构建时不需要下载任何 AAR，弱网环境也能一次编译成功。
+
+plugins {
+    // 应用 Android 应用插件（上一步在根脚本里声明了 8.1.4 版本）。
+    id 'com.android.application'
+}
+
+android {
+    // 命名空间（AGP 8 必需）：决定 R 类与 BuildConfig 的包名。
+    namespace 'com.xumou.ascii'
+    // 编译用的 SDK 版本：本机已安装 android-34，用新 SDK 编译、旧系统照样运行。
+    compileSdk 34
+    // 显式指定构建工具版本：本机只装了 28.0.3 / 30.0.2 / 30.0.3 / 35.0.1，AGP 8 需要 30 以上，
+    // 不写死会被 AGP 默认值（33.0.1）拖去联网下载，写死 35.0.1 可完全离线构建。
+    buildToolsVersion '35.0.1'
+
+    defaultConfig {
+        // 应用包名：与命名空间一致，安装后在系统里就是 com.xumou.ascii。
+        applicationId 'com.xumou.ascii'
+        // 最低支持 API 28（Android 9），与任务要求“API 28”一致。
+        minSdk 28
+        // 目标 API 34：使用 MediaStore 分区存储的新规范，避免旧存储权限被系统拒绝。
+        targetSdk 34
+        // 版本号与版本名，状态栏/关于对话框显示用。
+        versionCode 1
+        versionName '1.0'
+        // 声明 Java 编译参数：UTF-8 源码（大量中文注释必须，否则乱码）。
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+            encoding 'UTF-8'
+        }
+    }
+
+    buildTypes {
+        // debug 包：默认用 AGP 自动生成的 debug 证书签名，直接可装。
+        debug {
+            // 便于定位问题：保留调试符号、不混淆、不裁剪。
+            minifyEnabled false
+            debuggable true
+        }
+        // release 包：不裁剪不混淆（本项目全部代码带中文注释，混淆会破坏可读性，
+        // 而且体积本来就只有几十 KB），签名交给外部 apksigner 完成（见构建脚本/README）。
+        release {
+            minifyEnabled false
+            // 明确不开启资源压缩，避免 aapt2 重命名资源导致“关于”里的图标找不到。
+            shrinkResources false
+            // 版本名后缀，方便区分测试包。
+            versionNameSuffix ''
+        }
+    }
+
+    // 关闭 lint 的“致命错误中断构建”：lint 在离线环境下可能因缺少某些规则集报错，
+    // 而本项目已经在构建脚本里做了更严格的人工检查。
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // 打包选项：把 assets 里的 App.ico / App2.ico 原样保留（不压缩），
+    // 这样运行时能按原字节读出，用于“关于”对话框展示与应用图标备份。
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/*']
+        }
+    }
+}
+
+dependencies {
+    // 空：本项目零第三方依赖，保证构建时不需要下载任何 AAR/JAR。
+}

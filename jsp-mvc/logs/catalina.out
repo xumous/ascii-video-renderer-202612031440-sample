@@ -1,0 +1,6 @@
+Using CATALINA_BASE:   "D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\runtime\tomcat"
+Using CATALINA_HOME:   "D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\runtime\tomcat"
+Using CATALINA_TMPDIR: "D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\runtime\tomcat\temp"
+Using JRE_HOME:        "C:\Java2025\jdk-19.0.2"
+Using CLASSPATH:       "D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\runtime\tomcat\bin\bootstrap.jar;D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\jsp-mvc\runtime\tomcat\bin\tomcat-juli.jar"
+Using CATALINA_OPTS:   ""

@@ -1,0 +1,142 @@
+﻿===== [debug] 1/4 CMake 配置 =====
+-- Android toolchain file within NDK detected: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake
+-- Configuring 'XuMouAsciiAndroid' for the following Android ABIs: arm64-v8a (default)
+-- Found android platform plugin at: C:/Qt2025/6.9.2/android_arm64_v8a/plugins/platforms/libplugins_platforms_qtforandroid_arm64-v8a.so
+-- Configuring done (0.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug
+===== [debug] 2/4 编译并打包 APK（androiddeployqt + Gradle）=====
+[1/2] Copying XuMouAsciiAndroid binary to apk folder
+[2/2] Creating APK for XuMouAsciiAndroid
+Generating Android Package
+  Input file: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-XuMouAsciiAndroid-deployment-settings.json
+  Output directory: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-build/
+  Application binary: XuMouAsciiAndroid
+  Android build platform: android-35-ext14
+  Install to device: No
+Skipping createRCC
+> Task :preBuild UP-TO-DATE
+> Task :preDebugBuild UP-TO-DATE
+> Task :mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :javaPreCompileDebug UP-TO-DATE
+> Task :checkDebugAarMetadata UP-TO-DATE
+> Task :generateDebugResValues UP-TO-DATE
+> Task :mapDebugSourceSetPaths UP-TO-DATE
+> Task :generateDebugResources UP-TO-DATE
+> Task :mergeDebugResources UP-TO-DATE
+> Task :packageDebugResources UP-TO-DATE
+> Task :parseDebugLocalResources UP-TO-DATE
+> Task :createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :extractDeepLinksDebug UP-TO-DATE
+> Task :processDebugMainManifest UP-TO-DATE
+> Task :processDebugManifest UP-TO-DATE
+> Task :processDebugManifestForPackage UP-TO-DATE
+> Task :processDebugResources UP-TO-DATE
+> Task :compileDebugJavaWithJavac UP-TO-DATE
+> Task :mergeDebugShaders UP-TO-DATE
+> Task :compileDebugShaders NO-SOURCE
+> Task :generateDebugAssets UP-TO-DATE
+> Task :mergeDebugAssets UP-TO-DATE
+> Task :compressDebugAssets UP-TO-DATE
+> Task :processDebugJavaRes NO-SOURCE
+> Task :mergeDebugJavaResource UP-TO-DATE
+> Task :checkDebugDuplicateClasses UP-TO-DATE
+> Task :desugarDebugFileDependencies UP-TO-DATE
+> Task :mergeExtDexDebug UP-TO-DATE
+> Task :mergeLibDexDebug UP-TO-DATE
+> Task :dexBuilderDebug UP-TO-DATE
+> Task :mergeProjectDexDebug UP-TO-DATE
+> Task :mergeDebugJniLibFolders UP-TO-DATE
+> Task :mergeDebugNativeLibs UP-TO-DATE
+> Task :stripDebugDebugSymbols UP-TO-DATE
+> Task :validateSigningDebug UP-TO-DATE
+> Task :writeDebugAppMetadata UP-TO-DATE
+> Task :writeDebugSigningConfigVersions UP-TO-DATE
+> Task :packageDebug UP-TO-DATE
+> Task :createDebugApkListingFileRedirect UP-TO-DATE
+
+> Task :assembleDebug UP-TO-DATE
+
+
+
+BUILD SUCCESSFUL in 2s
+
+33 actionable tasks: 33 up-to-date
+
+Android package built successfully in 5.776 ms.
+
+  -- File: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/android-build//build/outputs/apk/debug/android-build-debug.apk
+
+===== [debug] 3/4 apksigner 签名 =====
+===== [debug] 4/4 apksigner verify + aapt dump badging =====
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=XuMou, OU=XuMou Studio, O=XuMou, L=Beijing, ST=Beijing, C=CN
+Signer #1 certificate SHA-256 digest: 0edf5c1c49d620470572eadf67ed80c407844ea4140e326d9273573017fc4bf4
+Signer #1 certificate SHA-1 digest: d311613a05a61fa14eec00c87e10f1a86e452064
+Signer #1 certificate MD5 digest: 23c77a421485803b5d36cda8de9948bc
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: ed75e1708debdb3e5c42e676059e294f18a25c6aefbd1d2dff4cfe8d979c8db7
+Signer #1 public key SHA-1 digest: b0a0c029ed42bc58077e9cf2d7398c3b89bf1448
+Signer #1 public key MD5 digest: da9481867cbdaff09a98360fb7e62ab7
+
+package: name='com.xumou.ascii' versionCode='6' versionName='6.0' platformBuildVersionName='15' platformBuildVersionCod
+e='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+targetSdkVersion:'28'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'
+application-label:'徐某 ASCII 字符视频'
+launchable-activity: name='org.qtproject.qt.android.bindings.QtActivity'  label='徐某 ASCII 字符视频' icon=''
+  uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, an
+d targetSdkVersion > 4'
+native-code: 'arm64-v8a'
+OK: D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\dist_app\XuMouAscii-Android-arm64-debug.apk (50.99 MB)
+===== [release] 1/4 CMake 配置 =====
+-- Android toolchain file within NDK detected: C:/Users/Master Xu/AppData/Local/Android/Sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake
+-- Configuring 'XuMouAsciiAndroid' for the following Android ABIs: arm64-v8a (default)
+-- Found android platform plugin at: C:/Qt2025/6.9.2/android_arm64_v8a/plugins/platforms/libplugins_platforms_qtforandroid_arm64-v8a.so
+-- Configuring done (0.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release
+===== [release] 2/4 编译并打包 APK（androiddeployqt + Gradle）=====
+[1/1] Copying XuMouAsciiAndroid binary to apk folder
+===== [release] 3/4 apksigner 签名 =====
+===== [release] 4/4 apksigner verify + aapt dump badging =====
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=XuMou, OU=XuMou Studio, O=XuMou, L=Beijing, ST=Beijing, C=CN
+Signer #1 certificate SHA-256 digest: 0edf5c1c49d620470572eadf67ed80c407844ea4140e326d9273573017fc4bf4
+Signer #1 certificate SHA-1 digest: d311613a05a61fa14eec00c87e10f1a86e452064
+Signer #1 certificate MD5 digest: 23c77a421485803b5d36cda8de9948bc
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: ed75e1708debdb3e5c42e676059e294f18a25c6aefbd1d2dff4cfe8d979c8db7
+Signer #1 public key SHA-1 digest: b0a0c029ed42bc58077e9cf2d7398c3b89bf1448
+Signer #1 public key MD5 digest: da9481867cbdaff09a98360fb7e62ab7
+package: name='com.xumou.ascii' versionCode='6' versionName='6.0' platformBuildVersionName='15' platformBuildVersionCod
+e='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+targetSdkVersion:'28'
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'
+application-label:'徐某 ASCII 字符视频'
+launchable-activity: name='org.qtproject.qt.android.bindings.QtActivity'  label='徐某 ASCII 字符视频' icon=''
+  uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, an
+d targetSdkVersion > 4'
+native-code: 'arm64-v8a'
+OK: D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\dist_app\XuMouAscii-Android-arm64-release.apk (49.61 MB)
+全部完成，产物在 D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\dist_app
+
+

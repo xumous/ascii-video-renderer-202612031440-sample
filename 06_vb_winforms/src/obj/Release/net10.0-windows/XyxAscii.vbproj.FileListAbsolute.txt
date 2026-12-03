@@ -1,0 +1,14 @@
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAscii.GeneratedMSBuildEditorConfig.editorconfig
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAscii.AssemblyInfoInputs.cache
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAscii.AssemblyInfo.vb
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAscii.vbproj.CoreCompileInputs.cache
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\bin\Release\net10.0-windows\XyxAsciiVb.exe
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\bin\Release\net10.0-windows\XyxAsciiVb.deps.json
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\bin\Release\net10.0-windows\XyxAsciiVb.runtimeconfig.json
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\bin\Release\net10.0-windows\XyxAsciiVb.dll
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\bin\Release\net10.0-windows\XyxAsciiVb.pdb
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAsciiVb.dll
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\refint\XyxAsciiVb.dll
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAsciiVb.pdb
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\XyxAscii.genruntimeconfig.cache
+D:\myapp2026\task6_3-202612021825-rewrite\versions\06_vb_winforms\src\obj\Release\net10.0-windows\ref\XyxAsciiVb.dll

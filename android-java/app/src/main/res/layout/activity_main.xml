@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 主界面布局（单 Activity，原生系统控件）。
+     整体结构：上面是可伸缩的字符画画布，下面是状态栏 + 可滚动的控制面板。
+     知识点：weight 分配让画布永远占据主要空间；ScrollView 保证小屏手机上所有按钮都能滑到。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:background="@color/canvas_black">
+
+    <!-- 字符画画布：自绘 View，等比最大填充，黑底，空状态显示提示文字。
+         weight=3 让它吃掉 3/5 的剩余空间。 -->
+    <com.xumou.ascii.AsciiView
+            android:id="@+id/view_ascii"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"/>
+
+    <!-- 状态栏：左边操作提示，右边“列×行 · 字符 4×8 px · 输出 W×H · 徐某”。
+         用两行 TextView 组合，右侧固定宽度不被挤压。 -->
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp">
+
+        <!-- 左侧提示：正在打开/播放/导出到哪一步。 -->
+        <TextView
+                android:id="@+id/txt_hint"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:singleLine="true"
+                android:ellipsize="start"
+                android:text="@string/status_idle"
+                android:textColor="@color/status_text"
+                android:textSize="12sp"/>
+
+        <!-- 右侧尺寸信息：固定内容，由 Activity 动态填写。 -->
+        <TextView
+                android:id="@+id/txt_size"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:singleLine="true"
+                android:text="— · 徐某"
+                android:textColor="@color/status_text"
+                android:textSize="12sp"/>
+    </LinearLayout>
+
+    <!-- 控制面板：小屏时可滚动，内容全部是系统原生控件。 -->
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:background="#FF121212"
+            android:fillViewport="true">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+            <!-- 第一行：打开视频 / 打开图片（走系统 SAF 文件选择器，不需要存储权限）。 -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <Button
+                        android:id="@+id/btn_open_video"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="打开视频"/>
+
+                <Button
+                        android:id="@+id/btn_open_image"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="打开图片"/>
+            </LinearLayout>
+
+            <!-- 第二行：播放/暂停、停止。 -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <Button
+                        android:id="@+id/btn_play_pause"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="播放"/>
+
+                <Button
+                        android:id="@+id/btn_stop"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="停止"/>
+            </LinearLayout>
+
+            <!-- 列数：10~800，默认 300。SeekBar 的 progress 从 0 开始，
+                 所以最大值设 790、初始 290，实际列数 = progress + 10。 -->
+            <TextView
+                    android:id="@+id/lbl_columns"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="列数：300（字符格 4×8 px）"
+                    android:textColor="#FFE0E0E0"
+                    android:textSize="13sp"/>
+
+            <SeekBar
+                    android:id="@+id/sb_columns"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="790"
+                    android:progress="290"/>
+
+            <!-- 帧率：1~60，默认 24。progress+1 就是实际帧率。 -->
+            <TextView
+                    android:id="@+id/lbl_fps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="帧率：24 fps"
+                    android:textColor="#FFE0E0E0"
+                    android:textSize="13sp"/>
+
+            <SeekBar
+                    android:id="@+id/sb_fps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="59"
+                    android:progress="23"/>
+
+            <!-- 音量：0~100，默认 50（原版默认值）。 -->
+            <TextView
+                    android:id="@+id/lbl_volume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="音量：50"
+                    android:textColor="#FFE0E0E0"
+                    android:textSize="13sp"/>
+
+            <SeekBar
+                    android:id="@+id/sb_volume"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:progress="50"/>
+
+            <!-- 两个开关：背景颜色填充（默认开）、循环播放。 -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <CheckBox
+                        android:id="@+id/chk_fill"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:checked="true"
+                        android:text="背景颜色填充"
+                        android:textColor="#FFE0E0E0"/>
+
+                <CheckBox
+                        android:id="@+id/chk_loop"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:checked="false"
+                        android:text="循环播放"
+                        android:textColor="#FFE0E0E0"/>
+            </LinearLayout>
+
+            <!-- 导出：保存 PNG / 导出 TXT。 -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <Button
+                        android:id="@+id/btn_save_png"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="保存 PNG"/>
+
+                <Button
+                        android:id="@+id/btn_export_txt"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="导出 TXT"/>
+            </LinearLayout>
+
+            <!-- 导出整段字符视频（H.264 MP4，含源音轨）。 -->
+            <Button
+                    android:id="@+id/btn_export_video"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="导出字符视频（H.264 MP4）"/>
+
+            <!-- 帮助：自检 / 关于。 -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <Button
+                        android:id="@+id/btn_selftest"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="自检"/>
+
+                <Button
+                        android:id="@+id/btn_about"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="关于"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

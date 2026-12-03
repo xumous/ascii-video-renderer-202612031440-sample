@@ -1,0 +1,18 @@
+{
+  "name": "xu-ascii-video-desktop",
+  "version": "6.3.0",
+  "description": "徐某 ASCII 字符视频播放/导出器（Electron 桌面版）",
+  "main": "src/main.js",
+  "author": "徐某",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder --win portable --config electron-builder-app.json; electron-builder --win portable --config electron-builder-app2.json"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

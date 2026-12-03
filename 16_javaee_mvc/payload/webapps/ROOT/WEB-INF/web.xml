@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 徐某 ASCII 视频工坊 · JavaEE 版部署描述符（无任何 *.jsp） -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+    <display-name>XyxAsciiJavaEE</display-name> <!-- 应用名 -->
+    <listener>
+        <listener-class>xyx.web.BootListener</listener-class>
+    </listener> <!-- 启动监听 -->
+    <servlet> <!-- 接口 -->
+        <servlet-name>api</servlet-name>
+        <servlet-class>xyx.web.ApiServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>api</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping> <!-- 映射 -->
+    <servlet> <!-- 首页 -->
+        <servlet-name>home</servlet-name>
+        <servlet-class>xyx.web.HomeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>home</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping> <!-- 根路径 -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list> <!-- 欢迎页 -->
+</web-app>

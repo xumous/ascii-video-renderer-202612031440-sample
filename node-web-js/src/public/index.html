@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- 文档类型声明：HTML5，浏览器按标准模式渲染（避免怪异模式导致布局错乱） -->
+<html lang="zh-CN">
+<!-- 页面语言设为简体中文，影响朗读/翻译/字体回退 -->
+<head>
+    <!-- UTF-8 编码：页面里有大量中文，必须显式声明，否则可能乱码 -->
+    <meta charset="utf-8">
+    <!-- 移动端/窄窗口按设备宽度缩放，保证小屏也能看清控制面板 -->
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <!-- 页面标题：浏览器标签页显示，署名“徐某” -->
+    <title>徐某 ASCII 字符视频播放/导出器 · Node.js 网页版</title>
+    <!-- 样式表：默认系统风格，不引入任何外部 CDN（离线可用） -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<!-- 顶部标题栏：左侧标题，右侧端口提示 -->
+<header class="topbar">
+    <!-- 主标题：与桌面版保持同名，体现项目署名 -->
+    <h1>徐某 ASCII 字符视频播放/导出器</h1>
+    <!-- 副标题：标明技术栈与监听端口，方便用户核对 -->
+    <span class="badge" id="badge">Node.js 网页版 · 0.0.0.0:17321</span>
+</header>
+
+<!-- 主体：左侧画布区 + 右侧控制面板（flex 布局） -->
+<main class="layout">
+    <!-- 左侧舞台：黑底、等比最大填充 -->
+    <section class="stage" id="stage">
+        <!-- 字符画画布：真实分辨率 = 列数×4 × 行数×8，CSS 只负责等比缩放显示 -->
+        <canvas height="672" id="screen" width="1200"></canvas>
+        <!-- 空状态提示：没有视频时显示，打开后隐藏 -->
+        <div class="empty" id="empty">拖入视频文件，或点击右侧“打开文件”</div>
+        <!-- 拖拽高亮遮罩：拖入文件时显示，提示可以松手 -->
+        <div class="dropmask" id="dropmask">松开鼠标即可打开该视频</div>
+    </section>
+
+    <!-- 右侧控制面板：所有操作按钮与参数 -->
+    <aside class="panel" id="panel">
+        <!-- 隐藏的文件选择框：由“打开文件”按钮触发，避免浏览器默认的丑陋控件 -->
+        <input accept="video/*,.mkv,.avi,.mov,.wmv,.flv,.webm,.m4v" hidden id="fileInput" type="file">
+
+        <!-- 打开文件按钮（会上传到服务器 uploads/ 目录） -->
+        <button class="primary" id="btnOpen">打开文件（上传）</button>
+
+        <!-- 服务器本地路径输入：不经过上传，直接让后端读取本机绝对路径 -->
+        <div class="pathrow">
+            <!-- 输入框：占位提示写清“绝对路径” -->
+            <input id="serverPath" placeholder="或输入服务器本地视频绝对路径，如 D:\video\a.mp4" type="text">
+            <!-- 打开路径按钮 -->
+            <button id="btnOpenPath">打开</button>
+        </div>
+
+        <!-- 播放控制行：播放/暂停 + 停止 -->
+        <div class="row">
+            <!-- 播放/暂停：按钮文字随状态切换 -->
+            <button id="btnPlay">播放</button>
+            <!-- 停止：停止解码并回到开头 -->
+            <button id="btnStop">停止</button>
+        </div>
+
+        <!-- 保存当前字符画为 PNG（由前端 Canvas 直接导出，所见即所得） -->
+        <button id="btnPng">保存 PNG</button>
+
+        <!-- 导出相关操作：视频与 TXT -->
+        <div class="row">
+            <!-- 导出整段字符视频：后台双管道渲染 + 编码 -->
+            <button id="btnVideo">导出视频</button>
+            <!-- 导出当前画面的 TXT 字符画 -->
+            <button id="btnTxt">导出 TXT</button>
+        </div>
+
+        <!-- 导出进度区：默认隐藏，导出时显示进度条与取消按钮 -->
+        <div class="progress" id="progress">
+            <!-- 进度条容器 -->
+            <div class="bar"><!-- 进度条填充：宽度由 JS 设置百分比 -->
+                <div class="fill" id="barFill"></div>
+            </div>
+            <!-- 进度文字：显示“正在渲染第 x / y 帧”或错误原因 -->
+            <div class="ptext" id="progressText">准备导出…</div>
+            <!-- 进度操作行：取消 + 下载结果 -->
+            <div class="row">
+                <!-- 取消导出：后端会杀子进程并删除临时文件 -->
+                <button id="btnCancel">取消导出</button>
+                <!-- 下载结果链接：导出成功后出现 -->
+                <a class="dl" hidden href="#" id="dlLink">下载导出结果</a>
+            </div>
+        </div>
+
+        <!-- 列数滑块：10~800，默认 300，与桌面版一致 -->
+        <label class="ctl">
+            <!-- 标签文字，数值由 JS 实时更新 -->
+            <span>列数 <b id="colsVal">300</b></span>
+            <!-- range 控件：min/max 与 SPEC 一致 -->
+            <input id="cols" max="800" min="10" step="1" type="range" value="300">
+        </label>
+
+        <!-- 帧率滑块：1~60，默认 24 -->
+        <label class="ctl">
+            <!-- 数值显示 -->
+            <span>帧率 <b id="fpsVal">24</b> fps</span>
+            <!-- 帧率控件 -->
+            <input id="fps" max="60" min="1" step="1" type="range" value="24">
+        </label>
+
+        <!-- 音量滑块：0~100，默认 50（控制浏览器 <audio> 的原声） -->
+        <label class="ctl">
+            <!-- 数值显示 -->
+            <span>音量 <b id="volVal">50</b></span>
+            <!-- 音量控件 -->
+            <input id="vol" max="100" min="0" step="1" type="range" value="50">
+        </label>
+
+        <!-- 背景颜色填充开关：开=每格用同色暗光补齐底色；关=纯黑底 -->
+        <label class="check">
+            <!-- 复选框：默认勾选，与桌面版默认一致 -->
+            <input checked id="fill" type="checkbox"> 背景颜色填充
+        </label>
+
+        <!-- 当前媒体信息：文件名/分辨率/时长/是否有音轨 -->
+        <div class="info" id="mediaInfo">未打开视频</div>
+
+        <!-- 版本说明：由 /api/about 填充，保证前后端文案唯一来源 -->
+        <div class="version" id="version">
+            <b>版本说明</b>
+            <!-- 加载提示 -->
+            <p>正在读取版本信息…</p>
+        </div>
+    </aside>
+</main>
+
+<!-- 底部状态栏：左=操作提示，右=布局与署名 -->
+<footer class="statusbar">
+    <!-- 左侧提示：上传/播放/导出的当前状态 -->
+    <span id="hint">就绪</span>
+    <!-- 右侧固定格式：列×行 · 字符 4×8 px · 输出 W×H · 徐某 -->
+    <span id="status">列×行 · 字符 4×8 px · 输出 W×H · 徐某</span>
+</footer>
+
+<!-- 原声音频元素：src 指向后端 /api/media（支持 Range），音量/暂停与画面同步 -->
+<audio id="audio" preload="auto"></audio>
+
+<!-- 图集数据：内嵌 3391 字节 blob（base64），保证与桌面版逐像素一致 -->
+<script src="atlas.js"></script>
+<!-- 页面逻辑：渲染、轮询、按钮事件 -->
+<script src="app.js"></script>
+</body>
+</html>

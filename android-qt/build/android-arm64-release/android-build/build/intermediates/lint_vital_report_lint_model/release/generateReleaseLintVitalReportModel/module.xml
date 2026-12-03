@@ -1,0 +1,18 @@
+<lint-module
+        format="1"
+        dir="D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\android-qt\build\android-arm64-release\android-build"
+        name=":"
+        type="APP"
+        maven=":android-build:unspecified"
+        agpVersion="8.8.0"
+        buildFolder="build"
+        bootClassPath="C:\Users\Master Xu\AppData\Local\Android\Sdk\platforms\android-35-ext14\android.jar;C:\Users\Master Xu\AppData\Local\Android\Sdk\build-tools\35.0.1\core-lambda-stubs.jar"
+        javaSourceLevel="1.8"
+        compileTarget="android-35-ext14"
+        neverShrinking="true">
+    <lintOptions
+            absolutePaths="true"
+            checkReleaseBuilds="true"
+            explainIssues="true"/>
+    <variant name="release"/>
+</lint-module>

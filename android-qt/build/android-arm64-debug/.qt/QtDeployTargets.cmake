@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_XuMouAsciiAndroid_FILE D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-debug/libXuMouAsciiAndroid_arm64-v8a.so)
+set(__QT_DEPLOY_TARGET_XuMouAsciiAndroid_TYPE MODULE_LIBRARY)

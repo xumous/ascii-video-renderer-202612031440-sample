@@ -1,0 +1,29 @@
+﻿== 徐某 ASCII 字符视频渲染器 · x86-64 汇编版 构建开始 ==
+工具链：C:\Qt2025\Tools\mingw1310_64\bin
+python：D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\shared\tools-venv\Scripts\python.exe
+strings: 259 -> D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\asm-desktop\build\..\src\xu_strings.S
+wrote d:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\asm-desktop\src\xu_atlas_data.S 189 lines
+汇编完成：11 个模块
+图标资源编译完成
+链接完成：dist\xu_ascii_asm.exe（548.5 KB）
+链接完成：dist\xu_ascii_asm_App2.exe（549 KB）
+  == 徐某 ASCII 汇编版自检开始 ==
+  图集 通过
+  渲染 通过
+  TXT 通过
+  PNG 通过
+  探测 通过
+  导出 通过
+  == 自检通过 ==
+自检通过（退出码 0）
+打包 xu_ascii_asm_App.exe …（含 ffmpeg，约 670 MB，需要几分钟）
+packed 6 files -> D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\asm-desktop\dist_app\xu_ascii_asm_App.exe (638.3 MB)
+打包 xu_ascii_asm_App2.exe …（含 ffmpeg，约 670 MB，需要几分钟）
+packed 6 files -> D:\MyApp_uc5fec4r\task6_3-202612021825-rewrite\asm-desktop\dist_app\xu_ascii_asm_App2.exe (638.3 MB)
+
+== 构建产物 ==
+  dist\xu_ascii_asm.exe  0.5 MB
+  dist\xu_ascii_asm_App2.exe  0.5 MB
+  dist_app\xu_ascii_asm_App.exe  638.3 MB（单文件，含 ffmpeg）
+  dist_app\xu_ascii_asm_App2.exe  638.3 MB（单文件，含 ffmpeg）
+== 构建完成 ==

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  web.xml —— 徐某 ASCII 字符视频（JSP + Servlet MVC）部署描述符。
+
+  这里集中声明三样东西（MVC 的“路由表”）：
+    1. Filter：编码过滤器（UTF-8）与安全过滤器（路径穿越/危险方法拦截）；
+    2. Servlet：控制器，每个控制器负责一条用例（首页、播放、探测、导出、下载等）；
+    3. 视图映射与错误页：404/500 都指向我们自己的 JSP，不暴露容器默认页。
+
+  版本声明用 3.1：Tomcat 9 支持的最高版本，@MultipartConfig 等注解也依赖它。
+  署名：徐某。
+-->
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <!-- 应用名（显示在 Tomcat 管理界面）。 -->
+    <display-name>xu-ascii-jsp-mvc</display-name>
+
+    <!-- ============================ 监听器 ============================ -->
+    <listener>
+        <!-- 应用启动时解析项目根目录、建目录、预解码图集、打印 ffmpeg 状态。 -->
+        <listener-class>com.xumou.xuascii.web.AppContextListener</listener-class>
+    </listener>
+
+    <!-- ============================= 过滤器 ============================ -->
+    <!-- 顺序很关键：编码过滤器必须排在第一位，保证后续任何 getParameter 都按 UTF-8 解析。 -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.xumou.xuascii.web.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <!-- 拦所有请求。 -->
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 安全过滤器：拦路径穿越、危险扩展名、非常规 HTTP 方法。 -->
+    <filter>
+        <filter-name>SecurityFilter</filter-name>
+        <filter-class>com.xumou.xuascii.web.SecurityFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>SecurityFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ============================= 控制器 ============================ -->
+    <!-- 首页：映射空串模式（等价于上下文根 "/"），保证访问 / 就走控制器。 -->
+    <servlet>
+        <servlet-name>IndexServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.IndexServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>IndexServlet</servlet-name>
+        <!-- 空 url-pattern 是 Servlet 规范里的“精确匹配上下文根”。 -->
+        <url-pattern></url-pattern>
+    </servlet-mapping>
+
+    <!-- 播放页控制器。 -->
+    <servlet>
+        <servlet-name>PlayerServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.PlayerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PlayerServlet</servlet-name>
+        <url-pattern>/player</url-pattern>
+    </servlet-mapping>
+
+    <!-- 上传控制器（带 @MultipartConfig 注解，容器据此处理 multipart 请求）。 -->
+    <servlet>
+        <servlet-name>UploadServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.UploadServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UploadServlet</servlet-name>
+        <url-pattern>/upload</url-pattern>
+    </servlet-mapping>
+
+    <!-- 打开本地路径控制器。 -->
+    <servlet>
+        <servlet-name>OpenServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.OpenServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OpenServlet</servlet-name>
+        <url-pattern>/open</url-pattern>
+    </servlet-mapping>
+
+    <!-- 媒体探测接口（JSON）。 -->
+    <servlet>
+        <servlet-name>ProbeServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.ProbeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProbeServlet</servlet-name>
+        <url-pattern>/api/probe</url-pattern>
+    </servlet-mapping>
+
+    <!-- 媒体流控制器（支持 Range，供 <video> 播放）。 -->
+    <servlet>
+        <servlet-name>MediaServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.MediaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MediaServlet</servlet-name>
+        <url-pattern>/media</url-pattern>
+    </servlet-mapping>
+
+    <!-- 服务端渲染 PNG（保存当前字符画）。 -->
+    <servlet>
+        <servlet-name>FrameServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.FrameServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FrameServlet</servlet-name>
+        <url-pattern>/frame.png</url-pattern>
+    </servlet-mapping>
+
+    <!-- 服务端渲染 TXT（导出字符画文本）。 -->
+    <servlet>
+        <servlet-name>TextServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.TextServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TextServlet</servlet-name>
+        <url-pattern>/api/text</url-pattern>
+    </servlet-mapping>
+
+    <!-- 导出页 + 提交导出任务。 -->
+    <servlet>
+        <servlet-name>ExportServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.ExportServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ExportServlet</servlet-name>
+        <url-pattern>/export</url-pattern>
+    </servlet-mapping>
+
+    <!-- 导出进度接口。 -->
+    <servlet>
+        <servlet-name>ExportStatusServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.ExportStatusServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ExportStatusServlet</servlet-name>
+        <url-pattern>/api/export/status</url-pattern>
+    </servlet-mapping>
+
+    <!-- 取消导出接口。 -->
+    <servlet>
+        <servlet-name>ExportCancelServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.ExportCancelServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ExportCancelServlet</servlet-name>
+        <url-pattern>/api/export/cancel</url-pattern>
+    </servlet-mapping>
+
+    <!-- 产物下载。 -->
+    <servlet>
+        <servlet-name>DownloadServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.DownloadServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DownloadServlet</servlet-name>
+        <url-pattern>/download</url-pattern>
+    </servlet-mapping>
+
+    <!-- 任务列表页。 -->
+    <servlet>
+        <servlet-name>JobsServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.JobsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>JobsServlet</servlet-name>
+        <url-pattern>/jobs</url-pattern>
+    </servlet-mapping>
+
+    <!-- 图集 JS（把内嵌 base64 图集发给浏览器）。 -->
+    <servlet>
+        <servlet-name>AtlasServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.AtlasServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AtlasServlet</servlet-name>
+        <url-pattern>/atlas.js</url-pattern>
+    </servlet-mapping>
+
+    <!-- 关于页。 -->
+    <servlet>
+        <servlet-name>AboutServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.AboutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AboutServlet</servlet-name>
+        <url-pattern>/about</url-pattern>
+    </servlet-mapping>
+
+    <!-- 帮助页。 -->
+    <servlet>
+        <servlet-name>HelpServlet</servlet-name>
+        <servlet-class>com.xumou.xuascii.web.HelpServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>HelpServlet</servlet-name>
+        <url-pattern>/help</url-pattern>
+    </servlet-mapping>
+
+    <!-- =========================== 会话与欢迎页 =========================== -->
+    <session-config>
+        <!-- 会话 30 分钟超时：本程序不用会话存业务数据，只给容器一个合理默认。 -->
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <welcome-file-list>
+        <!-- 兜底：万一容器把 "/" 当静态目录处理，就落在这个 JSP 上。 -->
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ============================= 错误页 ============================= -->
+    <!-- 404：走我们自己的友好页面。 -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/not_found.jsp</location>
+    </error-page>
+    <!-- 500：统一错误视图（含技术细节，方便本机排查）。 -->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    <!-- 403：白名单/权限拒绝也走同一个错误视图。 -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+
+    <!-- JSP 统一按 UTF-8 读取源码，避免中文注释导致编译期乱码。 -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <!-- 允许在 JSP 里使用 EL（默认开启，这里显式声明便于阅读）。 -->
+            <el-ignored>false</el-ignored>
+            <!-- 关闭脚本表达式？不关：本项目刻意用少量脚本片做条件渲染。 -->
+            <scripting-invalid>false</scripting-invalid>
+        </jsp-property-group>
+    </jsp-config>
+</web-app>

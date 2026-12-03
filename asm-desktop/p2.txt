@@ -1,0 +1,2 @@
+TXT20x5
+输出 gray.txt

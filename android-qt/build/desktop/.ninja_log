@@ -1,0 +1,22 @@
+# ninja log v6
+16	1391	8179413454791728	XuMouAsciiAndroid_autogen/timestamp	5cb16a5d8f92972b
+16	1391	8179413454791728	XuMouAsciiAndroid_autogen/mocs_compilation.cpp	5cb16a5d8f92972b
+16	1391	8179413454791728	D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/XuMouAsciiAndroid_autogen/timestamp	5cb16a5d8f92972b
+16	1391	8179413454791728	D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/XuMouAsciiAndroid_autogen/mocs_compilation.cpp	5cb16a5d8f92972b
+1413	4761	8179413456082456	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_renderer.cpp.obj	56c47a31c0d3ab40
+1424	5565	8179413456194029	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_ascii_view.cpp.obj	b790fdea8d1bd205
+1431	5622	8179413456265249	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_player.cpp.obj	da99b0e213668b97
+1440	5770	8179413456343857	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_jni.cpp.obj	f1cbb2e7b2c67fa0
+1399	5856	8179413455944359	CMakeFiles/XuMouAsciiAndroid.dir/XuMouAsciiAndroid_autogen/mocs_compilation.cpp.obj	55959679cf9799fa
+1470	5870	8179413456653080	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_util.cpp.obj	cbc64f7c7cdfbc43
+1406	6030	8179413456010829	CMakeFiles/XuMouAsciiAndroid.dir/src/main.cpp.obj	e29ac7938e585e2c
+1447	6326	8179413456432221	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_export_worker.cpp.obj	47ff7e3ca1934938
+1455	6978	8179413456512330	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_export_dialog.cpp.obj	1ae15f6f50162940
+1463	7185	8179413456578149	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_main_window.cpp.obj	3a59f1b21cbcad9d
+7185	7470	8179413513804157	XuMouAsciiAndroid.exe	cebd87e1d7d4eef8
+31	318	8179414427530154	XuMouAsciiAndroid_autogen/timestamp	5cb16a5d8f92972b
+31	318	8179414427530154	XuMouAsciiAndroid_autogen/mocs_compilation.cpp	5cb16a5d8f92972b
+31	318	8179414427530154	D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/XuMouAsciiAndroid_autogen/timestamp	5cb16a5d8f92972b
+31	318	8179414427530154	D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/desktop/XuMouAsciiAndroid_autogen/mocs_compilation.cpp	5cb16a5d8f92972b
+320	2369	8179414430410075	CMakeFiles/XuMouAsciiAndroid.dir/src/xu_renderer.cpp.obj	56c47a31c0d3ab40
+2369	2647	8179414450906929	XuMouAsciiAndroid.exe	cebd87e1d7d4eef8

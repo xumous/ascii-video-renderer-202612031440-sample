@@ -1,0 +1,61 @@
+﻿<!--
+  徐某 ASCII 视频渲染器（VB.NET WinForms 版）工程文件。
+  目标框架 net8.0-windows：WinForms（System.Windows.Forms + System.Drawing）属于 Windows 桌面组件，
+  必须用 -windows 后缀的 TFM 才能引用 Microsoft.WindowsDesktop.App。
+  单文件发布不在这里写死：build.ps1 会传 PublishSingleFile、win-x64 与 self-contained 参数。
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe：GUI 子系统，双击运行不弹黑框；命令行模式由 Program.vb 里的 AttachConsole 接管父控制台输出。 -->
+    <OutputType>WinExe</OutputType>
+    <!-- 目标框架：net8.0-windows，与 SPEC 第 6 节规定的技术路线一致。 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- 显式开启 WinForms（SDK 风格工程必须打开，否则 Form/Control 类型的引用集会缺失）。 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- 关闭 VB 的“应用程序框架”（My.Application），改用我们自己的 Sub Main，便于命令行参数分发。 -->
+    <MyType>Empty</MyType>
+    <!-- 入口点：XuMouAscii.Program 模块里的 Main 函数（带参数与返回码）。 -->
+    <StartupObject>XuMouAscii.Program</StartupObject>
+    <!-- 不设根命名空间：每个 .vb 文件显式写完整 Namespace，读者一眼能看出类型归属。 -->
+    <RootNamespace></RootNamespace>
+    <!-- 程序集名 = 输出 exe 名，打包器（shared/pack_sfx.py）要用它作为入口名。 -->
+    <AssemblyName>XuMouAscii</AssemblyName>
+    <!-- Option Strict Off：允许隐式数值转换，逐行移植像素算法时不必到处写 CInt/CDbl，可读性更好。 -->
+    <OptionStrict>Off</OptionStrict>
+    <!-- Option Explicit On：所有变量必须声明，避免拼写错误变成隐式新变量。 -->
+    <OptionExplicit>On</OptionExplicit>
+    <!-- Option Infer On：局部变量允许用 Dim x = ... 让编译器推断类型，写起来更紧凑。 -->
+    <OptionInfer>On</OptionInfer>
+    <!-- Option Compare Binary：字符串比较按字节序，路径/编码器名比较结果稳定。 -->
+    <OptionCompare>Binary</OptionCompare>
+    <!-- 版本号：显示在“关于”对话框与文件属性里。 -->
+    <Version>6.3.0</Version>
+    <!-- 程序图标：assets/App.ico；构建第二图标版本时 build.ps1 会覆盖成 App2.ico。 -->
+    <ApplicationIcon>..\assets\App.ico</ApplicationIcon>
+    <!-- 高 DPI 感知：4K 屏下字符画不糊、控件不重叠（WinForms 推荐 PerMonitorV2）。 -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- 文件属性里的产品名/公司，署名徐某。 -->
+    <Product>徐某 ASCII 视频渲染器</Product>
+    <Company>徐某</Company>
+    <AssemblyTitle>徐某 ASCII 视频渲染器 (VB.NET WinForms)</AssemblyTitle>
+    <!-- 关闭裁剪：裁剪会误删 System.Drawing / WinForms 通过反射用到的类型，单文件会启动崩溃。 -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- 关闭 ReadyToRun：R2R 能让启动快一点，但会让单文件体积增加几十 MB，这里保持体积可控。 -->
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <!-- 单文件发布时把原生库（gdiplus 等）一起内嵌并在运行时自解压，否则目标机器可能缺 DLL。 -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- 调试符号内嵌，避免单文件 exe 旁边多出一个 pdb。 -->
+    <DebugType>embedded</DebugType>
+    <!-- 关掉自动生成的 AssemblyInfo 冲突项（版本号已由本文件给出）。 -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- src 下的 .vb 由 SDK 默认通配自动编译（含 Engine / Media / Export / Ui 子目录），无需逐个列出。 -->
+    <!-- 两个图标作为嵌入资源：exe 图标只影响资源管理器显示，窗体运行时还要用 Icon 设置标题栏图标。 -->
+    <EmbeddedResource Include="..\assets\App.ico" LogicalName="App.ico" />
+    <EmbeddedResource Include="..\assets\App2.ico" LogicalName="App2.ico" />
+  </ItemGroup>
+
+</Project>

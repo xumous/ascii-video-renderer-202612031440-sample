@@ -1,0 +1,486 @@
+/*
+ * 徐某 ASCII 字符视频播放器 —— 网页版样式
+ *
+ * 风格遵循 SPEC 第 5 节：默认系统样式、深色画布、不花哨。
+ * 全部手写 CSS，不引入任何外网字体或图标库（断网可用）。
+ */
+
+/* ---------- 全局重置 ---------- */
+* {
+    /* 统一用 border-box：设置宽高时不用再算 padding/border */
+    box-sizing: border-box;
+}
+
+html,
+body {
+    /* 占满窗口，避免出现意外的滚动条 */
+    height: 100%;
+    margin: 0;
+    /* 深色主题底色 */
+    background: #16181d;
+    color: #e6e8ee;
+    /* 只用系统字体栈，保证任何机器都有字体可用 */
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+}
+
+/* ---------- 应用骨架：顶栏 / 主区 / 状态栏 三段式 ---------- */
+.app {
+    /* 竖向弹性布局，让主区自动撑满 */
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 520px;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 16px;
+    /* 比主背景亮一点点，形成层次 */
+    background: #1e2129;
+    border-bottom: 1px solid #2b2f3a;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 品牌字符块：用纯 CSS 画的方形标记，代表"徐" */
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    user-select: none;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.brand-text p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: #8d93a3;
+}
+
+/* 操作按钮组 */
+.top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #3a3f4d;
+    background: #262a34;
+    color: #dfe3ec;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+/* 悬停时稍微提亮，给出可点击反馈 */
+.btn:hover:not(:disabled) {
+    background: #303542;
+    border-color: #4a5062;
+}
+
+/* 禁用态：降低不透明度并禁止点击 */
+.btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+/* 主操作按钮（导出视频 / 开始导出） */
+.btn.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+/* 危险操作按钮（取消导出） */
+.btn.danger {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #fff;
+}
+
+.btn.danger:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+/* ---------- 主工作区 ---------- */
+.workspace {
+    /* 撑满剩余高度 */
+    flex: 1;
+    display: flex;
+    min-height: 0; /* 关键：允许子元素在 flex 中收缩，避免画布把页面顶长 */
+}
+
+/* 画布区：黑底、居中、相对定位（用于叠加提示文字） */
+.stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+/* 画布：按容器等比缩放，保持像素比例（不拉伸变形） */
+.ascii-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    /* 字符画是像素级图案，放大时用平滑插值更接近原版观感 */
+    image-rendering: auto;
+    display: block;
+}
+
+/* 空状态提示：居中叠加 */
+.stage-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #8d93a3;
+    text-align: center;
+    padding: 24px;
+    pointer-events: none; /* 不挡住画布拖拽事件 */
+}
+
+.stage-empty strong {
+    font-size: 16px;
+    color: #cfd5e4;
+}
+
+.stage-empty span {
+    font-size: 12px;
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+/* 播放时间角标 */
+.stage-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid #2b2f3a;
+    color: #b9c0d0;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 右侧控制面板 ---------- */
+.panel {
+    width: 306px;
+    flex: 0 0 306px;
+    padding: 14px;
+    background: #1b1e25;
+    border-left: 1px solid #2b2f3a;
+    overflow-y: auto;
+}
+
+.panel-block {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #262a34;
+}
+
+.panel-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* 字段名 */
+.field-label {
+    display: block;
+    font-size: 12px;
+    color: #9aa1b1;
+    margin-bottom: 6px;
+}
+
+/* 一行内放"标签 + 数值" */
+.field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.value {
+    font-variant-numeric: tabular-nums;
+    color: #cfd5e4;
+}
+
+/* 输入框 / 下拉框统一样式 */
+.input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #3a3f4d;
+    background: #23262f;
+    color: #e6e8ee;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+/* 数字框窄一些，和标签并排 */
+.input.number {
+    width: 88px;
+    text-align: right;
+}
+
+/* 滑块：使用浏览器默认外观，符合"默认系统样式"的要求 */
+.range {
+    width: 100%;
+    accent-color: #2563eb;
+}
+
+/* 复选框行 */
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #cfd5e4;
+    cursor: pointer;
+}
+
+.checkbox input {
+    accent-color: #2563eb;
+}
+
+/* 提示文字 */
+.hint {
+    margin: 6px 0 0;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #7f8697;
+}
+
+.hint.warn {
+    color: #f0b45b;
+}
+
+/* 文件信息表 */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.info-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.info-list span {
+    color: #8d93a3;
+}
+
+.info-list b {
+    font-weight: 500;
+    color: #dfe3ec;
+    text-align: right;
+    word-break: break-all;
+}
+
+/* 版本说明：保留换行 */
+.detail {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #9aa1b1;
+    white-space: pre-line;
+}
+
+/* ---------- 底部状态栏 ---------- */
+.statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 7px 16px;
+    background: #1e2129;
+    border-top: 1px solid #2b2f3a;
+    font-size: 11.5px;
+    color: #98a0b1;
+    flex-wrap: wrap;
+}
+
+.status-right {
+    color: #7f8697;
+    white-space: nowrap;
+}
+
+/* ---------- 导出对话框 ---------- */
+.modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.modal {
+    width: 520px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: #1b1e25;
+    border: 1px solid #2f3440;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.modal h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 对话框行 */
+.modal-row {
+    margin-bottom: 12px;
+}
+
+/* 两列 / 三列网格行 */
+.modal-row.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.modal-row.three {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.modal-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #9aa1b1;
+}
+
+/* 两列/三列行里的复选框不需要额外下边距 */
+.modal-row.two .checkbox {
+    margin-top: 14px;
+    font-size: 11.5px;
+}
+
+/* 进度条 */
+.progress {
+    height: 8px;
+    margin: 10px 0 6px;
+    border-radius: 999px;
+    background: #262a34;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22d3ee);
+    transition: width 0.25s linear;
+}
+
+/* 错误详情框 */
+.error-box {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    max-height: 150px;
+    overflow: auto;
+    border-radius: 6px;
+    background: #2a1c1e;
+    border: 1px solid #4d2a2e;
+    color: #f3b3b3;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* 下载链接 */
+.link {
+    color: #60a5fa;
+    text-decoration: none;
+    margin-left: 6px;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* 对话框按钮区 */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* 隐藏的文件输入框：用按钮触发，不占布局 */
+.hidden-input {
+    display: none;
+}
+
+/* ---------- 窄窗口适配：面板移到下方 ---------- */
+@media (max-width: 900px) {
+    .workspace {
+        flex-direction: column;
+    }
+
+    .panel {
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: 42vh;
+        border-left: none;
+        border-top: 1px solid #2b2f3a;
+    }
+
+    .stage {
+        min-height: 42vh;
+    }
+}

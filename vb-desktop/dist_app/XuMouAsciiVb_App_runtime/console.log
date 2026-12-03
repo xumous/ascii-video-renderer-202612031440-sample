@@ -1,0 +1,28 @@
+=== 徐某 ASCII 视频渲染器 · 自检开始 ===
+工作目录：D:\Users\Master Xu\AppData\Local\new_temp\xu-selftest-0a01016d
+[PASS] 行数换算 1920×1080/300列 应为 84，实际 84
+[PASS] 渐变测试图已生成且非空
+[PASS] 读取渐变图成功（原因：）
+[PASS] 渲染结果非空
+[PASS] 渲染尺寸正确（期望 480×272，实际 480×272）
+[PASS] 渲染结果有内容（非黑抽样像素 14560，期望 >50）
+[PASS] 渲染结果颜色丰富（4809 种，期望 >20）
+[PASS] 保存渲染 PNG 成功
+[PASS] 关闭背景填充后黑色像素明显增多
+[PASS] 文本字符画非空
+[PASS] 文本行列数正确（行 23/23，首行列数 80/80）
+[PASS] 保存 TXT 成功
+  文本字符画前两行：YYYYYYYY77c7cccccc??????????T?TTTmmmmmmm
+[PASS] 读取不存在的图片正确失败并给出原因
+[PASS] 探测不存在的视频正确失败
+[PASS] 导出不存在的视频正确抛出 ExportFailedException
+[PASS] 已找到 ffmpeg（自检需要随包 ffmpeg/ffmpeg.exe）
+[PASS] 已生成 4 秒测试视频（错误：）
+[PASS] 测试素材正确：320×240 · 4.00s · 含音轨
+[PASS] 导出结果文件存在
+  导出完成：D:\Users\Master Xu\AppData\Local\new_temp\xu-selftest-0a01016d\ascii4s.mp4（40 帧，编码器 libx264）
+[PASS] 截断修复验证通过：产物时长 4.00s（应约 4.00s）
+[PASS] 同名再导出后原文件仍存在
+[PASS] 同名再导出生成了新文件（不是覆盖旧文件）
+[PASS] 同名再导出的文件名带 _1 后缀（实际：ascii4s_1.mp4）
+=== 自检通过（0 项失败）===

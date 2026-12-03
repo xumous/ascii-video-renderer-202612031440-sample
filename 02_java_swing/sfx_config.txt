@@ -1,0 +1,6 @@
+;!@Install@!UTF-8!
+Title="徐某 ASCII 视频工坊 (Java)"
+RunProgram="run.bat"
+InstallPath="XyxAscii_java_runtime"
+GUIMode="2"
+;!@InstallEnd@!

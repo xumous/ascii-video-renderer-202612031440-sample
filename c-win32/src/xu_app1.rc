@@ -1,0 +1,4 @@
+/* 徐某 ASCII 字符视频渲染器 —— 资源脚本（App.ico 版本）
+ * 资源 ID 固定为 1：主窗口用 LoadIconW(inst, MAKEINTRESOURCEW(1)) 取它，
+ * 也是资源管理器里显示的程序图标。 */
+1 ICON "../assets/App.ico"

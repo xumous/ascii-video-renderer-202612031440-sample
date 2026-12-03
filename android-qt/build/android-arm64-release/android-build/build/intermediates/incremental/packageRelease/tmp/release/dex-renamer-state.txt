@@ -1,0 +1,4 @@
+#Thu Dec 03 03:08:34 CST 2026
+base.0=D\:\\MyApp_uc5fec4r\\task6_3-202612021825-rewrite\\android-qt\\build\\android-arm64-release\\android-build\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

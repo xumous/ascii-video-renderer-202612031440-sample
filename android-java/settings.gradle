@@ -1,0 +1,29 @@
+// 徐某 ASCII 字符视频播放/导出器（Android 原生 Java 版）——Gradle 设置脚本。
+// 作用：告诉 Gradle 去哪些仓库找 Android Gradle 插件（AGP）与依赖，并声明有哪些子工程（模块）。
+// 知识点：AGP 只发布在 Google 的 Maven 仓库里，Maven Central 里没有，所以 google() 必须放第一位。
+
+pluginManagement {
+    // 插件仓库：先 Google（AGP 所在地），再 Maven Central，最后 Gradle 官方插件门户。
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+// 依赖仓库统一在这里声明，子模块里不用再写一遍，避免各模块用不同源导致版本不一致。
+dependencyResolutionManagement {
+    // FAIL_ON_PROJECT_REPOS：禁止在模块脚本里私自加仓库，保证所有依赖都来自下面这两处，构建可复现。
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Android 官方库（AGP、androidx、apksig 等）。
+        google()
+        // Java 生态公共库（本项目实际不需要，但保留可兼容后续扩展）。
+        mavenCentral()
+    }
+}
+
+// 根工程名，会出现在 Gradle 日志与 IDE 里。
+rootProject.name = "XyxAsciiAndroid"
+// 只有一个 app 模块：单 Activity 的 Android 应用，源码全部在 app/src/main 下。
+include ':app'

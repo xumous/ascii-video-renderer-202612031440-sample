@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 徐某 ASCII 字符视频播放/导出器 —— 应用清单。
+     知识点：Android 的“四大组件”都必须在这里登记，否则运行时找不到；
+     权限也要在这里声明，运行时再按需申请（API 23+ 的危险权限模型）。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 旧系统（API 28）写公共目录需要写外部存储权限；API 29+ 用 MediaStore 写入，不再需要。
+         maxSdkVersion=28 让新系统不会看到这条权限，避免“申请了却被系统自动拒绝”的困惑。 -->
+    <uses-permission
+            android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+            android:maxSdkVersion="28"/>
+
+    <!-- 打开视频/图片用的是 SAF（系统文件选择器），不需要读存储权限，
+         本应用不采集摄像头/麦克风数据，因此没有其它运行时权限。 -->
+
+    <!-- 应用节点：名称、图标、主题、备份策略。
+         allowBackup=false：本应用没有需要备份的用户数据，关掉可避免被云备份拉起。 -->
+    <application
+            android:allowBackup="false"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:supportsRtl="true"
+            android:theme="@style/AppTheme"
+            android:hardwareAccelerated="true"
+            android:largeHeap="true">
+
+        <!-- 唯一的主 Activity：字符画预览 + 控制面板全部在这一个页面里完成。
+             exported=true + LAUNCHER intent-filter：让它出现在桌面上可被点击启动。 -->
+        <activity
+                android:name=".MainActivity"
+                android:exported="true"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:screenOrientation="fullSensor"
+                android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- 支持从其它应用“分享/打开方式”直接把视频发给本应用。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

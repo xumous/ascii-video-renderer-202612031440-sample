@@ -1,0 +1,313 @@
+pids: 40032,11336,35532,36028,38680,6448
+TOP hwnd=34278738 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=5772360 cls=[XuMouAsmMainWnd] len=29 vis=True rect=78,78,978,678 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=86,129,640,644 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=86,644,970,670 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=656,139,953,167 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=656,173,953,201 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=656,207,953,235 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=656,241,953,269 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=656,275,953,303 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=656,309,953,337 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=656,345,806,361 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=840,345,953,361 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=656,367,953,393 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=656,401,806,417 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=840,401,953,417 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=656,423,953,449 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=656,457,806,473 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=840,457,953,473 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=656,479,953,505 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=656,515,953,537 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=656,547,953,563 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=656,567,953,583 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=656,591,953,687 client=297x96
+TOP hwnd=17760858 cls=[XuMouAsmMainWnd] len=29 vis=True rect=52,52,952,652 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=60,103,614,618 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=60,618,944,644 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=630,113,927,141 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=630,147,927,175 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=630,181,927,209 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=630,215,927,243 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=630,249,927,277 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=630,283,927,311 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=630,319,780,335 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=814,319,927,335 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=630,341,927,367 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=630,375,780,391 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=814,375,927,391 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=630,397,927,423 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=630,431,780,447 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=814,431,927,447 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=630,453,927,479 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=630,489,927,511 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=630,521,927,537 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=630,541,927,557 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=630,565,927,661 client=297x96
+TOP hwnd=6161776 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=3343342 cls=[XuMouAsmMainWnd] len=29 vis=True rect=26,26,926,626 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=34,77,588,592 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=34,592,918,618 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=604,87,901,115 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=604,121,901,149 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=604,155,901,183 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=604,189,901,217 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=604,223,901,251 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=604,257,901,285 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=604,293,754,309 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=788,293,901,309 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=604,315,901,341 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=604,349,754,365 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=788,349,901,365 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=604,371,901,397 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=604,405,754,421 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=788,405,901,421 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=604,427,901,453 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=604,463,901,485 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=604,495,901,511 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=604,515,901,531 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=604,539,901,635 client=297x96
+TOP hwnd=28314484 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=3346266 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=3477380 cls=[XuMouAsmMainWnd] len=29 vis=True rect=208,208,1108,808 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=216,259,770,774 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=216,774,1100,800 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=786,269,1083,297 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=786,303,1083,331 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=786,337,1083,365 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=786,371,1083,399 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=786,405,1083,433 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=786,439,1083,467 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=786,475,936,491 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=970,475,1083,491 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=786,497,1083,523 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=786,531,936,547 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=970,531,1083,547 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=786,553,1083,579 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=786,587,936,603 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=970,587,1083,603 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=786,609,1083,635 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=786,645,1083,667 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=786,677,1083,693 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=786,697,1083,713 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=786,721,1083,817 client=297x96
+TOP hwnd=16781258 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=1511374 cls=[XuMouAsmMainWnd] len=29 vis=True rect=182,182,1082,782 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=190,233,744,748 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=190,748,1074,774 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=760,243,1057,271 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=760,277,1057,305 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=760,311,1057,339 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=760,345,1057,373 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=760,379,1057,407 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=760,413,1057,441 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=760,449,910,465 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=944,449,1057,465 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=760,471,1057,497 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=760,505,910,521 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=944,505,1057,521 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=760,527,1057,553 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=760,561,910,577 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=944,561,1057,577 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=760,583,1057,609 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=760,619,1057,641 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=760,651,1057,667 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=760,671,1057,687 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=760,695,1057,791 client=297x96
+TOP hwnd=14354232 cls=[GDI+ Hook Window Class] len=24 vis=False rect=0,0,1,1 client=1x1 title=[GDI+ Window (xu_gui.exe)]
+MENU none
+CHILDREN n=0
+TOP hwnd=5637962 cls=[XuMouAsmMainWnd] len=29 vis=True rect=156,156,1056,756 client=884x541 title=[徐某 ASCII 字符视频渲染器 · x86-64 汇编版]
+MENU tops=4
+  MENU[0] items=8 text=[文件(&F)]
+    [0] [打开视频(&O)...	Ctrl+O]
+    [1] [打开图片(&I)...]
+    [2] []
+    [3] [保存当前字符画(&S)...	Ctrl+S]
+    [4] [导出字符视频(&E)...	Ctrl+E]
+    [5] [导出 TXT 字符画(&T)...	Ctrl+T]
+    [6] []
+    [7] [退出(&Q)	Ctrl+Q]
+  MENU[1] items=2 text=[播放(&P)]
+    [0] [播放 / 暂停(&Space)]
+    [1] [停止(&S)]
+  MENU[2] items=1 text=[视图(&V)]
+    [0] [控制面板(&P)]
+  MENU[3] items=1 text=[帮助(&H)]
+    [0] [关于(&A)]
+CHILDREN n=21
+  id=0     cls=[XuMouAsmCanvasWnd] len=0   vis=True  text=[]  rect=164,207,718,722 client=550x511
+  id=0     cls=[msctls_statusbar32] len=0   vis=True  text=[]  rect=164,722,1048,748 client=884x26
+  id=1001  cls=[Button] len=4   vis=True  text=[打开视频]  rect=734,217,1031,245 client=297x28
+  id=1002  cls=[Button] len=7   vis=True  text=[播放 / 暂停]  rect=734,251,1031,279 client=297x28
+  id=1003  cls=[Button] len=2   vis=True  text=[停止]  rect=734,285,1031,313 client=297x28
+  id=1004  cls=[Button] len=6   vis=True  text=[保存 PNG]  rect=734,319,1031,347 client=297x28
+  id=1005  cls=[Button] len=4   vis=True  text=[导出视频]  rect=734,353,1031,381 client=297x28
+  id=1006  cls=[Button] len=6   vis=True  text=[导出 TXT]  rect=734,387,1031,415 client=297x28
+  id=1020  cls=[Static] len=4   vis=True  text=[字符列数]  rect=734,423,884,439 client=150x16
+  id=1023  cls=[Static] len=3   vis=True  text=[300]  rect=918,423,1031,439 client=113x16
+  id=1010  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=734,445,1031,471 client=297x26
+  id=1021  cls=[Static] len=8   vis=True  text=[帧率 (fps)]  rect=734,479,884,495 client=150x16
+  id=1024  cls=[Static] len=2   vis=True  text=[24]  rect=918,479,1031,495 client=113x16
+  id=1011  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=734,501,1031,527 client=297x26
+  id=1022  cls=[Static] len=2   vis=True  text=[音量]  rect=734,535,884,551 client=150x16
+  id=1025  cls=[Static] len=2   vis=True  text=[50]  rect=918,535,1031,551 client=113x16
+  id=1012  cls=[msctls_trackbar32] len=0   vis=True  text=[]  rect=734,557,1031,583 client=297x26
+  id=1013  cls=[Button] len=6   vis=True  text=[背景颜色填充]  rect=734,593,1031,615 client=297x22
+  id=1026  cls=[Static] len=27  vis=True  text=[V6 汇编版 · 视频/TXT/PNG 导出 · 徐某]  rect=734,625,1031,641 client=297x16
+  id=1028  cls=[Static] len=34  vis=True  text=[徐某 · x86-64 汇编实现（Win32 API + GDI+）]  rect=734,645,1031,661 client=297x16
+  id=1027  cls=[Static] len=112 vis=True  text=[提示：把视频拖进窗口即可打开；空格键播放/暂停，Ctrl+O 打开，Ctrl+S 保存 PNG，Ctrl+E 导出视频，Ctrl+T 导出 TXT。字符格固定 4×8 像素，列数 10~800，画面比例始终保持与原视频一致。]  rect=734,669,1031,765 client=297x96
+TOP hwnd=17896540 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=6558106 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=1968908 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=23267932 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=80218508 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=6358402 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=6162790 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=2819436 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=24577352 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=29560718 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=1837354 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=5443446 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=20910716 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=17501714 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=2430540 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=1902492 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0
+TOP hwnd=15599188 cls=[MSCTFIME UI] len=11 vis=False rect=0,0,0,0 client=0x0 title=[MSCTFIME UI]
+MENU none
+CHILDREN n=0
+TOP hwnd=3605028 cls=[IME] len=11 vis=False rect=0,0,0,0 client=0x0 title=[Default IME]
+MENU none
+CHILDREN n=0

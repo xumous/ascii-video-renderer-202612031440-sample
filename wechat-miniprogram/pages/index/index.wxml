@@ -1,0 +1,155 @@
+<!-- 徐某 ASCII 字符视频 · 微信小程序版 —— 主页面结构
+     布局顺序：服务状态条 → 字符画画布 → 状态栏 → 原片（放声音）→ 操作面板 → 关于
+     说明：.stage 只放 <canvas type="2d">，视频单独放在下方，避免原生视频组件盖住画布。 -->
+
+<view class="page">
+
+    <!-- ========== 1. 导出服务状态条：连不上服务时只能预览不了视频（抓帧要靠服务端） ========== -->
+    <view class="service-bar">
+        <!-- 小圆点：绿色=服务可用，红色=不可用 -->
+        <view class="dot {{serviceOk ? 'ok' : 'bad'}}"></view>
+        <!-- 状态文案：由 index.js 的 checkService() 更新 -->
+        <view class="service-text">{{serviceMessage}}</view>
+        <!-- 点“设置”展开地址输入框 -->
+        <view class="service-action" bindtap="toggleServicePanel">{{servicePanelOpen ? '收起' : '设置'}}</view>
+    </view>
+
+    <!-- 服务地址设置面板：默认收起，避免占屏 -->
+    <view class="service-panel" wx:if="{{servicePanelOpen}}">
+        <!-- 地址输入框：真机要填电脑的局域网 IP -->
+        <input class="service-input" value="{{baseUrlInput}}" placeholder="http://192.168.1.10:17326"
+               placeholder-class="ph" bindinput="onBaseUrlInput" confirm-type="done"/>
+        <view class="row">
+            <!-- 保存并测试：写入缓存后立刻请求 /api/health -->
+            <button class="xu-btn primary" size="mini" bindtap="saveBaseUrl">保存并测试</button>
+            <!-- 重新检测：不改地址，只再请求一次健康检查 -->
+            <button class="xu-btn" size="mini" bindtap="checkService">重新检测</button>
+        </view>
+        <view class="xu-hint">开发者工具连本机用 http://127.0.0.1:17326；真机请填电脑局域网
+            IP，并在“详情→本地设置”勾选“不校验合法域名”。服务端启动方法见 README。
+        </view>
+    </view>
+
+    <!-- ========== 2. 字符画画布：黑色舞台，等比最大填充 ========== -->
+    <view class="stage" style="height:{{stageHeight}}px;width:{{stageWidth}}px">
+        <!-- canvas type="2d"：用 node 接口设置位图尺寸，putImageData 直接贴字符画 -->
+        <canvas type="2d" id="xuCanvas" class="stage-canvas"
+                style="width:{{stageWidth}}px;height:{{stageHeight}}px"></canvas>
+        <!-- 空状态提示：没选素材时显示 -->
+        <view class="stage-empty" wx:if="{{!hasMedia}}">
+            <view class="stage-empty-title">徐 某 · ASCII 字符视频</view>
+            <view class="xu-hint">选择视频：原声播放 + 逐帧彩色字符画</view>
+            <view class="xu-hint">选择图片：立刻生成字符画</view>
+        </view>
+        <!-- 加载中遮罩：上传/抓帧时提示，避免用户以为卡死 -->
+        <view class="stage-loading" wx:if="{{uploading}}">
+            <progress percent="{{uploadPercent}}" stroke-width="4" activeColor="#2b7ac8" backgroundColor="#333" active/>
+            <view class="xu-hint">正在上传源视频到导出服务 {{uploadPercent}}%</view>
+        </view>
+    </view>
+
+    <!-- ========== 3. 状态栏：左=列×行与输出尺寸，右=署名（对齐 SPEC 第 5 条） ========== -->
+    <view class="meta">
+        <text class="meta-left">{{metaText}}</text>
+        <text class="meta-right">徐某</text>
+    </view>
+
+    <!-- 操作提示：一行文字，随操作变化 -->
+    <view class="status">{{statusText}}</view>
+
+    <!-- ========== 4. 原片：<video> 负责播放原声，字符画由 canvas 呈现 ========== -->
+    <view class="video-strip" wx:if="{{mediaType === 'video'}}">
+        <!-- controls 打开：便于拖动进度条预览任意时刻；播放/暂停也可以用自己的按钮 -->
+        <video id="xuVideo" class="video-el" src="{{mediaPath}}" object-fit="contain" controls
+               show-center-play-btn="{{false}}" show-fullscreen-btn="{{true}}" enable-progress-gesture
+               bindtimeupdate="onTimeUpdate" bindplay="onVideoPlay" bindpause="onVideoPause"
+               bindended="onVideoEnded" binderror="onVideoError"/>
+        <view class="xu-hint">上方是字符画，这里是原片（只负责放原声与拖动进度）；拖动进度条会实时重绘字符画。</view>
+    </view>
+
+    <!-- ========== 5. 操作面板 ========== -->
+    <view class="panel">
+
+        <!-- 素材 -->
+        <view class="xu-section-title">素材</view>
+        <view class="row">
+            <button class="xu-btn primary" bindtap="chooseVideo">选择视频</button>
+            <button class="xu-btn" bindtap="chooseImage">选择图片</button>
+            <button class="xu-btn" bindtap="clearMedia" wx:if="{{hasMedia}}">清空</button>
+        </view>
+
+        <!-- 播放与保存 -->
+        <view class="xu-section-title">播放与保存</view>
+        <view class="row">
+            <!-- 播放/暂停：只对视频有效 -->
+            <button class="xu-btn {{playing ? 'danger' : 'primary'}}" bindtap="togglePlay"
+                    disabled="{{!canPlay}}">{{playing ? '暂停' : '播放'}}
+            </button>
+            <!-- 停止：回到开头并清空字符画 -->
+            <button class="xu-btn" bindtap="stopPlay" disabled="{{!canPlay}}">停止</button>
+            <!-- 保存 PNG：canvasToTempFilePath + saveImageToPhotosAlbum -->
+            <button class="xu-btn" bindtap="savePng" disabled="{{!hasFrame}}">保存 PNG</button>
+            <!-- 导出 TXT：写入用户目录后可分享/复制路径 -->
+            <button class="xu-btn" bindtap="exportTxt" disabled="{{!hasFrame}}">导出 TXT</button>
+        </view>
+
+        <!-- 显示参数 -->
+        <view class="xu-section-title">显示参数</view>
+        <view class="slider-row">
+            <text class="slider-label">列数</text>
+            <!-- bindchanging：拖动中只更新数字；bindchange：松手后才真正重绘（避免拖动时疯狂抓帧） -->
+            <slider class="slider" min="10" max="800" step="1" value="{{columns}}" block-size="18"
+                    activeColor="#2b7ac8" backgroundColor="#333" bindchanging="onColumnsChanging"
+                    bindchange="onColumnsChange"/>
+            <text class="slider-value">{{columns}}</text>
+        </view>
+        <view class="slider-row">
+            <text class="slider-label">帧率</text>
+            <slider class="slider" min="1" max="60" step="1" value="{{fps}}" block-size="18"
+                    activeColor="#2b7ac8" backgroundColor="#333" bindchanging="onFpsChanging"
+                    bindchange="onFpsChange"/>
+            <text class="slider-value">{{fps}} fps</text>
+        </view>
+        <view class="switch-row">
+            <text class="slider-label">背景颜色填充</text>
+            <switch checked="{{fillBackground}}" color="#2b7ac8" bindchange="onFillChange"/>
+        </view>
+
+        <!-- 导出字符视频（服务端） -->
+        <view class="xu-section-title">导出字符视频（本机没有 ffmpeg，由局域网导出服务完成）</view>
+        <view class="row">
+            <button class="xu-btn primary" bindtap="exportVideoH264" disabled="{{!canExport || exporting}}">H.264 ·
+                MP4
+            </button>
+            <button class="xu-btn" bindtap="exportVideoHevc" disabled="{{!canExport || exporting}}">HEVC · MP4</button>
+            <button class="xu-btn" bindtap="exportVideoMkv" disabled="{{!canExport || exporting}}">H.264 · MKV</button>
+        </view>
+        <!-- 导出进度：只在导出中显示 -->
+        <view class="row" wx:if="{{exporting}}">
+            <progress class="export-progress" percent="{{exportPercent}}" stroke-width="6"
+                      activeColor="#2b7ac8" backgroundColor="#333" active/>
+            <button class="xu-btn danger" size="mini" bindtap="cancelExport">取消导出</button>
+        </view>
+        <view class="xu-hint">{{exportMessage}}</view>
+        <!-- 导出完成后的下载按钮 -->
+        <view class="row" wx:if="{{exportResultName}}">
+            <button class="xu-btn primary" bindtap="downloadResult">下载并保存到相册</button>
+            <text class="xu-hint">{{exportResultName}}</text>
+        </view>
+
+        <!-- TXT 预览：让用户确认导出内容，不用离开小程序就能看到字符画文本 -->
+        <view wx:if="{{txtPreview}}">
+            <view class="xu-section-title">TXT 预览（前 {{txtPreview.length}} 字符）</view>
+            <text class="txt-preview">{{txtPreview}}</text>
+        </view>
+
+        <!-- 关于：版本文案与署名 -->
+        <view class="xu-section-title">关于</view>
+        <text class="about">{{styleName}} · v{{version}}</text>
+        <text class="about-detail">{{styleDetail}}</text>
+        <view class="xu-hint">作者：{{author}}　|　字符格固定 4×8 px，列数 10~800，默认 300</view>
+    </view>
+
+    <!-- 隐藏画布：图片模式用它把原图缩到“列×行”再取像素（不显示在页面上） -->
+    <canvas type="2d" id="xuWorkCanvas" class="work-canvas"></canvas>
+</view>

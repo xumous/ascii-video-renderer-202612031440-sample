@@ -1,0 +1,138 @@
+{
+  "classes": [
+    {
+      "className": "XuPlayer",
+      "lineNumber": 26,
+      "object": true,
+      "qualifiedClassName": "XuPlayer",
+      "signals": [
+        {
+          "access": "public",
+          "arguments": [
+            {
+              "name": "frame",
+              "type": "QImage"
+            }
+          ],
+          "index": 0,
+          "name": "frameReady",
+          "returnType": "void"
+        },
+        {
+          "access": "public",
+          "arguments": [
+            {
+              "name": "playing",
+              "type": "bool"
+            }
+          ],
+          "index": 1,
+          "name": "playingChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "public",
+          "arguments": [
+            {
+              "name": "positionMs",
+              "type": "qint64"
+            },
+            {
+              "name": "durationMs",
+              "type": "qint64"
+            }
+          ],
+          "index": 2,
+          "name": "positionChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "public",
+          "arguments": [
+            {
+              "name": "message",
+              "type": "QString"
+            }
+          ],
+          "index": 3,
+          "name": "errorOccurred",
+          "returnType": "void"
+        }
+      ],
+      "slots": [
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "frame",
+              "type": "QVideoFrame"
+            }
+          ],
+          "index": 4,
+          "name": "onVideoFrame",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "state",
+              "type": "int"
+            }
+          ],
+          "index": 5,
+          "name": "onPlaybackStateChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "positionMs",
+              "type": "qint64"
+            }
+          ],
+          "index": 6,
+          "name": "onPositionChanged",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "error",
+              "type": "int"
+            },
+            {
+              "name": "errorString",
+              "type": "QString"
+            }
+          ],
+          "index": 7,
+          "name": "onErrorOccurred",
+          "returnType": "void"
+        },
+        {
+          "access": "private",
+          "arguments": [
+            {
+              "name": "status",
+              "type": "int"
+            }
+          ],
+          "index": 8,
+          "name": "onMediaStatusChanged",
+          "returnType": "void"
+        }
+      ],
+      "superClasses": [
+        {
+          "access": "public",
+          "name": "QObject"
+        }
+      ]
+    }
+  ],
+  "inputFile": "xu_player.h",
+  "outputRevision": 69
+}

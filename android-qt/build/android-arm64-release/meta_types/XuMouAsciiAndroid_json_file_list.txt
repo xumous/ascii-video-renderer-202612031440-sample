@@ -1,0 +1,5 @@
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/XuMouAsciiAndroid_autogen/include/../UVLADIE3JM/moc_xu_ascii_view.cpp.json
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/XuMouAsciiAndroid_autogen/include/../UVLADIE3JM/moc_xu_export_dialog.cpp.json
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/XuMouAsciiAndroid_autogen/include/../UVLADIE3JM/moc_xu_export_worker.cpp.json
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/XuMouAsciiAndroid_autogen/include/../UVLADIE3JM/moc_xu_main_window.cpp.json
+D:/MyApp_uc5fec4r/task6_3-202612021825-rewrite/android-qt/build/android-arm64-release/XuMouAsciiAndroid_autogen/include/../UVLADIE3JM/moc_xu_player.cpp.json
